@@ -229,8 +229,8 @@
           // A simple click (no real drag): right half = next image, left half = previous
           if (Math.abs(dx) < 5 && e.type === 'pointerup') {
             var rect = slider.getBoundingClientRect();
-            // With a mouse, the middle third of the photo is the "open the project" zone: no sliding, and if the project has a page it opens
-            if (e.pointerType === 'mouse' && Math.abs((e.clientX - rect.left) / rect.width - 0.5) < 1 / 6) {
+            // With a mouse or a finger, the middle third of the photo is the "open the project" zone: no sliding, and if the project has a page it opens
+            if (Math.abs((e.clientX - rect.left) / rect.width - 0.5) < 1 / 6) {
               track.style.transition = '';
               go(index);
               var page = slides[real(index)].dataset.href;

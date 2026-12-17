@@ -1,0 +1,91 @@
+title: "Privacidad"
+background: "#f33b1c"
+es:
+  menu_title: "Privacidad"
+  meta_title: "Privacidad — Requena Office ®"
+  meta_description: "Política de privacidad y aviso legal de Requena Office: qué datos tratamos, para qué, cuánto tiempo, tus derechos y la protección de nuestros contenidos."
+ca:
+  menu_title: "Privacitat"
+  meta_title: "Privacitat — Requena Office ®"
+  meta_description: "Política de privacitat i avís legal de Requena Office: quines dades tractem, per a què, quant de temps, els teus drets i la protecció dels nostres continguts."
+blocks:
+  - type: "legal"
+    es:
+      updated: "Última actualización: 17 de noviembre de 2026"
+      intro: "Esta política explica qué datos personales tratamos cuando visitas este sitio o nos escribes, para qué los usamos, cuánto tiempo los conservamos y cómo puedes ejercer tus derechos. Usamos pocos datos y solo los necesarios."
+    ca:
+      updated: "Darrera actualització: 17 de novembre de 2026"
+      intro: "Aquesta política explica quines dades personals tractem quan visites aquest lloc o ens escrius, per a què les fem servir, quant de temps les conservem i com pots exercir els teus drets. Fem servir poques dades i només les neces‌sàries."
+    sections:
+      - es:
+          title: "Qué datos recogemos"
+          content: "**Datos de navegación.** Al visitar el sitio, el servidor puede registrar de forma automática datos técnicos: dirección IP, tipo de navegador y de dispositivo, páginas visitadas, fecha y hora de acceso. Los usamos únicamente para que el sitio funcione y sea seguro.\n\n**Datos que nos das tú.** Si nos escribes o nos llamas, tratamos tu nombre, tu correo, tu teléfono y todo lo que decidas contarnos sobre tu proyecto (descripción, referencias, archivos adjuntos). No te pedimos nada más. Te rogamos que no nos envíes datos especialmente sensibles (salud, ideología, creencias, etc.)."
+        ca:
+          title: "Quines dades recollim"
+          content: "**Dades de navegació.** En visitar el lloc, el servidor pot registrar de manera automàtica dades tècniques: adreça IP, tipus de navegador i de dispositiu, pàgines visitades, data i hora d’accés. Les fem servir únicament perquè el lloc funcioni i sigui segur.\n\n**Dades que ens dones tu.** Si ens escrius o ens truques, tractem el teu nom, el teu correu, el teu telèfon i tot el que decideixis explicar-nos sobre el teu projecte (descripció, referències, fitxers adjunts). No et demanem res més. Et preguem que no ens enviïs dades especialment sensibles (salut, ideologia, creences, etc.)."
+      - es:
+          title: "Cómo los recogemos"
+          content: "- De forma automática, a través del servidor y de las herramientas técnicas que hacen funcionar el sitio.\n- Directamente de ti, cuando nos escribes por correo, nos llamas o nos contactas por Instagram.\n- De terceros: no obtenemos datos personales de terceros, salvo información profesional pública cuando es necesaria para responder a una propuesta."
+        ca:
+          title: "Com les recollim"
+          content: "- De manera automàtica, a través del servidor i de les eines tècniques que fan funcionar el lloc.\n- Directament de tu, quan ens escrius per correu, ens truques o ens contactes per Instagram.\n- De tercers: no obtenim dades personals de tercers, tret d’informació profes‌sional pública quan és neces‌sària per respondre a una proposta."
+      - es:
+          title: "Para qué los usamos y con qué base legal"
+          content: "- Responder a tus mensajes y llamadas y preparar propuestas. Base legal: tu consentimiento y la aplicación de medidas precontractuales a petición tuya (art. 6.1.a y 6.1.b del RGPD).\n- Gestionar la relación con clientes y proveedores y cumplir nuestras obligaciones de facturación y fiscales. Base legal: ejecución de un contrato y obligación legal (art. 6.1.b y 6.1.c).\n- Mantener el sitio seguro y en funcionamiento. Base legal: interés legítimo (art. 6.1.f).\n\nNo usamos tus datos para enviarte publicidad sin que la hayas pedido, no elaboramos perfiles sobre ti y no tomamos decisiones automatizadas."
+        ca:
+          title: "Per a què les fem servir i amb quina base legal"
+          content: "- Respondre als teus mis‌satges i trucades i preparar propostes. Base legal: el teu consentiment i l’aplicació de mesures precontractuals a petició teva (art. 6.1.a i 6.1.b del RGPD).\n- Gestionar la relació amb clients i proveïdors i complir les nostres obligacions de facturació i fiscals. Base legal: execució d’un contracte i obligació legal (art. 6.1.b i 6.1.c).\n- Mantenir el lloc segur i en funcionament. Base legal: interès legítim (art. 6.1.f).\n\nNo fem servir les teves dades per enviar-te publicitat sense que l’hagis demanada, no elaborem perfils sobre tu i no prenem decisions automatitzades."
+      - es:
+          title: "Con quién los compartimos"
+          content: "No vendemos ni cedemos tus datos personales con fines comerciales. Solo los compartimos con proveedores que nos prestan un servicio y que actúan siguiendo nuestras instrucciones, y con quien la ley nos obliga:\n\n- Alojamiento web y red de distribución de contenidos, para que el sitio se cargue.\n- Servicios de correo electrónico y almacenamiento de archivos.\n- Asesoría fiscal y contable.\n- Administraciones públicas, jueces y tribunales, cuando la ley lo exija.\n\nAlgunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo (por ejemplo, en Estados Unidos). En ese caso exigimos garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea o la adhesión del proveedor al Marco de Privacidad de Datos UE–EE. UU."
+        ca:
+          title: "Amb qui les compartim"
+          content: "No venem ni cedim les teves dades personals amb finalitats comercials. Només les compartim amb proveïdors que ens presten un servei i que actuen seguint les nostres instruccions, i amb qui la llei ens obliga:\n\n- Allotjament web i xarxa de distribució de continguts, perquè el lloc es carregui.\n- Serveis de correu electrònic i emmagatzematge de fitxers.\n- As‌ses‌soria fiscal i comptable.\n- Administracions públiques, jutges i tribunals, quan la llei ho exigeixi.\n\nAlguns d’aquests proveïdors poden tractar dades fora de l’Espai Econòmic Europeu (per exemple, als Estats Units). En aquest cas exigim garanties adequades, com les clàusules contractuals tipus de la Comis‌sió Europea o l’adhesió del proveïdor al Marc de Privacitat de Dades UE–EUA."
+      - es:
+          title: "Cookies y servicios externos"
+          content: "Este sitio no utiliza cookies propias ni de terceros para analítica, publicidad o seguimiento, así que no tienes que aceptar ni rechazar nada.\n\nPara cargar parte del código del sitio usamos una red de distribución de contenidos (jsDelivr), que recibe tu dirección IP de forma técnica al cargar la página. Los enlaces a Instagram y a Google Maps te llevan a sitios de terceros que aplican su propia política de privacidad.\n\nSi en el futuro añadimos cookies que no sean estrictamente necesarias, te pediremos antes tu consentimiento y actualizaremos esta política."
+        ca:
+          title: "Cookies i serveis externs"
+          content: "Aquest lloc no utilitza cookies pròpies ni de tercers per a analítica, publicitat o seguiment, de manera que no has d’acceptar ni rebutjar res.\n\nPer carregar part del codi del lloc fem servir una xarxa de distribució de continguts (jsDelivr), que rep la teva adreça IP de manera tècnica en carregar la pàgina. Els enllaços a Instagram i a Google Maps et porten a llocs de tercers que apliquen la seva pròpia política de privacitat.\n\nSi en el futur afegim cookies que no siguin estrictament neces‌sàries, et demanarem abans el teu consentiment i actualitzarem aquesta política."
+      - es:
+          title: "Cuánto tiempo los conservamos"
+          content: "- Datos de navegación: el tiempo mínimo necesario para la seguridad del sitio.\n- Mensajes y datos de contacto: mientras dure la conversación. Si no llega a ningún proyecto, los eliminamos pasado un año.\n- Datos de clientes y proveedores: mientras dure la relación y, después, bloqueados durante los plazos legales (hasta 6 años para la documentación contable y mercantil)."
+        ca:
+          title: "Quant de temps les conservem"
+          content: "- Dades de navegació: el temps mínim neces‌sari per a la seguretat del lloc.\n- Mis‌satges i dades de contacte: mentre duri la conversa. Si no arriba a cap projecte, les eliminem pas‌sat un any.\n- Dades de clients i proveïdors: mentre duri la relació i, després, bloquejades durant els terminis legals (fins a 6 anys per a la documentació comptable i mercantil)."
+      - es:
+          title: "Tus derechos"
+          content: "Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiéndonos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com) e indicando qué derecho quieres ejercer. Podemos pedirte un documento que acredite tu identidad. Te responderemos en un plazo máximo de un mes.\n\nSi crees que no hemos tratado tus datos correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es)."
+        ca:
+          title: "Els teus drets"
+          content: "Pots exercir en qualsevol moment els teus drets d’accés, rectificació, supres‌sió, oposició, limitació del tractament i portabilitat, i retirar el teu consentiment, escrivint-nos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com) i indicant quin dret vols exercir. Et podem demanar un document que acrediti la teva identitat. Et respondrem en un termini màxim d’un mes.\n\nSi creus que no hem tractat les teves dades correctament, pots presentar una reclamació davant l’Agència Espanyola de Protecció de Dades (aepd.es)."
+      - es:
+          title: "Seguridad"
+          content: "Aplicamos medidas técnicas y organizativas razonables para proteger tus datos: conexión cifrada (HTTPS), acceso restringido, copias de seguridad y proveedores de confianza. Ninguna transmisión por internet es completamente segura, por lo que no podemos garantizar una seguridad absoluta.\n\nSi se produjera una brecha de seguridad que afectase a tus derechos, te lo comunicaremos y lo notificaremos a la autoridad de control en los plazos legales."
+        ca:
+          title: "Seguretat"
+          content: "Apliquem mesures tècniques i organitzatives raonables per protegir les teves dades: connexió xifrada (HTTPS), accés restringit, còpies de seguretat i proveïdors de confiança. Cap transmis‌sió per internet és completament segura, per la qual cosa no podem garantir una seguretat absoluta.\n\nSi es produís una bretxa de seguretat que afectés els teus drets, te la comunicarem i la notificarem a l’autoritat de control en els terminis legals."
+      - es:
+          title: "Propiedad intelectual"
+          content: "Todos los contenidos de este sitio —textos, fotografías, vídeos, animaciones, identidad gráfica, la tipografía Requena, el diseño y el código— son propiedad de Requena Office o de sus titulares y están protegidos por la normativa de propiedad intelectual e industrial. Los proyectos mostrados pertenecen a sus respectivos clientes, que han autorizado su difusión.\n\nSin autorización escrita de Requena Office no está permitido:\n\n- Reproducir, distribuir, transformar o comunicar públicamente los contenidos del sitio, total o parcialmente.\n- Extraer, descargar o usar la tipografía Requena fuera de este sitio, ni intentar copiarla o convertirla a otros formatos.\n- Usar los textos, las imágenes o los vídeos para entrenar sistemas de inteligencia artificial ni para minería de textos y datos. Nos reservamos expresamente este derecho.\n- Usar el nombre y el logotipo de Requena Office de forma que pueda inducir a error.\n\nPuedes compartir enlaces al sitio y citar sus contenidos indicando siempre la fuente. Para cualquier otro uso, escríbenos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com)."
+        ca:
+          title: "Propietat intel·lectual"
+          content: "Tots els continguts d’aquest lloc —textos, fotografies, vídeos, animacions, identitat gràfica, la tipografia Requena, el dis‌seny i el codi— són propietat de Requena Office o dels seus titulars i estan protegits per la normativa de propietat intel·lectual i industrial. Els projectes mostrats pertanyen als seus respectius clients, que n’han autoritzat la difusió.\n\nSense autorització escrita de Requena Office no està permès:\n\n- Reproduir, distribuir, transformar o comunicar públicament els continguts del lloc, totalment o parcialment.\n- Extreure, descarregar o fer servir la tipografia Requena fora d’aquest lloc, ni intentar copiar-la o convertir-la a altres formats.\n- Fer servir els textos, les imatges o els vídeos per entrenar sistemes d’intel·ligència artificial ni per a mineria de textos i dades. Ens reservem expres‌sament aquest dret.\n- Fer servir el nom i el logotip de Requena Office de manera que pugui induir a error.\n\nPots compartir enllaços al lloc i citar-ne els continguts indicant sempre la font. Per a qualsevol altre ús, escriu-nos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com)."
+      - es:
+          title: "Condiciones de uso y responsabilidad"
+          content: "Te pedimos que uses el sitio de forma lícita y respetuosa. Hacemos lo posible para que la información sea correcta y esté actualizada y para que el sitio esté siempre disponible, pero no garantizamos que no haya errores o interrupciones.\n\nNo nos hacemos responsables de los contenidos ni de las políticas de los sitios de terceros a los que enlazamos."
+        ca:
+          title: "Condicions d’ús i responsabilitat"
+          content: "Et demanem que facis servir el lloc de manera lícita i respectuosa. Fem el pos‌sible perquè la informació sigui correcta i estigui actualitzada i perquè el lloc estigui sempre disponible, però no garantim que no hi hagi errors o interrupcions.\n\nNo ens fem responsables dels continguts ni de les polítiques dels llocs de tercers als quals enllacem."
+      - es:
+          title: "Cambios en esta política"
+          content: "Podemos actualizar esta política para reflejar cambios en la ley o en el sitio. La versión vigente es siempre la publicada aquí, con su fecha de actualización."
+        ca:
+          title: "Canvis en aquesta política"
+          content: "Podem actualitzar aquesta política per reflectir canvis en la llei o en el lloc. La versió vigent és sempre la publicada aquí, amb la seva data d’actualització."
+      - es:
+          title: "Ley aplicable y contacto"
+          content: "Esta política se rige por la legislación española: el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD) y la Ley 34/2002 (LSSI-CE). Para cualquier controversia serán competentes los juzgados y tribunales de Barcelona, sin perjuicio de los derechos que la ley reconozca a los consumidores.\n\nPara cualquier duda sobre esta política, escríbenos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com) o a Requena Office, Provença 281, 3º 2ª, 08037 Barcelona."
+        ca:
+          title: "Llei aplicable i contacte"
+          content: "Aquesta política es regeix per la legislació espanyola: el Reglament (UE) 2016/679 (RGPD), la Llei Orgànica 3/2018 (LOPDGDD) i la Llei 34/2002 (LSSI-CE). Per a qualsevol controvèrsia seran competents els jutjats i tribunals de Barcelona, sense perjudici dels drets que la llei reconegui als consumidors.\n\nPer a qualsevol dubte sobre aquesta política, escriu-nos a [digame@requenaoffice.com](mailto:digame@requenaoffice.com) o a Requena Office, Provença 281, 3º 2ª, 08037 Barcelona."

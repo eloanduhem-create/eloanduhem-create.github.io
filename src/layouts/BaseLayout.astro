@@ -5,7 +5,7 @@ import { site, type Lang } from '../lib/data';
 
 interface Props {
   lang: Lang;
-  kind: 'project' | 'home' | 'work' | 'about';
+  kind: 'project' | 'home' | 'work' | 'about' | 'digame';
   title: string;
   description?: string;
   file: string; // e.g. "hofmann" (no suffix, no .html)
@@ -21,7 +21,7 @@ const desc = description ?? site[lang].description;
 const suffix = lang === 'ca' ? '-cat' : '';
 const url = (l: string) => `${site.url}/${file}${l}.html`;
 const base = "overscroll-none font-sans font-medium text-ink antialiased [font-feature-settings:'liga'_1]";
-const bodyClass = `${{ project: 'bg-project-bg', home: 'bg-brand', work: 'bg-beige', about: 'bg-requena-red' }[kind]} ${base}`;
+const bodyClass = `${{ project: 'bg-project-bg', home: 'bg-brand', work: 'bg-beige', about: 'bg-requena-red', digame: 'overflow-x-clip bg-beige' }[kind]} ${base}`;
 const headHtml = fill(chunk(`${kind}.head`), {
   BG: colors?.background ?? '#ffffff',
   INK: colors?.text ?? '#000000',

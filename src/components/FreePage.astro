@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutBlocks from './AboutBlocks.astro';
+import DigamePage from './DigamePage.astro';
 import type { Lang } from '../lib/data';
 interface Props { slug: string; lang: Lang; data: any; }
 const { slug, lang, data } = Astro.props;
 const t = data[lang];
 const other = `${slug}${lang === 'ca' ? '' : '-cat'}.html`;
 ---
-<BaseLayout lang={lang} kind="about" title={t.meta_title} file={slug} switchHref={other} ogAlt={t.meta_title}>
-  <header slot="header" class="relative h-[5.40625rem] lg:h-[6.95312rem]">
-    <h1 class="absolute left-1/2 top-[1.3875rem] -translate-x-1/2 whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem] lg:top-[0.81563rem]">{t.menu_title}</h1>
-  </header>
-  <AboutBlocks blocks={data.blocks} lang={lang} />
-</BaseLayout>
+{data.template === 'digame'
+  ? <DigamePage slug={slug} lang={lang} data={data} />
+  : (
+    <BaseLayout lang={lang} kind="about" title={t.meta_title} description={t.meta_description} file={slug} switchHref={other} ogAlt={t.meta_title}>
+      <header slot="header" class="relative h-[5.40625rem] lg:h-[6.95312rem]">
+        <h1 class="absolute left-1/2 top-[1.3875rem] -translate-x-1/2 whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem] lg:top-[0.81563rem]">{t.menu_title}</h1>
+      </header>
+      {data.blocks.length ? <AboutBlocks blocks={data.blocks} lang={lang} /> : <section class="min-h-[60svh]"></section>}
+    </BaseLayout>
+  )}

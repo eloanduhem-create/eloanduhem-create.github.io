@@ -49,9 +49,11 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     background: z.string().default('#f33b1c'),
-    es: z.object({ menu_title: z.string(), meta_title: z.string() }),
-    ca: z.object({ menu_title: z.string(), meta_title: z.string() }),
-    blocks: z.array(z.any()),
+    template: z.enum(['libre', 'digame']).default('libre'),
+    es: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional() }),
+    ca: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional() }),
+    chips: z.array(z.object({ es: z.object({ label: z.string(), url: z.string() }), ca: z.object({ label: z.string(), url: z.string() }), external: z.boolean().default(false) })).default([]),
+    blocks: z.array(z.any()).default([]),
   }),
 });
 

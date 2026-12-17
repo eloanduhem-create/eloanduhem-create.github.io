@@ -1,0 +1,506 @@
+    <script>
+      (function () {
+        var marks = document.getElementById('marks');
+
+        // Copy of the R + nav shown (white) only where it overlaps the black video rectangle
+        var marksOnImage = marks.cloneNode(true);
+        marksOnImage.removeAttribute('id');
+        marksOnImage.classList.add('marks-on-image');
+        marksOnImage.setAttribute('aria-hidden', 'true');
+        marksOnImage.querySelector('a').setAttribute('tabindex', '-1');
+        marksOnImage.querySelector('.mark-burger').setAttribute('tabindex', '-1');
+        marks.after(marksOnImage);
+        var realLinks = marks.querySelectorAll('.link'), copyLinks = marksOnImage.querySelectorAll('.link');
+        realLinks.forEach(function (a, i) {
+          copyLinks[i].setAttribute('tabindex', '-1');
+          a.addEventListener('mouseenter', function () { copyLinks[i].classList.add('is-hover'); });
+          a.addEventListener('mouseleave', function () { copyLinks[i].classList.remove('is-hover'); });
+        });
+        // Every image (project photos): where the bar overlaps one, the colored copy of the bar shows instead
+        var images = Array.prototype.slice.call(document.querySelectorAll('.photo'));
+        // The R + nav stay pinned at the top, but never enter the footer: they stop just above it and leave with the page
+        var pageHeader = document.querySelector('header'), pageFooter = document.querySelector('footer');
+        function pinMarks() {
+          var shift = Math.min(0, pageFooter.getBoundingClientRect().top - pageHeader.offsetHeight);
+          var t = shift ? 'translateY(' + shift + 'px)' : '';
+          marks.style.transform = t;
+          marksOnImage.style.transform = t;
+        }
+        function clipMarks() {
+          pinMarks();
+          var bar = marks.getBoundingClientRect(), shapes = '';
+          images.forEach(function (el) {
+            var img = el.getBoundingClientRect();
+            if (img.bottom <= bar.top || img.top >= bar.bottom) return;
+            var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+            var l = img.left, t = img.top - bar.top, rt = img.right, b = img.bottom - bar.top;
+            shapes += 'M' + (l + r) + ',' + t + ' H' + (rt - r) + ' A' + r + ',' + r + ' 0 0 1 ' + rt + ',' + (t + r) +
+                      ' V' + (b - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (rt - r) + ',' + b +
+                      ' H' + (l + r) + ' A' + r + ',' + r + ' 0 0 1 ' + l + ',' + (b - r) +
+                      ' V' + (t + r) + ' A' + r + ',' + r + ' 0 0 1 ' + (l + r) + ',' + t + ' Z ';
+          });
+          if (!shapes) { marks.style.clipPath = 'none'; marksOnImage.style.clipPath = 'inset(100%)'; return; }
+          var screen = 'M0,0 H' + bar.width + ' V' + bar.height + ' H0 Z';
+          marksOnImage.style.clipPath = 'path("' + shapes + '")';
+          marks.style.clipPath = 'path(evenodd, "' + screen + ' ' + shapes + '")';
+        }
+
+        window.addEventListener('scroll', clipMarks, { passive: true });
+        window.addEventListener('resize', clipMarks);
+        window.addEventListener('load', clipMarks);
+        clipMarks();
+
+        // Mobile burger menu
+        var menu = document.getElementById('mobile-menu'), burger = marks.querySelector('.mark-burger');
+        function setMenu(open) {
+          menu.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.documentElement.style.overflow = open ? 'hidden' : '';
+        }
+        burger.addEventListener('click', function () { setMenu(true); });
+        menu.querySelector('.mobile-menu-close').addEventListener('click', function () { setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+        // Running "R" (frames in Animation/r-run-frames.png), driven by the page scroll: 1 pose every 24px, forward or backward.
+        // Start: the back leg swings up into the running pose. Stop: it finishes its stride, then swings down into the normal R.
+        var runners = document.querySelectorAll('.r-run');
+        var logos = document.querySelectorAll('.r-logo');
+        var POSES = 11, MORPH = [11, 12], STILL_R = 13, FRAMES = 14, STEP_MS = 33, SCROLL_STEP = 24;
+        var state = 'rest', phase = 0, dir = 1, morphAt = 0, lastStep = 0, still = 0, looping = false;
+        function distance() { return window.scrollY / SCROLL_STEP; }
+        var lastD = distance();
+        function pose(p) { return ((Math.round(p) % POSES) + POSES) % POSES; }
+        function show(frame) {
+          var x = (frame * 100 / (FRAMES - 1)) + '%';
+          runners.forEach(function (r) { r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; });
+        }
+        function setRunning(on) { logos.forEach(function (l) { l.classList.toggle('is-running', on); }); }
+        function tick(now) {
+          var d = distance(), delta = d - lastD, moved = Math.abs(delta) > 0.001;
+          lastD = d;
+          if (moved) { dir = delta > 0 ? 1 : -1; still = 0; } else still++;
+          var stepDue = now - lastStep >= STEP_MS;
+          if (state === 'rest') {
+            if (moved) { state = 'intro'; morphAt = MORPH.length; lastStep = now; show(STILL_R); setRunning(true); }
+          } else if (state === 'intro') {
+            if (stepDue) {
+              lastStep = now; morphAt--;
+              if (morphAt < 0) { state = 'run'; phase = 0; show(0); } else show(MORPH[morphAt]);
+            }
+          } else if (state === 'run') {
+            phase += delta; show(pose(phase));
+            if (still >= 4) { state = 'finish'; phase = Math.round(phase); lastStep = now; }
+          } else if (state === 'finish') {
+            if (moved) { state = 'run'; phase += delta; show(pose(phase)); }
+            else if (stepDue) {
+              lastStep = now;
+              if (pose(phase) === 0) { state = 'outro'; morphAt = 0; show(MORPH[0]); }
+              else { phase += dir; show(pose(phase)); }
+            }
+          } else if (state === 'outro') {
+            if (moved) { state = 'intro'; lastStep = now; }
+            else if (stepDue) {
+              lastStep = now; morphAt++;
+              if (morphAt >= MORPH.length) { state = 'rest'; show(STILL_R); setRunning(false); } else show(MORPH[morphAt]);
+            }
+          }
+          if (state !== 'rest' || still < 30) requestAnimationFrame(tick); else looping = false;
+        }
+        window.addEventListener('scroll', function () { still = 0; if (!looping) { looping = true; requestAnimationFrame(tick); } }, { passive: true });
+      })();
+    </script>
+
+    <!-- Footer R: the first R of "Requena" is the running R (drawn with Requena Regular, like the text); it runs only while the mouse is over the logo -->
+    <script>
+      (function () {
+        var r = document.getElementById('footer-r'), logo = r.parentElement, footer = document.querySelector('footer');
+        var POSES = 11, FRAMES = 14, STEP_MS = 33, pose = 0, last = 0, running = false;
+        function show(frame) { var x = (frame * 100 / (FRAMES - 1)) + '%'; r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; }
+        function tick(now) {
+          if (!running) return;
+          if (now - last >= STEP_MS) { last = now; pose = (pose + 1) % POSES; show(pose); }
+          requestAnimationFrame(tick);
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stays as the still letter
+        // The R stays still. While the mouse is over the logo it runs; when the mouse leaves, it stops and the still R comes back
+        function start() { if (running) return; running = true; pose = 0; show(0); logo.classList.add('r-foot-on'); requestAnimationFrame(tick); }
+        function stop() { running = false; logo.classList.remove('r-foot-on'); }
+        logo.addEventListener('pointerenter', start);
+        logo.addEventListener('pointerleave', stop);
+      })();
+    </script>
+
+  
+  
+
+  <script>
+    /* Footer logo: a click (or Enter / Space) takes the page back to the top */
+    (function () {
+      var logo = document.getElementById('footer-name');
+      if (!logo) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function up() { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
+      logo.addEventListener('click', up);
+      logo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } });
+    })();
+  </script>
+  <script>
+    /* Dígame: the objects first show as flat colour shapes. The mouse over an object (or a tap on it) shows its real photo.
+       On a computer the objects can be dragged anywhere on the shelves. An object cannot rest on another one: when it is dropped on one,
+       it slides to the nearest free place next to it. The hit test and the collisions use a small map of each silhouette (data-items). */
+    (function () {
+      var stage = document.getElementById('stage');
+      if (!stage) return;
+      var wide = window.matchMedia('(min-width: 1024px)');
+      var data = JSON.parse(stage.getAttribute('data-items')).map(function (d) {
+        var bin = atob(d[5]), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var o = { box: [d[0], d[1]], rot: d[2] * Math.PI / 180, gw: d[3], gh: d[4], bits: bytes, off: [[0, 0], [0, 0]], foot: d[6], k: d[1][2] / d[0][2] };   // off: offset of the object in each layout (computer / phone); k: size of the phone version compared with the computer one;   // foot: distance from the centre down to the shelf the object stands on
+        o.c = Math.cos(o.rot); o.s = Math.sin(o.rot);
+        // filled cells of the silhouette: their positions around the centre of the object (stage units, desktop layout), and the extent of the silhouette
+        var w = d[0][2], h = d[0][3], pts = [], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (var gy = 0; gy < o.gh; gy++) for (var gx = 0; gx < o.gw; gx++) {
+          var n = gy * o.gw + gx;
+          if (!(bytes[n >> 3] & (128 >> (n & 7)))) continue;
+          var lx = ((gx + 0.5) / o.gw - 0.5) * w, ly = ((gy + 0.5) / o.gh - 0.5) * h;
+          var px = lx * o.c - ly * o.s, py = lx * o.s + ly * o.c;
+          pts.push(px, py);
+          if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+        }
+        o.pts = pts; o.ext = [x0, x1, y0, y1];
+        return o;
+      });
+      var els = Array.prototype.slice.call(stage.querySelectorAll('.item'));
+      var order = data.map(function (d, i) { return i; });   // bottom to top
+      function lay() { return wide.matches ? 0 : 1; }
+      function unit() { return stage.getBoundingClientRect().width / (wide.matches ? 1452 : 330); }
+      function kk(i) { return lay() === 0 ? 1 : data[i].k; }                       // scale of object i in the current layout (the silhouette map is in computer units)
+      function SW() { return lay() === 0 ? 1452 : 330; }                           // width of the stage in stage units
+      function center(i) { var b = data[i].box[lay()], o = data[i].off[lay()]; return [b[0] + o[0], b[1] + o[1]]; }
+      function inside(i, px, py) {   // is the point (stage units) on the silhouette of object i ?
+        var d = data[i], b = d.box[lay()], c = center(i), dx = px - c[0], dy = py - c[1];
+        var lx = dx * d.c + dy * d.s, ly = -dx * d.s + dy * d.c;
+        var u = lx / b[2] + 0.5, v = ly / b[3] + 0.5;
+        if (u < 0 || u >= 1 || v < 0 || v >= 1) return false;
+        var n = Math.floor(v * d.gh) * d.gw + Math.floor(u * d.gw);
+        return !!(d.bits[n >> 3] & (128 >> (n & 7)));
+      }
+      function hit(px, py) {
+        for (var k = order.length - 1; k >= 0; k--) if (inside(order[k], px, py)) return order[k];
+        return -1;
+      }
+      function posXY(x, y) {
+        var r = stage.getBoundingClientRect(), u = r.width / SW();
+        return [(x - r.left) / u, (y - r.top) / u];
+      }
+      function pos(e) { return posXY(e.clientX, e.clientY); }
+      function at(e) { var p = pos(e); return hit(p[0], p[1]); }
+      var on = -1;
+      function show(i) {
+        if (i === on) return;
+        if (on > -1) els[on].classList.remove('is-on');
+        on = i;
+        if (on > -1) els[on].classList.add('is-on');
+      }
+      // ---- dragging (computer): free placement, never on top of another object
+      var HD = parseFloat(stage.getAttribute('data-hd')) || 542;
+      var HM = parseFloat(stage.getAttribute('data-hm')) || 457;
+      var SHELVES_D = JSON.parse(stage.getAttribute('data-shelves') || '[]'), SHELVES_M = JSON.parse(stage.getAttribute('data-shelves-m') || '[]');
+      function shelves() { return lay() === 0 ? SHELVES_D : SHELVES_M; }
+      function apply(i, anim) {
+        var o = data[i].off[lay()], u = unit(), e = els[i].style;
+        e.transition = anim ? 'translate 0.35s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        e.translate = (o[0] * u) + 'px ' + (o[1] * u) + 'px';
+      }
+      function overlaps(i, cx, cy) {   // does object i, centred at (cx, cy), touch any other object ?
+        var a = data[i], p = a.pts, ka = kk(i);
+        for (var j = 0; j < data.length; j++) {
+          if (j === i) continue;
+          var d = data[j], b = d.box[lay()], c = center(j), kj = kk(j);
+          // quick test with the extent of both silhouettes
+          if (cx + a.ext[1] * ka < c[0] + d.ext[0] * kj || cx + a.ext[0] * ka > c[0] + d.ext[1] * kj || cy + a.ext[3] * ka < c[1] + d.ext[2] * kj || cy + a.ext[2] * ka > c[1] + d.ext[3] * kj) continue;
+          for (var k = 0; k < p.length; k += 2) {
+            var wx = cx + p[k] * ka - c[0], wy = cy + p[k + 1] * ka - c[1];
+            var lx = wx * d.c + wy * d.s, ly = -wx * d.s + wy * d.c;
+            var u = lx / b[2] + 0.5, v = ly / b[3] + 0.5;
+            if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+            var n = Math.floor(v * d.gh) * d.gw + Math.floor(u * d.gw);
+            if (d.bits[n >> 3] & (128 >> (n & 7))) return true;
+          }
+        }
+        return false;
+      }
+      function clamp(i, cx, cy) {
+        var e = data[i].ext, k = kk(i);
+        return [Math.min(SW() - e[1] * k, Math.max(-e[0] * k, cx)), Math.max(-e[2] * k, cy)];   // (what hangs below a shelf may go lower than the stage)
+      }
+      function freeX(i, cy, want) {   // the free place closest to x = want, on the shelf whose foot line is cy (null if the shelf has no room for this object)
+        var e = data[i].ext, k = kk(i), lo = -e[0] * k, hi = SW() - e[1] * k, x0 = Math.min(hi, Math.max(lo, want));
+        for (var d = 0; d <= SW(); d++) {
+          var a = x0 - d, b = x0 + d;
+          if (a >= lo && !overlaps(i, a, cy)) return a;
+          if (d > 0 && b <= hi && !overlaps(i, b, cy)) return b;
+          if (a < lo && b > hi) break;
+        }
+        return null;
+      }
+      function settle(i, before) {   // the object was dropped: it goes to the nearest shelf, stands exactly on it, and never on another object
+        var L = lay(), SHELVES = shelves(), b = data[i].box[L], o = data[i].off[L], cx = b[0] + o[0], cy = b[1] + o[1], foot = data[i].foot * kk(i);
+        var contact = cy + foot, k0 = 0;
+        SHELVES.forEach(function (y, k) { if (Math.abs(y - contact) < Math.abs(SHELVES[k0] - contact)) k0 = k; });
+        // the shelf it was dropped on first; if it is full: the shelves below, then the ones above
+        var tryOrder = [k0], k;
+        for (k = k0 + 1; k < SHELVES.length; k++) tryOrder.push(k);
+        for (k = k0 - 1; k >= 0; k--) tryOrder.push(k);
+        var fx = null, fy = null;
+        for (var t = 0; t < tryOrder.length && fx === null; t++) {
+          var y = SHELVES[tryOrder[t]] - foot, x = freeX(i, y, cx);
+          if (x !== null) { fx = x; fy = y; }
+        }
+        if (fx === null) { data[i].off[L] = before.slice(); apply(i, true); return; }   // no room anywhere: back where it was
+        data[i].off[L] = [fx - b[0], fy - b[1]];
+        apply(i, true);
+      }
+      function toTop(i) {
+        order.splice(order.indexOf(i), 1); order.push(i);
+        order.forEach(function (idx, k) { els[idx].style.zIndex = String(k + 1); });
+      }
+      var drag = null;
+      function startDrag(i, p) { drag = { i: i, start: p, off: data[i].off[lay()].slice(), moved: false }; }
+      function moveDrag(p) {   // returns true once the object really moves (more than 4 px)
+        var dx = p[0] - drag.start[0], dy = p[1] - drag.start[1];
+        if (!drag.moved && Math.hypot(dx, dy) * unit() < 4) return false;
+        if (!drag.moved) { drag.moved = true; toTop(drag.i); show(drag.i); stage.classList.add('is-dragging'); }
+        var L = lay(), b = data[drag.i].box[L], q = clamp(drag.i, b[0] + drag.off[0] + dx, b[1] + drag.off[1] + dy);
+        data[drag.i].off[L] = [q[0] - b[0], q[1] - b[1]];
+        apply(drag.i, false);
+        return true;
+      }
+      function endDrag() {   // returns the drag that just ended
+        var d = drag; drag = null; stage.classList.remove('is-dragging');
+        if (d && d.moved) { stopHint(); settle(d.i, d.off); }
+        return d;
+      }
+      // mouse
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        var i = at(e); if (i < 0) return;
+        e.preventDefault();
+        startDrag(i, pos(e));
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        if (drag) { moveDrag(pos(e)); return; }
+        show(at(e));
+      });
+      function release(e) {
+        if (e.pointerType !== 'mouse' || !drag) return;   // (a finger is handled by the touch events below)
+        try { stage.releasePointerCapture(e.pointerId); } catch (x) {}
+        var d = endDrag(); if (d && d.moved) show(at(e));
+      }
+      stage.addEventListener('pointerup', release);
+      stage.addEventListener('pointercancel', release);
+      stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) show(-1); });
+      // finger: a drag that starts on an object moves it (the page does not scroll for that gesture); a tap shows its photo; a swipe that starts on an empty part of the stage scrolls the page as usual
+      stage.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0], p = posXY(t.clientX, t.clientY), i = hit(p[0], p[1]);
+        if (i < 0) return;
+        e.preventDefault();
+        startDrag(i, p);
+      }, { passive: false });
+      stage.addEventListener('touchmove', function (e) {
+        if (!drag) return;
+        e.preventDefault();
+        var t = e.touches[0]; moveDrag(posXY(t.clientX, t.clientY));
+      }, { passive: false });
+      function touchEnd(e) {
+        if (!drag) return;
+        e.preventDefault();
+        var d = endDrag();
+        if (d && !d.moved) show(d.i === on ? -1 : d.i);   // a tap: shows / hides the photo of the object
+        else show(-1);
+      }
+      stage.addEventListener('touchend', touchEnd, { passive: false });
+      stage.addEventListener('touchcancel', touchEnd, { passive: false });
+      window.addEventListener('resize', function () { for (var i = 0; i < data.length; i++) apply(i, false); });
+      wide.addEventListener('change', function () { for (var i = 0; i < data.length; i++) apply(i, false); });
+      // the CONTACTO button of the title: while the mouse is over it, every object shows its real photo
+      var contact = document.querySelector('header a[href^="mailto:"]');
+      if (contact) {
+        contact.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { show(-1); stage.classList.add('is-all'); } });
+        contact.addEventListener('pointerleave', function () { stage.classList.remove('is-all'); });
+      }
+      // touch: a tap shows the photo of the object, a tap anywhere else puts the shapes back
+      document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && !stage.contains(e.target)) show(-1); }, { passive: true });
+      // ---- a gentle hint, from the very first moment: three objects (one per shelf) tip over one of their bottom corners and come back (one knock and one rebound,
+      //      then a rest), again and again, until an object is moved. Chocolate (middle shelf) leans to the left over its bottom-left corner,
+      //      pink puzzle (top shelf) and blue bar (bottom shelf, far right) lean to the right over their bottom-right corner. The corner stays in place.
+      //      It rests while it is off screen or when the page is hidden, and it is not played if the system asks for less motion.
+      var userMoved = false, hintAnims = [], visible = true;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function indexOf(name) { return els.findIndex(function (e) { return ((e.querySelector('img') || {}).src || '').indexOf('/' + name + '.') > -1; }); }
+      function pivot(i, side) {   // the lowest corner of the silhouette on the given side (-1 left, 1 right): its position around the centre of the object, in px, before the tilt of the hint
+        var d = data[i], p = d.pts, maxY = -1e9, k;
+        for (k = 1; k < p.length; k += 2) if (p[k] > maxY) maxY = p[k];
+        var bx = null, by = 0;
+        for (k = 0; k < p.length; k += 2) if (p[k + 1] > maxY - 4 && (bx === null || (side < 0 ? p[k] < bx : p[k] > bx))) { bx = p[k]; by = p[k + 1]; }
+        var f = kk(i) * unit();
+        return [bx * f, by * f];                               // (world offset from the centre, with the object's own static tilt already applied)
+      }
+      function startHint(name, side, delay) {
+        var i = indexOf(name); if (i < 0) return;
+        var e = els[i], d = data[i], px = pivot(i, side), steps = [0, 7 * side, 0, 3 * side, 0, 0], offs = [0, 0.09, 0.18, 0.26, 0.34, 1];
+        // the object turns around its centre (CSS); to make it turn around its lower corner instead, it is moved so that this corner never leaves its place:
+        // t = P - R(delta) P, with P the corner (world offset from the centre) and R the rotation by delta degrees
+        var frames = steps.map(function (deg, n) {
+          var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+          return { rotate: ((d.rot * 180 / Math.PI) + deg) + 'deg', translate: (px[0] - (px[0] * c - px[1] * s)) + 'px ' + (px[1] - (px[0] * s + px[1] * c)) + 'px', offset: offs[n] };
+        });
+        var anim = e.animate(frames, { duration: 3200, delay: delay, iterations: Infinity, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' });
+        hintAnims.push(anim);
+        if (!visible) anim.pause();
+      }
+      function stopHint() { userMoved = true; hintAnims.forEach(function (a) { a.cancel(); }); hintAnims = []; }
+      function startHints() {
+        if (calm.matches || userMoved) return;
+        hintAnims.forEach(function (a) { a.cancel(); }); hintAnims = [];
+        startHint('arquia', 1, 0);      // pink puzzle, top shelf: to the right
+        startHint('choco', -1, 400);    // chocolate, middle shelf: to the left
+        startHint('laus', 1, 800);      // blue bar, bottom shelf, far right: to the right
+      }
+      startHints();
+      window.addEventListener('resize', startHints);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        hintAnims.forEach(function (a) { if (visible) a.play(); else a.pause(); });
+      }, { threshold: 0.4 }).observe(stage);
+      document.addEventListener('visibilitychange', function () { hintAnims.forEach(function (a) { if (document.hidden) a.pause(); else if (visible) a.play(); }); });
+    })();
+  </script>
+  <script>
+    /* Clock (real time in Barcelona). Red line = seconds (the Figma size), the word "Barcelona" = hour hand, the address = minute hand.
+       Every hand points exactly at the matching numbered circle at 12, 1, 2 ... (5, 10, 15 ... minutes and seconds).
+       On a computer the clock fills the height of the screen: circle 12 sits as high as the header buttons and circle 6 as far from the bottom. */
+    (function () {
+      var section = document.getElementById('clock');
+      if (!section) return;
+      var stage = section.firstElementChild, staticHand = document.getElementById('clock-hand'), dot = document.getElementById('clock-dot');
+      var hourEl = document.getElementById('clock-hour'), minEl = document.getElementById('clock-min');
+      if (!stage || !dot || !hourEl || !minEl) return;
+      var wide = window.matchMedia('(min-width: 1024px)');
+      // virtual stage (Figma units): size, centre, half axes of the ellipse of the circles, red line (length before / after the centre, thickness), start of the texts
+      var W_A = [0, 23.4, 47.9, 90, 132.1, 156.6, 180, 203.4, 227.9, 270, 312.1, 336.6, 360];   // angles (clockwise from 12) of the 12 circles; on the phone the circles sit on a real circle
+      var G = {
+        wide: { A: W_A, W: 1452, H: 716, cx: 726.5, cy: 358.5, rx: 705, ry: 339, front: 300, tail: 36, t: 8, r0: 34 },
+        narrow: { A: [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360], W: 359, H: 359, cx: 179.5, cy: 179.5, rx: 168.5, ry: 168.5, front: 130, tail: 19.5, t: 5.65, r0: 18 }
+      };
+      function dir(h, g, kx, ky) {   // h = 0..12 (position among the circles) -> unit vector pointing at that place of the ellipse (the clock may be stretched in height)
+        var i = Math.min(11, Math.floor(h)), a = (g.A[i] + (g.A[i + 1] - g.A[i]) * (h - i)) * Math.PI / 180;
+        var dx = g.rx * kx * Math.sin(a), dy = -g.ry * ky * Math.cos(a), l = Math.hypot(dx, dy);
+        return { x: dx / l, y: dy / l };
+      }
+      // the 12 numbered circles (on a computer they are placed here, on the same ellipse)
+      var circles = {};
+      Array.prototype.forEach.call(stage.querySelectorAll('span'), function (c) { var n = parseInt(c.textContent, 10); if (n >= 1 && n <= 12 && c.children.length === 0) circles[n] = c; });
+      if (staticHand) staticHand.remove();
+      var red = document.createElement('div');
+      red.setAttribute('aria-hidden', 'true');
+      red.style.cssText = 'position:absolute;display:block;transform-origin:50% 0;background:#f33b1c;left:0;top:0;z-index:3;';
+      stage.insertBefore(red, dot);
+      hourEl.style.transformOrigin = minEl.style.transformOrigin = '0 50%';
+      hourEl.style.zIndex = minEl.style.zIndex = '2'; dot.style.zIndex = '3';   // the red line (and the dot) sit in front of the texts
+      function placeText(el, u, g, kx, cx, cy, keep) {
+        // the text starts next to the centre and runs outwards, along the direction u (the hour text is flipped on the left half to stay readable; the address never flips)
+        var deg = Math.atan2(u.y, u.x) * 180 / Math.PI, h = el.offsetHeight, w = el.offsetWidth, r = g.r0 * kx, e = el.style;
+        var left = u.x < 0 && !keep;
+        var px = cx + u.x * r, py = cy + u.y * r;
+        e.left = (left ? px - w : px) + 'px'; e.top = (py - h / 2) + 'px';
+        e.transformOrigin = left ? '100% 50%' : '0 50%';
+        e.transform = 'rotate(' + (left ? deg + 180 : deg) + 'deg)';
+      }
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+      var offset = 0;
+      function sync() {
+        var now = Date.now(), p = {};
+        fmt.formatToParts(new Date(now)).forEach(function (x) { p[x.type] = parseInt(x.value, 10); });
+        offset = (p.hour * 3600 + p.minute * 60 + p.second) * 1000 + now % 1000 - now % 86400000;
+      }
+      sync(); setInterval(sync, 30000);
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function draw() {
+        var g = wide.matches ? G.wide : G.narrow, kx = stage.clientWidth / g.W, ky = stage.clientHeight / g.H, cx = g.cx * kx, cy = g.cy * ky;
+        // circle 12 touches the top of the stage and circle 6 its bottom (all the circles and the centre dot are placed here, on the same ellipse)
+        var d = circles[12] ? circles[12].offsetWidth : 0, ryPx = stage.clientHeight / 2 - d / 2;
+        cy = stage.clientHeight / 2; ky = ryPx / g.ry;
+        for (var n = 1; n <= 12; n++) if (circles[n]) {
+          var a = g.A[n % 12] * Math.PI / 180;
+          circles[n].style.left = (cx + g.rx * kx * Math.sin(a) - d / 2) + 'px';
+          circles[n].style.top = (cy - ryPx * Math.cos(a) - d / 2) + 'px';
+        }
+        dot.style.left = (cx - dot.offsetWidth / 2) + 'px'; dot.style.top = (cy - dot.offsetHeight / 2) + 'px';
+        var sec = ((Date.now() + offset) % 86400000) / 1000;
+        if (calm.matches) sec = Math.floor(sec);
+        var u = dir((sec % 60) / 5, g, kx, ky), L = (g.front + g.tail) * kx, e = red.style;
+        e.width = g.t * kx + 'px'; e.height = L + 'px';
+        e.left = (cx - u.x * g.tail * kx - g.t * kx / 2) + 'px'; e.top = (cy - u.y * g.tail * kx) + 'px';
+        e.transform = 'rotate(' + Math.atan2(-u.x, u.y) * 180 / Math.PI + 'deg)';
+        placeText(minEl, dir(Math.floor((sec / 60) % 60) / 5, g, kx, ky), g, kx, cx, cy, true);   // the minute hand jumps once a minute, when the red line passes 12
+        placeText(hourEl, dir((sec / 3600) % 12, g, kx, ky), g, kx, cx, cy);
+      }
+      function loop() { draw(); if (calm.matches) setTimeout(loop, 1000 - (Date.now() + offset) % 1000); else requestAnimationFrame(loop); }
+      loop();
+    })();
+  </script>
+  <script id="page-sections">
+    /* Dígame: three full-screen sections (the shelves, the clock, the footer). On a computer, one push of the wheel / trackpad (or one arrow / page key) goes
+       to the next section, or back to the previous one, with one smooth glide. The tail of a trackpad push is ignored until the push is over, so one push is
+       always one section. Phones and tablets (touch): normal scrolling. */
+    (function () {
+      var clock = document.getElementById('clock');
+      if (!clock) return;
+      var wide = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var busy = false, quietTimer = 0, lastWheel = 0, acc = 0, done = false;
+      function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+      function stops() { var r = clock.getBoundingClientRect(); return [0, Math.max(0, Math.min(Math.round(maxY()), Math.round(r.top + window.scrollY + r.height / 2 - window.innerHeight / 2))), Math.round(maxY())]; }
+      function go(dir) {
+        var y = window.scrollY, p = stops(), target = null, i;
+        if (dir > 0) { for (i = 0; i < p.length; i++) if (p[i] > y + 4) { target = p[i]; break; } }
+        else { for (i = p.length - 1; i >= 0; i--) if (p[i] < y - 4) { target = p[i]; break; } }
+        if (target === null) return;
+        busy = true;
+        window.scrollTo({ top: target, behavior: calm.matches ? 'auto' : 'smooth' });
+        // free again when the page has arrived (or after 1.5 s at the latest)
+        var t0 = performance.now(), still = 0, prev = -1;
+        (function watch(now) {
+          var cur = window.scrollY;
+          still = cur === prev ? still + 1 : 0; prev = cur;
+          if ((Math.abs(cur - target) < 2 && still > 2) || now - t0 > 1500) { busy = false; return; }
+          requestAnimationFrame(watch);
+        })(t0);
+      }
+      var prevAbs = 0, doneAt = 0;
+      window.addEventListener('wheel', function (e) {
+        if (!wide.matches || e.ctrlKey) return;
+        e.preventDefault();                                   // always ours, from the very first event: a trackpad push that starts natively can no longer be stopped
+        var dy = e.deltaY, now = performance.now(), abs = Math.abs(dy);
+        if (e.deltaMode === 1) dy *= 16;
+        if (abs <= Math.abs(e.deltaX)) { prevAbs = abs; return; }
+        if (now - lastWheel > 110) { acc = 0; done = false; }                         // a new push starts after a short silence
+        else if (done && !busy && now - doneAt > 350 && abs > 8 && abs > prevAbs * 1.6) { acc = 0; done = false; }   // or when a push starts on top of the fading tail of the previous one
+        lastWheel = now; prevAbs = abs;
+        if (busy || done) return;
+        acc += dy;
+        if (Math.abs(acc) < 10) return;                       // ignore tiny accidental movements
+        done = true; doneAt = now; go(acc > 0 ? 1 : -1); acc = 0;
+      }, { passive: false });
+      window.addEventListener('keydown', function (e) {
+        if (!wide.matches || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey && e.key !== ' ') return;
+        var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+        var dir = (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault(); if (!busy) go(dir);
+      });
+    })();
+  </script>

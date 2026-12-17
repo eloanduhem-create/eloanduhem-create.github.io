@@ -10,6 +10,18 @@ const eager = { widths: [800, 1400, 2000, 2800], sizes: '100vw', format: 'webp' 
 const smallPhotoTop = lang === 'es' ? 'lg:mt-[5.9375rem]' : 'lg:mt-[6.25rem]';
 const awardsTop = lang === 'es' ? 'lg:mt-[5.5625rem]' : 'lg:mt-[5.4375rem]';
 const row = 'grid grid-cols-[5.5rem_1fr] items-baseline gap-x-[0.5rem] lg:grid-cols-8 lg:gap-x-[1.25rem]';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Light formatting typed in the CMS: **bold**, [text](link). A blank line starts a new paragraph; lines starting with "- " make a dash list.
+const inline = (s: string) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold">$1</strong>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" class="link">$1</a>')
+  // Catalan words with a middle dot (intel·lectual) must never be split
+  .replace(/([\p{L}]+·[\p{L}]+)/gu, '<span class="whitespace-nowrap hyphens-none">$1</span>');
+const dots = (s: string) => esc(s).replace(/([\p{L}]+·[\p{L}]+)/gu, '<span class="whitespace-nowrap hyphens-none">$1</span>');
+const legalParts = (text: string) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => {
+  const lines = p.split('\n').map((l) => l.trim()).filter(Boolean);
+  return lines.every((l) => l.startsWith('- ')) ? { list: lines.map((l) => l.slice(2)) } : { text: lines.join(' ') };
+});
 ---
 {blocks.map(async (b) => {
   const t = b[lang];
@@ -79,6 +91,27 @@ const row = 'grid grid-cols-[5.5rem_1fr] items-baseline gap-x-[0.5rem] lg:grid-c
               <p class="reply-text lg:col-span-7 lg:col-start-2">{it[lang].answer.map((seg: any, i: number) => (
                 <Fragment><span class="label mr-[0.5rem] uppercase">{seg.speaker}</span><Fragment set:html={soft(seg.text, lang) + (i < it[lang].answer.length - 1 ? ' ' : '')} /></Fragment>
               ))}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+  if (b.type === 'legal') return (
+    <section class="px-[1.875rem] pb-0 pt-[1.5rem] lg:pt-[1.125rem]">
+      <p class="label text-center uppercase">{t.updated}</p>
+      <p class="lead-text mt-[1.875rem] hyphens-auto lg:mt-[3.25rem]" set:html={soft(inline(t.intro), lang)} />
+      <div class="mt-[5.625rem] flex flex-col gap-[3.75rem] lg:mt-[10rem] lg:gap-[5.8125rem]">
+        {b.sections.map((s: any, i: number) => (
+          <div class="grid grid-cols-1 gap-y-[0.75rem] lg:grid-cols-8 lg:gap-x-[1.25rem]">
+            <p class="label lg:pt-[1.125rem]">{String(i + 1).padStart(2, '0')}</p>
+            <div class="lg:col-span-6 lg:col-start-2">
+              <h2 class="page-title" set:html={dots(s[lang].title)} />
+              <div class="legal mt-[1.875rem] hyphens-auto lg:mt-[3.0625rem]">
+                {legalParts(s[lang].content).map((part: any) => part.list
+                  ? <ul class="legal-list intro-text">{part.list.map((li: string) => <li set:html={soft(inline(li), lang)} />)}</ul>
+                  : <p class="intro-text" set:html={soft(inline(part.text), lang)} />)}
+              </div>
             </div>
           </div>
         ))}

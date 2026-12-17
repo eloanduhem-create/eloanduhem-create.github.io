@@ -12,8 +12,9 @@ Proyecto Astro. El diseño es idéntico al sitio HTML anterior; el contenido se 
 - **Menú**: textos y enlaces del menú, el pie y el menú móvil.
 - **Páginas libres**: Office se edita por bloques.
 
-## Todavía sin migrar
-Dígame, Redonda y Privacidad siguen como HTML estático en `public/`. Funcionan por su dirección, pero no se editan aún desde el CMS.
+## Páginas libres
+Office, ¿Dígame?, Redonda y Privacidad se editan en **Páginas libres**. Para crear una página nueva: *New entry*, y añadir sus bloques (foto, introducción, personas, texto legal…). Luego se añade su enlace en **Menú**.
+Los estantes y el reloj de ¿Dígame? son ilustración fija; sus textos y botones sí se editan.
 
 ## En local
 `npm install` y `npm run dev`.

@@ -132,10 +132,11 @@ content:
     format: yaml
     filename: "{primary}.yaml"
     view:
-      fields: [title]
+      fields: [title, template]
       primary: title
     fields:
-      - { name: title, label: Nombre interno, type: string, required: true }
+      - { name: title, label: Nombre interno (da la dirección de la página, sin espacios ni acentos), type: string, required: true }
+      - { name: template, label: Tipo de página, type: select, default: libre, options: { values: [{ value: libre, label: Página libre (bloques) }, { value: digame, label: Página ¿Dígame? (estantes y reloj) }] } }
       - { name: background, label: Color de fondo, type: string }
       - name: es
         label: Español
@@ -143,12 +144,30 @@ content:
         fields:
           - { name: menu_title, label: Título de la página, type: string }
           - { name: meta_title, label: Título de pestaña, type: string }
+          - { name: meta_description, label: Descripción para Google, type: text }
+          - { name: clock_label, label: Texto accesible del reloj (solo ¿Dígame?), type: string }
       - name: ca
         label: Català
         type: object
         fields:
           - { name: menu_title, label: Títol de la pàgina, type: string }
           - { name: meta_title, label: Títol de pestanya, type: string }
+          - { name: meta_description, label: Descripció per a Google, type: text }
+          - { name: clock_label, label: Text accessible del rellotge (només Digui?), type: string }
+      - name: chips
+        label: Botones bajo el título (solo ¿Dígame?)
+        type: object
+        list: true
+        fields:
+          - name: es
+            label: Español
+            type: object
+            fields: [{ name: label, label: Texto, type: string }, { name: url, label: Enlace, type: string }]
+          - name: ca
+            label: Català
+            type: object
+            fields: [{ name: label, label: Text, type: string }, { name: url, label: Enllaç, type: string }]
+          - { name: external, label: Se abre en otra pestaña, type: boolean }
       - name: blocks
         label: Bloques de la página
         type: block
@@ -302,6 +321,42 @@ content:
                         fields:
                           - { name: speaker, label: Quién habla, type: string }
                           - { name: text, label: Texto, type: text }
+          - name: legal
+            label: Texto legal (política de privacidad)
+            fields:
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: updated, label: Línea "Última actualización", type: string }
+                  - { name: intro, label: Introducción, type: text }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: updated, label: Línia "Darrera actualització", type: string }
+                  - { name: intro, label: Introducció, type: text }
+              - name: sections
+                label: Apartados (se numeran solos)
+                type: object
+                list: true
+                fields:
+                  - name: es
+                    label: Español
+                    type: object
+                    fields:
+                      - { name: title, label: Título, type: string }
+                      - name: content
+                        label: "Texto (línea en blanco = nuevo párrafo; '- ' al inicio = lista; **negrita**; [texto](enlace))"
+                        type: text
+                  - name: ca
+                    label: Català
+                    type: object
+                    fields:
+                      - { name: title, label: Títol, type: string }
+                      - name: content
+                        label: "Text (línia en blanc = nou paràgraf; '- ' a l'inici = llista; **negreta**; [text](enllaç))"
+                        type: text
           - name: awards
             label: Premios
             fields:

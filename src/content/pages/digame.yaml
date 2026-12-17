@@ -1,0 +1,29 @@
+title: "Digame"
+template: "digame"
+background: "#e8e2d9"
+es:
+  menu_title: "¿Dígame?"
+  meta_title: "¿Dígame? — Requena Office ®"
+  meta_description: "Contacto — Requena Office. Escríbenos o llámanos: digame@requenaoffice.com, +34 646 84 56 47, Provença 281 3º2ª, Barcelona."
+  clock_label: "Reloj — Provença 281, Barcelona"
+ca:
+  menu_title: "¿Dígame?"
+  meta_title: "Digui? — Requena Office ®"
+  meta_description: "Contacte — Requena Office. Escriu-nos o truca’ns: digame@requenaoffice.com, +34 646 84 56 47, Provença 281 3º2ª, Barcelona."
+  clock_label: "Rellotge — Provença 281, Barcelona"
+chips:
+  - es:
+      label: "Contacto"
+      url: "mailto:digame@requenaoffice.com"
+    ca:
+      label: "Contacte"
+      url: "mailto:digame@requenaoffice.com"
+    external: false
+  - es:
+      label: "Dirección"
+      url: "https://www.google.com/maps/search/?api=1&query=Requena+Office%2C+Carrer+de+Proven%C3%A7a+281%2C+08037+Barcelona"
+    ca:
+      label: "Adreça"
+      url: "https://www.google.com/maps/search/?api=1&query=Requena+Office%2C+Carrer+de+Proven%C3%A7a+281%2C+08037+Barcelona"
+    external: true
+blocks: []

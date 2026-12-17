@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía para editar la web de Requena Office</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 11.5pt/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; max-width: 760px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 26pt; line-height: 1.1; margin: 0 0 6px; }
+  h2 { font-size: 16pt; margin: 34px 0 8px; padding-top: 14px; border-top: 2px solid #1a1a1a; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 20px 0 4px; break-after: avoid; }
+  p, li { margin: 6px 0; }
+  ol, ul { padding-left: 22px; }
+  li { break-inside: avoid; }
+  .sub { color: #555; margin: 0 0 18px; }
+  .box { background: #f3efe8; border-radius: 8px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  .box.warn { background: #fde8e4; }
+  .url { font-family: ui-monospace, Menlo, monospace; font-size: 10pt; background: #eee; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10.5pt; }
+  th, td { border: 1px solid #ccc; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #f3efe8; }
+  b.k { background: #1a1a1a; color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; white-space: nowrap; }
+  .toc li { margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<h1>Cómo editar la web de Requena Office</h1>
+<p class="sub">Guía paso a paso para cambiar textos, fotos y proyectos sin tocar código.</p>
+
+<div class="box">
+  <b>La idea en una frase:</b> entras en un panel de control (el «CMS»), cambias lo que quieras, pulsas <b class="k">Save</b>, y unos 2 minutos después el cambio ya está en la web pública.
+</div>
+
+<h3>Índice</h3>
+<ol class="toc">
+  <li>Antes de empezar: acceso</li>
+  <li>Entrar al panel y reconocer sus partes</li>
+  <li>Cambiar un texto (el caso más simple)</li>
+  <li>Cambiar o subir una foto</li>
+  <li>Editar un proyecto</li>
+  <li>Añadir un proyecto nuevo</li>
+  <li>Cambiar el orden de los proyectos</li>
+  <li>Quitar un proyecto</li>
+  <li>Editar las páginas: Nosotros, Office, Redonda, Privacidad</li>
+  <li>Crear una página nueva</li>
+  <li>Menú, datos de contacto y frase de la home</li>
+  <li>Comprobar que el cambio está publicado</li>
+  <li>Algo no funciona</li>
+  <li>Buenas prácticas</li>
+</ol>
+
+<h2>1. Antes de empezar: acceso</h2>
+<p>El panel usa una cuenta gratuita de <b>GitHub</b> (el lugar donde se guarda la web). Solo hay que hacerlo una vez:</p>
+<ol>
+  <li>Crea una cuenta en <span class="url">github.com</span> (si ya tienes una, úsala).</li>
+  <li>Dinos tu nombre de usuario de GitHub. Te enviaremos una <b>invitación por correo</b> para colaborar en el proyecto.</li>
+  <li>Abre el correo y pulsa <b>Accept invitation</b>. Sin este paso el panel no te dejará entrar.</li>
+</ol>
+
+<h2>2. Entrar al panel</h2>
+<ol>
+  <li>Abre esta dirección (guárdala en favoritos):<br><span class="url">https://app.pagescms.org/github/eloanduhem-create/eloanduhem-create.github.io/main</span></li>
+  <li>Pulsa <b>Sign in with GitHub</b> y acepta.</li>
+  <li>Verás una columna a la izquierda con estas secciones:</li>
+</ol>
+<table>
+  <tr><th>Sección</th><th>Para qué sirve</th></tr>
+  <tr><td><b>Proyectos / Projectes</b></td><td>Cada proyecto: nombre, fotos, textos, categorías, colores.</td></tr>
+  <tr><td><b>Páginas libres / Pàgines</b></td><td>Nosotros, Office, Redonda, Privacidad, y las páginas que crees.</td></tr>
+  <tr><td><b>Menú</b></td><td>Las palabras del menú superior y los enlaces del pie de página.</td></tr>
+  <tr><td><b>Datos del sitio</b></td><td>Correo, dirección y otros datos de contacto.</td></tr>
+  <tr><td><b>Frase de la home</b></td><td>El texto que aparece en la página de inicio.</td></tr>
+  <tr><td><b>Fotos</b> / <b>Vídeos y GIF</b></td><td>La biblioteca de imágenes y vídeos subidos.</td></tr>
+</table>
+<div class="box">La web existe en <b>español y catalán</b>. Casi todos los campos de texto tienen dos versiones: <i>Español</i> y <i>Català</i>. Si cambias un texto, acuérdate de cambiar también la otra lengua.</div>
+
+<h2>3. Cambiar un texto</h2>
+<ol>
+  <li>En la columna izquierda, elige la sección (por ejemplo <b>Proyectos</b>).</li>
+  <li>Pulsa el elemento que quieres editar (por ejemplo <b>Hofmann</b>).</li>
+  <li>Busca el campo (por ejemplo «Texto en español → Texto de la intro») y escribe.</li>
+  <li>Pulsa <b class="k">Save</b> arriba a la derecha.</li>
+  <li>Espera unos 2 minutos y recarga la web (ver punto 12).</li>
+</ol>
+
+<h2>4. Cambiar o subir una foto</h2>
+<ol>
+  <li>En el campo de la foto, pulsa sobre la imagen actual o el botón de subir.</li>
+  <li>Elige una foto ya subida de la biblioteca <b>o</b> pulsa <b>Upload</b> para subir una desde tu ordenador.</li>
+  <li>Selecciónala y pulsa <b class="k">Save</b>.</li>
+</ol>
+<div class="box">
+  <b>Recomendaciones para las fotos</b>
+  <ul>
+    <li>Formato <b>JPG</b> (o PNG). Para vídeos, <b>MP4</b>; para animaciones, <b>GIF</b>.</li>
+    <li>Fotos de buena calidad, de unos <b>2000 a 2500 px de ancho</b>. La web las ajusta y optimiza sola para que carguen rápido.</li>
+    <li>Nombres de archivo sencillos: sin acentos ni espacios (por ejemplo <i>hofmann-portada.jpg</i>).</li>
+    <li>Los vídeos y GIF pesan mucho: cuanto más ligeros, mejor para la web.</li>
+  </ul>
+</div>
+
+<h2>5. Editar un proyecto</h2>
+<p>Al abrir un proyecto verás estos campos, de arriba abajo:</p>
+<table>
+  <tr><th>Campo</th><th>Qué hace</th></tr>
+  <tr><td>Nombre del proyecto</td><td>El título que se ve en la web.</td></tr>
+  <tr><td>Orden</td><td>Posición en la home y en Proyectos (1 = primero). Ver punto 7.</td></tr>
+  <tr><td>Categorías junto al nombre (máx. 3)</td><td>Las etiquetas que aparecen al lado del título del proyecto. Elige de 1 a 3.</td></tr>
+  <tr><td>Categorías (filtros de Proyectos)</td><td>En qué filtros aparece el proyecto en la página Proyectos.</td></tr>
+  <tr><td>Colores</td><td>Fondo, texto y color al pasar el ratón. Se escriben como código hexadecimal, por ejemplo <i>#f33b1c</i>.</td></tr>
+  <tr><td>Foto de la home</td><td>Foto horizontal (ordenador) y vertical (móvil) del carrusel de inicio. «Encuadre» (0 a 1) elige qué parte de la foto queda centrada.</td></tr>
+  <tr><td>Foto de portada</td><td>La foto grande bajo el título del proyecto.</td></tr>
+  <tr><td>Foto de la vignette</td><td>La imagen del proyecto en la página Proyectos.</td></tr>
+  <tr><td>Texto en español / català</td><td>Resumen (home), frase bajo la foto, título y texto de la intro.</td></tr>
+  <tr><td>Galería</td><td>Las fotos del proyecto, por bloques (ver abajo).</td></tr>
+</table>
+
+<h3>La galería, bloque a bloque</h3>
+<p>La galería es una lista de bloques que se muestran de arriba abajo. Cada bloque es de un tipo:</p>
+<ul>
+  <li><b>Una foto o vídeo grande</b> — ocupa todo el ancho.</li>
+  <li><b>Dos fotos</b> — dos columnas.</li>
+  <li><b>Tres fotos</b> — tres columnas.</li>
+  <li><b>Texto + foto</b> — un texto con etiqueta (CONCEPTO…) y una foto, a la izquierda o a la derecha.</li>
+</ul>
+<p><b>Añadir un bloque:</b> pulsa <b>Add an entry</b> al final de la galería y elige el tipo.<br>
+<b>Reordenar:</b> arrastra el bloque por su icono de asa.<br>
+<b>Eliminar:</b> pulsa el icono de papelera del bloque.<br>
+<b>Vídeos:</b> en «Vídeo (alternativa a la foto)» elige un MP4 o GIF; indica la proporción (por ejemplo <i>16/9</i>).</p>
+
+<h2>6. Añadir un proyecto nuevo</h2>
+<ol>
+  <li>Entra en <b>Proyectos</b> y pulsa <b>Add an entry</b> (arriba a la derecha).</li>
+  <li>Rellena el nombre, el orden, las categorías, los colores, las fotos y los textos (en español <u>y</u> en catalán).</li>
+  <li>Añade los bloques de la galería.</li>
+  <li>Pulsa <b class="k">Save</b>. El proyecto aparece solo en la home, en Proyectos y tiene su propia página.</li>
+</ol>
+<div class="box">Rellena todo lo que se pueda antes de guardar. Si un campo importante queda vacío, el proyecto saldrá incompleto en la web.</div>
+
+<h2>7. Cambiar el orden de los proyectos</h2>
+<p>El orden depende del número del campo <b>Orden</b>: el 1 sale primero, luego el 2, etc. Para mover un proyecto, cambia su número (y el de los que se desplazan) y guarda. Si dos proyectos tienen el mismo número, no se sabe cuál sale antes: usa números distintos.</p>
+
+<h2>8. Quitar un proyecto</h2>
+<ol>
+  <li>Abre el proyecto en <b>Proyectos</b>.</li>
+  <li>Pulsa el menú de los tres puntos (o el icono de papelera) y elige <b>Delete</b>.</li>
+</ol>
+<div class="box warn">Borrar es serio. Si te equivocas, avísanos: todo queda guardado en el historial y se puede recuperar.</div>
+
+<h2>9. Editar las páginas (Nosotros, Office, Redonda, Privacidad)</h2>
+<p>Están en <b>Páginas libres / Pàgines</b>. Cada página es una lista de <b>bloques</b>, igual que la galería de los proyectos:</p>
+<table>
+  <tr><th>Bloque</th><th>Para qué</th></tr>
+  <tr><td>Foto grande de portada</td><td>Una foto a todo el ancho arriba.</td></tr>
+  <tr><td>Introducción</td><td>Título, texto y un botón opcional con enlace.</td></tr>
+  <tr><td>Personas</td><td>Foto, nombre y biografía de cada persona del equipo.</td></tr>
+  <tr><td>Foto ancha / Foto pequeña</td><td>Imágenes sueltas entre bloques de texto.</td></tr>
+  <tr><td>Manifiesto</td><td>Foto, título, texto y lista de líneas.</td></tr>
+  <tr><td>Preguntas frecuentes</td><td>Preguntas y respuestas.</td></tr>
+  <tr><td>Premios</td><td>Lista de premios con año, imagen y nombre.</td></tr>
+  <tr><td>Texto legal</td><td>Política de privacidad. Apartados numerados automáticamente. Línea en blanco = nuevo párrafo; <i>- </i> al inicio = lista; <i>**texto**</i> = negrita.</td></tr>
+</table>
+<p>Se añaden, reordenan y eliminan igual que los bloques de una galería. La página <b>Office</b> (la de los estantes y el reloj) tiene además los «botones bajo el título» y el texto del reloj.</p>
+<div class="box">«Nombre interno» de una página (campo <i>title</i>) determina su dirección web. <b>No lo cambies</b> en las páginas existentes: se rompería el enlace.</div>
+
+<h2>10. Crear una página nueva</h2>
+<ol>
+  <li>En <b>Páginas libres / Pàgines</b> pulsa <b>Add an entry</b>.</li>
+  <li><b>Nombre interno:</b> una sola palabra, en minúsculas, sin espacios ni acentos (por ejemplo <i>prensa</i>). Será la dirección: <i>…/prensa.html</i> (y <i>…/prensa-cat.html</i> en catalán).</li>
+  <li><b>Tipo de página:</b> «Página libre (bloques)» para casi todo.</li>
+  <li>Rellena el título y los textos de pestaña en español y catalán, y añade los bloques que quieras.</li>
+  <li>Pulsa <b class="k">Save</b>.</li>
+  <li>Para que aparezca en el menú, ve a <b>Menú</b> y añade una entrada con el enlace <i>prensa.html</i> (español) y <i>prensa-cat.html</i> (catalán).</li>
+</ol>
+
+<h2>11. Menú, contacto y frase de la home</h2>
+<ul>
+  <li><b>Menú:</b> cambia las palabras del menú (ahora <i>Proyecto – Nosotros – Office</i>) y sus enlaces, y los enlaces del pie (Instagram, Redonda, LinkedIn…).</li>
+  <li><b>Datos del sitio:</b> correo y dirección que se muestran en el pie de página.</li>
+  <li><b>Frase de la home:</b> el texto de la página de inicio, en español y catalán.</li>
+</ul>
+
+<h2>12. Comprobar que el cambio está publicado</h2>
+<ol>
+  <li>Tras <b class="k">Save</b>, espera <b>1 a 3 minutos</b>.</li>
+  <li>Abre la web: <span class="url">https://eloanduhem-create.github.io</span> y recarga con <b>Ctrl + Shift + R</b> (Windows) o <b>Cmd + Shift + R</b> (Mac).</li>
+  <li>Si sigues sin ver el cambio, prueba en una ventana privada: a veces el navegador guarda la versión antigua.</li>
+</ol>
+<p>Puedes ver el progreso de la publicación en <span class="url">github.com/eloanduhem-create/eloanduhem-create.github.io/actions</span>: un círculo amarillo significa «publicando», una marca verde «publicado», una cruz roja «error».</p>
+
+<h2>13. Algo no funciona</h2>
+<table>
+  <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+  <tr><td>No veo el cambio en la web</td><td>Espera 3 minutos, recarga con Ctrl/Cmd + Shift + R, o prueba en ventana privada.</td></tr>
+  <tr><td>El panel no me deja entrar</td><td>Comprueba que aceptaste la invitación de GitHub (punto 1) y que entras con la cuenta correcta.</td></tr>
+  <tr><td>La publicación sale con una cruz roja</td><td>Probablemente un campo está vacío o mal escrito (un color sin <i>#</i>, un enlace roto…). Revisa lo último que cambiaste o avísanos.</td></tr>
+  <tr><td>Un proyecto sale incompleto o vacío</td><td>Revisa que tenga nombre, orden, al menos una categoría y las fotos principales.</td></tr>
+  <tr><td>Me equivoqué y quiero volver atrás</td><td>No te preocupes: todo cambio queda guardado y se puede recuperar. Avísanos indicando qué página y a qué hora.</td></tr>
+</table>
+
+<h2>14. Buenas prácticas</h2>
+<ul>
+  <li>Haz <b>un cambio a la vez</b> y comprueba que se ve bien antes de hacer el siguiente.</li>
+  <li>Cambia siempre las <b>dos lenguas</b> (español y catalán).</li>
+  <li>No edites a la vez dos personas el mismo proyecto.</li>
+  <li>No cambies los «nombres internos» de las páginas ni los de los archivos ya existentes.</li>
+  <li>Sube fotos con nombres simples, sin acentos ni espacios.</li>
+  <li>Mira la web también en el <b>móvil</b> después de cada cambio importante.</li>
+</ul>
+
+<h2>Más adelante: dominio propio</h2>
+<p>Hoy la web vive en <span class="url">eloanduhem-create.github.io</span>. Cuando tengáis un dominio propio (por ejemplo <i>requenaoffice.com</i>) se puede conectar en unos minutos y todo lo explicado aquí seguirá funcionando igual. Solo hay que pedírnoslo.</p>
+
+</body>
+</html>

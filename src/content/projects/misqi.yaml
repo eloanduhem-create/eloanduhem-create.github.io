@@ -1,66 +1,104 @@
-title: "Misqi"
+title: Misqi
 order: 5
 main_categories:
   - "identidad"
 categories:
-  - "identidad"
-  - "campana"
+  - identidad
+  - campana
+  - packaging
 colors:
   background: "#01c740"
   text: "#000000"
   hover: "#f33b1c"
+dot_blend: false
 slide:
-  desktop: "../../assets/projects/misqi/cover.jpg"
-  mobile: "../../assets/projects/misqi/slide-mobile.jpg"
+  desktop: ../../assets/projects/misqi/cover.jpg
+  mobile: ../../assets/projects/misqi/slide-mobile.jpg
   focus_x: 0.5
   focus_y: 0.5
 cover:
-  desktop: "../../assets/projects/misqi/cover.jpg"
-  mobile: "../../assets/projects/misqi/slide-mobile.jpg"
+  desktop: ../../assets/projects/misqi/cover.jpg
+  mobile: ../../assets/projects/misqi/slide-mobile.jpg
 card:
-  desktop: "../../assets/projects/misqi/card-desktop.jpg"
-  mobile: "../../assets/projects/misqi/card-mobile.jpg"
+  desktop: ../../assets/projects/misqi/card-desktop.jpg
+  mobile: ../../assets/projects/misqi/card-mobile.jpg
 es:
-  summary: "Repetir por gusto — Cuando algo está buenísimo, las palabras se quedan cortas. Misqi convierte la expresión espontánea de satisfacción «mmmm» en un sistema gráfico donde las letras se multiplican y las palabras se alargan. Una identidad que traslada el placer de saborear al propio lenguaje."
-  caption: "Repetir por gusto"
-  intro_title: "Las buenas noticias"
-  intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+  summary: >-
+    Repetir por gusto — Cuando algo está buenísimo, las palabras se quedan
+    cortas. Misqi convierte la expresión espontánea de satisfacción «mmmm» en un
+    sistema gráfico donde las letras se multiplican y las palabras se alargan.
+    Una identidad que traslada el placer de saborear al propio lenguaje.
+  caption: Repetir por gusto
+  intro_title: Las buenas noticias
+  intro_text: >-
+    Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su
+    propia marca en el primer titular. Una tipografía protagonista, su icónico
+    smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva
+    las buenas noticias a cada café.
 ca:
-  summary: "Repetir per gust — Quan alguna cosa està bonís‌sima, les paraules es queden curtes. Misqi converteix l’expres‌sió espontània de satisfacció «mmmm» en un sistema gràfic on les lletres es multipliquen i les paraules s’allarguen. Una identitat que trasllada el plaer d’as‌saborir al propi llenguatge."
-  caption: "Repetir per gust"
-  intro_title: "Les bones notícies"
-  intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+  summary: >-
+    Repetir per gust — Quan alguna cosa està bonís‌sima, les paraules es queden
+    curtes. Misqi converteix l’expres‌sió espontània de satisfacció «mmmm» en un
+    sistema gràfic on les lletres es multipliquen i les paraules s’allarguen.
+    Una identitat que trasllada el plaer d’as‌saborir al propi llenguatge.
+  caption: Repetir per gust
+  intro_title: Les bones notícies
+  intro_text: >-
+    Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la
+    seva pròpia marca en el primer titular. Una tipografia protagonista, el seu
+    icònic smiley renovat sense perdre reconeixement i un llenguatge editorial
+    que porta les bones notícies a cada cafè.
 gallery:
-  - type: "two"
-    images:
-      - "../../assets/projects/misqi/slide-mobile.jpg"
-      - "../../assets/projects/misqi/slide-mobile.jpg"
-  - type: "full"
-    image: "../../assets/projects/misqi/cover.jpg"
-  - type: "text_photo"
-    photo_side: "left"
+  - images:
+      - ../../assets/projects/misqi/slide-mobile.jpg
+      - ../../assets/projects/misqi/slide-mobile.jpg
+    type: two
+  - image: ../../assets/projects/misqi/cover.jpg
+    type: full
+  - photo_side: left
+    image: ../../assets/projects/misqi/slide-mobile.jpg
     es:
-      label: "CONCEPTO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: CONCEPTO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "CONCEPTE"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/misqi/slide-mobile.jpg"
-  - type: "full"
-    image: "../../assets/projects/misqi/cover.jpg"
-  - type: "three"
-    images:
-      - "../../assets/projects/misqi/slide-mobile.jpg"
-      - "../../assets/projects/misqi/slide-mobile.jpg"
-      - "../../assets/projects/misqi/slide-mobile.jpg"
-  - type: "text_photo"
-    photo_side: "right"
+      label: CONCEPTE
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - image: ../../assets/projects/misqi/cover.jpg
+    type: full
+  - images:
+      - ../../assets/projects/misqi/slide-mobile.jpg
+      - ../../assets/projects/misqi/slide-mobile.jpg
+      - ../../assets/projects/misqi/slide-mobile.jpg
+    type: three
+  - photo_side: right
+    image: ../../assets/projects/misqi/cover.jpg
     es:
-      label: "RESULTADO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: RESULTADO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "RESULTAT"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/misqi/cover.jpg"
-  - type: "full"
-    image: "../../assets/projects/misqi/cover.jpg"
+      label: RESULTAT
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - image: ../../assets/projects/misqi/cover.jpg
+    type: full

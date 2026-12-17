@@ -85,6 +85,7 @@ content:
       - name: gallery
         label: Galería
         type: block
+        blockKey: type
         list: true
         blocks:
           - name: full

@@ -7,7 +7,7 @@ import { catLabel, home, site, type Lang } from '../lib/data';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const sfx = lang === 'ca' ? '-cat' : '';
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', (p) => p.data.show_on_home)).sort((a, b) => a.data.order - b.data.order);
 
 const slides = await Promise.all(
   projects.map(async (p) => {

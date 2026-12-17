@@ -10,6 +10,7 @@ colors:
   text: "#000000"
   hover: "#e8e2d9"
 dot_blend: false
+show_on_home: false
 slide:
   desktop: ../../assets/projects/knahia/cover.jpg
   mobile: ../../assets/projects/knahia/slide-mobile.jpg

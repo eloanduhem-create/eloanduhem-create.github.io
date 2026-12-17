@@ -49,8 +49,9 @@ content:
           - { name: hover, label: Color al pasar el ratón, type: string }
           - { name: over, label: Color sobre la foto (opcional), type: string }
       - { name: dot_blend, label: Punto del cursor en modo mezcla, type: boolean }
+      - { name: show_on_home, label: Mostrar este proyecto en la home (carrusel de inicio), type: boolean, default: true }
       - name: slide
-        label: Foto de la home
+        label: Foto de la home (solo si se muestra en la home)
         type: object
         fields:
           - { name: desktop, label: Foto horizontal (ordenador), type: image, options: { media: photos } }

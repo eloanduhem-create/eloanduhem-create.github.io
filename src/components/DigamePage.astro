@@ -5,6 +5,7 @@ import type { Lang } from '../lib/data';
 interface Props { slug: string; lang: Lang; data: any; }
 const { slug, lang, data } = Astro.props;
 const t = data[lang];
+const home = lang === 'ca' ? 'index-cat.html' : 'index.html';
 const other = `${slug}${lang === 'ca' ? '' : '-cat'}.html`;
 // The collage (shelves + objects + clock) is the artwork of this page: it is kept as it was designed
 const collage = fill(chunk('digame.collage'), { CLOCK_LABEL: t.clock_label ?? '' });
@@ -12,7 +13,7 @@ const collage = fill(chunk('digame.collage'), { CLOCK_LABEL: t.clock_label ?? ''
 <BaseLayout lang={lang} kind="digame" title={t.meta_title} description={t.meta_description} file={slug} switchHref={other} ogAlt={t.meta_title}>
   <header slot="header" class="relative h-[5.40625rem] lg:h-[6.95312rem]">
     <div class="absolute left-1/2 top-[1.3875rem] -translate-x-1/2 lg:top-[0.81563rem]">
-      <h1 class="whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem]">{t.menu_title}</h1>
+      <h1 class="whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem]"><a href={home}>{t.menu_title}</a></h1>
       <ul class="absolute left-1/2 top-full mt-[0.5rem] flex -translate-x-1/2 gap-[0.375rem] lg:left-full lg:top-[0.8094rem] lg:ml-[0.9375rem] lg:mt-0 lg:translate-x-0 lg:translate-y-0">
         {data.chips.map((c: any) => (
           <li><a href={c[lang].url} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} class="chip label uppercase chip-box">{c[lang].label}</a></li>

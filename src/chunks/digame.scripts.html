@@ -70,7 +70,9 @@
         function distance() { return window.scrollY / SCROLL_STEP; }
         var lastD = distance();
         function pose(p) { return ((Math.round(p) % POSES) + POSES) % POSES; }
+        var lastFrame = -1;
         function show(frame) {
+          if (frame === lastFrame) return; lastFrame = frame; // no repaint when the pose has not changed
           var x = (frame * 100 / (FRAMES - 1)) + '%';
           runners.forEach(function (r) { r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; });
         }
@@ -302,25 +304,30 @@
       stage.addEventListener('pointerup', release);
       stage.addEventListener('pointercancel', release);
       stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) show(-1); });
-      // finger: a drag that starts on an object moves it (the page does not scroll for that gesture); a tap shows its photo; a swipe that starts on an empty part of the stage scrolls the page as usual
+      // finger: on a phone the objects stay where they are. A tap on an object shows / hides its photo; a swipe (even one that starts on an object) just scrolls the page.
+      // (On a wide touch screen, 1024px and more, the objects can still be moved with a finger, like with the mouse.)
+      var tap = null;
       stage.addEventListener('touchstart', function (e) {
         if (e.touches.length !== 1) return;
         var t = e.touches[0], p = posXY(t.clientX, t.clientY), i = hit(p[0], p[1]);
         if (i < 0) return;
-        e.preventDefault();
-        startDrag(i, p);
+        if (wide.matches) { e.preventDefault(); startDrag(i, p); return; }
+        tap = { i: i, x: t.clientX, y: t.clientY };
       }, { passive: false });
       stage.addEventListener('touchmove', function (e) {
-        if (!drag) return;
-        e.preventDefault();
-        var t = e.touches[0]; moveDrag(posXY(t.clientX, t.clientY));
+        if (drag) { e.preventDefault(); var t = e.touches[0]; moveDrag(posXY(t.clientX, t.clientY)); return; }
+        if (tap) { var q = e.touches[0]; if (Math.hypot(q.clientX - tap.x, q.clientY - tap.y) > 8) tap = null; }   // it is a scroll, not a tap
       }, { passive: false });
       function touchEnd(e) {
-        if (!drag) return;
-        e.preventDefault();
-        var d = endDrag();
-        if (d && !d.moved) show(d.i === on ? -1 : d.i);   // a tap: shows / hides the photo of the object
-        else show(-1);
+        if (drag) {
+          e.preventDefault();
+          var d = endDrag();
+          if (d && !d.moved) show(d.i === on ? -1 : d.i);   // a tap: shows / hides the photo of the object
+          else show(-1);
+          return;
+        }
+        if (tap && e.type === 'touchend') { e.preventDefault(); show(tap.i === on ? -1 : tap.i); }
+        tap = null;
       }
       stage.addEventListener('touchend', touchEnd, { passive: false });
       stage.addEventListener('touchcancel', touchEnd, { passive: false });

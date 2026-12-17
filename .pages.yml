@@ -140,7 +140,7 @@ content:
       fields: [title, template]
       primary: title
     fields:
-      - { name: title, label: Nombre de la página (en una página nueva: una palabra, minúsculas, sin espacios ni acentos; será su dirección web), type: string, required: true }
+      - { name: title, label: "Nombre de la página (en una página nueva: una sola palabra, minúsculas, sin espacios ni acentos; será su dirección web)", type: string, required: true }
       - { name: template, label: Tipo de página, type: select, default: libre, options: { values: [{ value: libre, label: Página libre (bloques) }, { value: digame, label: Página Office (estantes y reloj) }] } }
       - { name: background, label: Color de fondo, type: string }
       - name: es

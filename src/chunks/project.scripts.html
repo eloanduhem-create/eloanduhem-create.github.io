@@ -71,7 +71,9 @@
         function distance() { return window.scrollY / SCROLL_STEP; }
         var lastD = distance();
         function pose(p) { return ((Math.round(p) % POSES) + POSES) % POSES; }
+        var lastFrame = -1;
         function show(frame) {
+          if (frame === lastFrame) return; lastFrame = frame; // no repaint when the pose has not changed
           var x = (frame * 100 / (FRAMES - 1)) + '%';
           runners.forEach(function (r) { r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; });
         }

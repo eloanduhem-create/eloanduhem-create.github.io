@@ -1,6 +1,7 @@
 title: Hofmann
 order: 1
-main_category: identidad
+main_categories:
+  - "identidad"
 categories:
   - identidad
   - packaging

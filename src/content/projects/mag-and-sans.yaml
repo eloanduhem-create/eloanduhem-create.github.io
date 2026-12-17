@@ -1,6 +1,7 @@
 title: "Mag & Sans"
 order: 2
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "packaging"

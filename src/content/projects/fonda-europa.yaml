@@ -1,6 +1,7 @@
 title: "Fonda Europa"
 order: 9
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "editorial"

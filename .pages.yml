@@ -18,17 +18,21 @@ content:
     format: yaml
     filename: "{primary}.yaml"
     view:
-      fields: [title, order, main_category]
+      fields: [title, order, main_categories]
       primary: title
       sort: [order]
       default: { sort: order, order: asc }
     fields:
       - { name: title, label: Nombre del proyecto, type: string, required: true }
       - { name: order, label: Orden (1 = primero), type: number, required: true }
-      - name: main_category
-        label: Categoría principal
+      - name: main_categories
+        label: Categorías junto al nombre del proyecto (máx. 3)
         type: select
+        required: true
         options:
+          multiple: true
+          min: 1
+          max: 3
           values: [identidad, ilustracion, campana, packaging, editorial]
       - name: categories
         label: Categorías (filtros de Proyectos)

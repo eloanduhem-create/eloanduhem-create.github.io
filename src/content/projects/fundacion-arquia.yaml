@@ -1,6 +1,7 @@
 title: "Fundación Arquia"
 order: 6
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "campana"

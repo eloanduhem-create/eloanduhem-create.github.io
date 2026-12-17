@@ -38,7 +38,7 @@ const projects = defineCollection({
     z.preprocess(dropEmpty, z.object({
       title: z.string(),
       order: z.number(),
-      main_category: z.string(),
+      main_categories: z.preprocess((v) => (Array.isArray(v) ? v.flat() : v ? [v] : v), z.array(z.string()).min(1).max(3)),
       categories: z.preprocess((v) => (Array.isArray(v) ? v.flat() : v), z.array(z.string())),
       colors: z.object({ background: z.string(), text: z.string(), hover: z.string().optional(), over: z.string().optional() }),
       dot_blend: z.boolean().optional(),

@@ -1,6 +1,7 @@
 title: "Misqi"
 order: 5
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "campana"

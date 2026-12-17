@@ -1,6 +1,7 @@
 title: "Knahia"
 order: 11
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "editorial"

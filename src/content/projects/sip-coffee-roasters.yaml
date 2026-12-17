@@ -1,6 +1,7 @@
 title: "Sip Coffee Roasters"
 order: 7
-main_category: "packaging"
+main_categories:
+  - "packaging"
 categories:
   - "packaging"
   - "identidad"

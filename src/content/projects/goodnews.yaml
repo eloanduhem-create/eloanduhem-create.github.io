@@ -1,6 +1,7 @@
 title: "GoodNews"
 order: 3
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "packaging"

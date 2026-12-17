@@ -1,6 +1,7 @@
 title: "Garden Pizza"
 order: 10
-main_category: "packaging"
+main_categories:
+  - "packaging"
 categories:
   - "packaging"
   - "ilustracion"

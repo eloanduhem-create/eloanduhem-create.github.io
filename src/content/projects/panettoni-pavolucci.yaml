@@ -1,6 +1,7 @@
 title: "Panettoni Pavolucci"
 order: 8
-main_category: "packaging"
+main_categories:
+  - "packaging"
 categories:
   - "packaging"
   - "campana"

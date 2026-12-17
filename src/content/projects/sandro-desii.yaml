@@ -1,6 +1,7 @@
 title: "Sandro Desii"
 order: 4
-main_category: "identidad"
+main_categories:
+  - "identidad"
 categories:
   - "identidad"
   - "packaging"

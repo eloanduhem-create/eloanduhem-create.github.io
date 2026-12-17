@@ -42,7 +42,7 @@ const projects = defineCollection({
       categories: z.preprocess((v) => (Array.isArray(v) ? v.flat() : v), z.array(z.string())),
       colors: z.object({ background: z.string(), text: z.string(), hover: z.string().optional(), over: z.string().optional() }),
       dot_blend: z.boolean().optional(),
-      slide: z.object({ desktop: image(), mobile: image().optional(), focus_x: z.number().default(0.5), focus_y: z.number().default(0.5) }),
+      slide: z.object({ desktop: image().optional(), mobile: image().optional(), focus_x: z.number().default(0.5), focus_y: z.number().default(0.5) }).default({ focus_x: 0.5, focus_y: 0.5 }), // empty in the CMS = the cover photo is used
       cover: z.object({ desktop: image(), mobile: image().optional() }),
       card: z.object({ desktop: image(), mobile: image().optional() }),
       es: lang,

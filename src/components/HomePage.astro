@@ -12,8 +12,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const slides = await Promise.all(
   projects.map(async (p) => {
     const d = p.data;
-    const desktop = await getImage({ src: d.slide.desktop, width: 2400, format: 'webp', quality: 82 });
-    const mobile = await getImage({ src: d.slide.mobile ?? d.slide.desktop, width: 1100, format: 'webp', quality: 82 });
+    const desktop = await getImage({ src: d.slide.desktop ?? d.cover.desktop, width: 2400, format: 'webp', quality: 82 });
+    const mobile = await getImage({ src: d.slide.mobile ?? d.slide.desktop ?? d.cover.mobile ?? d.cover.desktop, width: 1100, format: 'webp', quality: 82 });
     return { slug: p.id, d, desktop, mobile };
   }),
 );

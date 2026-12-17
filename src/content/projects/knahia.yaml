@@ -11,6 +11,8 @@ colors:
   hover: "#e8e2d9"
 dot_blend: false
 slide:
+  desktop: ../../assets/projects/knahia/cover.jpg
+  mobile: ../../assets/projects/knahia/slide-mobile.jpg
   focus_x: 0.5
   focus_y: 0.5
 cover:

@@ -37,18 +37,20 @@ export function marksHtml(lang: Lang, switchHref: string, isHome = false) {
   });
 }
 
-export function footerHtml(lang: Lang, switchHref: string) {
+export function footerHtml(lang: Lang, switchHref: string, colorLogo = false) {
   const footerMenu = menu.items
     .map((i: any) => `<a href="${esc(i[lang].url)}" class="link-soft">${esc(i[lang].label)}</a>`)
     .join('<br>\n            ');
   const contact = `<a href="mailto:${esc(site.contact.email)}" class="link-soft">${esc(site.contact.email)}</a><br>
             ${esc(site.contact.address_line_1)}<br>
             ${esc(site.contact.address_line_2)}`;
-  return fill(chunk(`frame.${lang}.footer`), {
+  const html = fill(chunk(`frame.${lang}.footer`), {
     FOOTER_MENU: footerMenu,
     MEDIA: mediaLinks(lang, 'link-soft'),
     CONTACT: contact,
     LANG: langChips(lang, switchHref),
     BACK_TOP: lang === 'es' ? 'Requena Office ® — volver arriba' : 'Requena Office ® — tornar a dalt',
   });
+  // Office (Dígame) page: every letter of the footer logo has its own colour
+  return colorLogo ? html.replace(/<svg viewBox="0 0 1726\.1 229\.54".*?<\/svg>/s, () => chunk('digame.logo.svg')) : html;
 }

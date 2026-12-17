@@ -30,7 +30,7 @@ const headHtml = fill(chunk(`${kind}.head`), {
 const scriptsHtml = fill(chunk(`${kind}.scripts`), scriptsExtra);
 // The gap above the footer is bigger on project pages than on the other pages
 const footer = kind === 'project' ? footerHtml(lang, switchHref)
-  : footerHtml(lang, switchHref).replace('mt-[5.625rem] lg:mt-[10rem]', 'mt-[3.75rem] lg:mt-[5.625rem]');
+  : footerHtml(lang, switchHref, kind === 'digame').replace('mt-[5.625rem] lg:mt-[10rem]', 'mt-[3.75rem] lg:mt-[5.625rem]');
 const esFile = `${file}.html`;
 const caFile = `${file}-cat.html`;
 ---

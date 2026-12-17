@@ -1,78 +1,116 @@
-title: "Hofmann"
+title: Hofmann
 order: 1
-main_category: "identidad"
+main_category: identidad
 categories:
-  - "identidad"
-  - "ilustracion"
+  - - identidad
+  - - ilustracion
 colors:
   background: "#0043ff"
   text: "#000000"
   hover: "#f33b1c"
+dot_blend: false
 slide:
-  desktop: "../../assets/projects/hofmann/slide-desktop.jpg"
-  mobile: "../../assets/projects/hofmann/slide-mobile.jpg"
+  desktop: ../../assets/projects/hofmann/slide-desktop.jpg
+  mobile: ../../assets/projects/hofmann/slide-mobile.jpg
   focus_x: 0.5
   focus_y: 0.5
 cover:
-  desktop: "../../assets/projects/hofmann/cover.webp"
+  desktop: ../../assets/projects/hofmann/cover.webp
+  mobile: ../../assets/projects/hofmann/slide-mobile.jpg
 card:
-  desktop: "../../assets/projects/hofmann/card-desktop.jpg"
+  desktop: ../../assets/projects/hofmann/card-desktop.jpg
 es:
-  summary: "Una letra como materia prima — Referente de la pastelería desde 1983, Hofmann renueva su imagen global a partir de su propia inicial. Un universo de formas y patrones en constante transformación que conecta tradición y vanguardia, respetando su legado y acompañando su vocación internacional."
-  caption: "Una letra como materia prima"
-  intro_title: "Las buenas noticias"
-  intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+  summary: >-
+    Una letra como materia prima — Referente de la pastelería desde 1983,
+    Hofmann renueva su imagen global a partir de su propia inicial. Un universo
+    de formas y patrones en constante transformación que conecta tradición y
+    vanguardia, respetando su legado y acompañando su vocación internacional.
+  caption: Una letra como materia prima
+  intro_title: Las buenas noticias
+  intro_text: >-
+    Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su
+    propia marca en el primer titular. Una tipografía protagonista, su icónico
+    smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva
+    las buenas noticias a cada café.
 ca:
-  summary: "Una lletra com a matèria primera — Referent de la pastis‌seria des del 1983, Hofmann renova la seva imatge global a partir de la seva pròpia inicial. Un univers de formes i patrons en constant transformació que connecta tradició i avantguarda, respectant el seu llegat i acompanyant la seva vocació internacional."
-  caption: "Una lletra com a matèria primera"
-  intro_title: "Les bones notícies"
-  intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+  summary: >-
+    Una lletra com a matèria primera — Referent de la pastis‌seria des del 1983,
+    Hofmann renova la seva imatge global a partir de la seva pròpia inicial. Un
+    univers de formes i patrons en constant transformació que connecta tradició
+    i avantguarda, respectant el seu llegat i acompanyant la seva vocació
+    internacional.
+  caption: Una lletra com a matèria primera
+  intro_title: Les bones notícies
+  intro_text: >-
+    Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la
+    seva pròpia marca en el primer titular. Una tipografia protagonista, el seu
+    icònic smiley renovat sense perdre reconeixement i un llenguatge editorial
+    que porta les bones notícies a cada cafè.
 gallery:
-  - type: "two"
-    images:
-      - "../../assets/projects/hofmann/hofmann-14479.webp"
-      - "../../assets/projects/hofmann/hofmann-15153.webp"
-  - type: "full"
-    image: "../../assets/projects/hofmann/hofmann-17257-31.webp"
-  - type: "text_photo"
-    photo_side: "left"
+  - images:
+      - ../../assets/projects/hofmann/hofmann-14479.webp
+      - ../../assets/projects/hofmann/hofmann-15153.webp
+    type: two
+  - image: ../../assets/projects/hofmann/hofmann-17257-31.webp
+    type: full
+  - photo_side: left
+    file: /media/videos/hofmann-clean.mp4
+    aspect: 4/5
     es:
-      label: "CONCEPTO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: CONCEPTO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "CONCEPTE"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    file: "/media/videos/hofmann-clean.mp4"
-    aspect: "4/5"
-  - type: "full"
-    image: "../../assets/projects/hofmann/hofmann-17257.webp"
-  - type: "three"
-    images:
-      - "../../assets/projects/hofmann/hofmann-16027.webp"
-      - "../../assets/projects/hofmann/hofmann-16047.webp"
-      - "../../assets/projects/hofmann/hofmann-17226.webp"
-  - type: "text_photo"
-    photo_side: "right"
+      label: CONCEPTE
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - image: ../../assets/projects/hofmann/hofmann-17257.webp
+    type: full
+  - images:
+      - ../../assets/projects/hofmann/hofmann-16027.webp
+      - ../../assets/projects/hofmann/hofmann-16047.webp
+      - ../../assets/projects/hofmann/hofmann-17226.webp
+    type: three
+  - photo_side: right
+    image: ../../assets/projects/hofmann/hofmann-17620.webp
     es:
-      label: "RESULTADO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: RESULTADO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "RESULTAT"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/hofmann/hofmann-17620.webp"
-  - type: "full"
-    image: "../../assets/projects/hofmann/hofmann-18331.webp"
-  - type: "two"
-    images:
-      - "../../assets/projects/hofmann/hofmann-17236.webp"
-      - "../../assets/projects/hofmann/hofmann-17238.webp"
-  - type: "three"
-    images:
-      - "../../assets/projects/hofmann/hofmann-17243.webp"
-      - "../../assets/projects/hofmann/hofmann-17273.webp"
-      - "../../assets/projects/hofmann/hofmann-17632.webp"
-  - type: "two"
-    images:
-      - "../../assets/projects/hofmann/hofmann-18115.webp"
-      - "../../assets/projects/hofmann/hofmann-2280.webp"
-
+      label: RESULTAT
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - image: ../../assets/projects/hofmann/hofmann-18331.webp
+    type: full
+  - images:
+      - ../../assets/projects/hofmann/hofmann-17236.webp
+      - ../../assets/projects/hofmann/hofmann-17238.webp
+    type: two
+  - images:
+      - ../../assets/projects/hofmann/hofmann-17243.webp
+      - ../../assets/projects/hofmann/hofmann-17273.webp
+      - ../../assets/projects/hofmann/hofmann-17632.webp
+    type: three
+  - images:
+      - ../../assets/projects/hofmann/hofmann-18115.webp
+      - ../../assets/projects/hofmann/hofmann-2280.webp
+    type: two

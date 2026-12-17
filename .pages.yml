@@ -20,7 +20,7 @@ content:
     view:
       fields: [title, order, main_category]
       primary: title
-      sort: [order]
+      sort: order
     fields:
       - { name: title, label: Nombre del proyecto, type: string, required: true }
       - { name: order, label: Orden (1 = primero), type: number, required: true }
@@ -34,7 +34,6 @@ content:
         type: select
         list: true
         options:
-          multiple: true
           values: [identidad, ilustracion, campana, packaging, editorial]
       - name: colors
         label: Colores
@@ -146,13 +145,189 @@ content:
           - { name: meta_title, label: Títol de pestanya, type: string }
       - name: blocks
         label: Bloques de la página
-        type: object
+        type: block
+        blockKey: type
         list: true
-        fields:
-          - { name: type, label: Tipo de bloque, type: select, options: { values: [hero_photo, intro, people, wide_photo, manifesto, small_photo, faq, awards] } }
-          - { name: image, label: Foto, type: image, options: { media: photos } }
-          - { name: es, label: Español (campos según bloque), type: object }
-          - { name: ca, label: Català (campos según bloque), type: object }
+        blocks:
+          - name: hero_photo
+            label: Foto grande de portada
+            fields:
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+          - name: intro
+            label: Introducción
+            fields:
+              - { name: chip_link, label: Enlace del botón, type: string }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Texto, type: text }
+                  - { name: chip_label, label: Texto del botón, type: string }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Texto, type: text }
+                  - { name: chip_label, label: Texto del botón, type: string }
+          - name: people
+            label: Personas
+            fields:
+              - name: people
+                label: Personas
+                type: object
+                list: true
+                fields:
+                  - { name: image, label: Foto, type: image, options: { media: photos } }
+                  - { name: name, label: Nombre, type: string }
+                  - name: es
+                    label: Español
+                    type: object
+                    fields:
+                      - { name: alt, label: Texto alternativo, type: string }
+                      - { name: bio, label: Biografía, type: text }
+                  - name: ca
+                    label: Català
+                    type: object
+                    fields:
+                      - { name: alt, label: Texto alternativo, type: string }
+                      - { name: bio, label: Biografía, type: text }
+          - name: wide_photo
+            label: Foto ancha
+            fields:
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - { name: mobile_focus, label: Encuadre en móvil (ej. 37% 50%), type: string }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+          - name: manifesto
+            label: Manifiesto
+            fields:
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Texto, type: text }
+                  - { name: label, label: Etiqueta, type: string }
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+                  - { name: lines, label: Líneas de la lista, type: string, list: true }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Texto, type: text }
+                  - { name: label, label: Etiqueta, type: string }
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+                  - { name: lines, label: Líneas de la lista, type: string, list: true }
+          - name: small_photo
+            label: Foto pequeña
+            fields:
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: alt, label: Texto alternativo de la foto, type: string }
+          - name: faq
+            label: Preguntas frecuentes
+            fields:
+              - name: es
+                label: Título (Español)
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+              - name: ca
+                label: Títol (Català)
+                type: object
+                fields:
+                  - { name: title, label: Títol, type: string }
+              - name: items
+                label: Preguntas
+                type: object
+                list: true
+                fields:
+                  - name: es
+                    label: Español
+                    type: object
+                    fields:
+                      - { name: question, label: Pregunta, type: string }
+                      - name: answer
+                        label: Respuesta
+                        type: object
+                        list: true
+                        fields:
+                          - { name: speaker, label: Quién habla, type: string }
+                          - { name: text, label: Texto, type: text }
+                  - name: ca
+                    label: Català
+                    type: object
+                    fields:
+                      - { name: question, label: Pregunta, type: string }
+                      - name: answer
+                        label: Respuesta
+                        type: object
+                        list: true
+                        fields:
+                          - { name: speaker, label: Quién habla, type: string }
+                          - { name: text, label: Texto, type: text }
+          - name: awards
+            label: Premios
+            fields:
+              - name: es
+                label: Título (Español)
+                type: object
+                fields:
+                  - { name: title, label: Título, type: string }
+              - name: ca
+                label: Títol (Català)
+                type: object
+                fields:
+                  - { name: title, label: Títol, type: string }
+              - name: items
+                label: Premios
+                type: object
+                list: true
+                fields:
+                  - { name: year, label: Año, type: string }
+                  - { name: image, label: Imagen, type: image, options: { media: photos } }
+                  - name: es
+                    label: Español
+                    type: object
+                    fields:
+                      - { name: level, label: Premio / nivel, type: string }
+                      - { name: name, label: Nombre, type: string }
+                  - name: ca
+                    label: Català
+                    type: object
+                    fields:
+                      - { name: level, label: Premio / nivel, type: string }
+                      - { name: name, label: Nombre, type: string }
 
   - name: menu
     label: Menú

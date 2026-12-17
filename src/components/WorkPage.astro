@@ -13,7 +13,7 @@ const cards = await Promise.all(projects.map(async (p) => {
   const mob = d.card.mobile ? await getImage({ src: d.card.mobile, width: 1400, format: 'webp', quality: 82 }) : undefined;
   return { slug: p.id, d, main, mob };
 }));
-const title = lang === 'es' ? 'Proyectos' : 'Projectes';
+const title = lang === 'es' ? 'Proyecto' : 'Projecte';
 const home = lang === 'ca' ? 'index-cat.html' : 'index.html';
 const todos = lang === 'es' ? 'Todos' : 'Tots';
 ---

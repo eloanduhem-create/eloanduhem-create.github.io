@@ -2,13 +2,13 @@ title: "Digame"
 template: "digame"
 background: "#e8e2d9"
 es:
-  menu_title: "¿Dígame?"
-  meta_title: "¿Dígame? — Requena Office ®"
+  menu_title: "Office"
+  meta_title: "Office — Requena Office ®"
   meta_description: "Contacto — Requena Office. Escríbenos o llámanos: digame@requenaoffice.com, +34 646 84 56 47, Provença 281 3º2ª, Barcelona."
   clock_label: "Reloj — Provença 281, Barcelona"
 ca:
-  menu_title: "¿Dígame?"
-  meta_title: "Digui? — Requena Office ®"
+  menu_title: "Office"
+  meta_title: "Office — Requena Office ®"
   meta_description: "Contacte — Requena Office. Escriu-nos o truca’ns: digame@requenaoffice.com, +34 646 84 56 47, Provença 281 3º2ª, Barcelona."
   clock_label: "Rellotge — Provença 281, Barcelona"
 chips:

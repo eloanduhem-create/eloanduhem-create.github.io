@@ -1,11 +1,11 @@
 title: Office
 background: "#f33b1c"
 es:
-  menu_title: Office
-  meta_title: Office — Requena Office ®
+  menu_title: Nosotros
+  meta_title: Nosotros — Requena Office ®
 ca:
-  menu_title: Office
-  meta_title: Office — Requena Office ®
+  menu_title: Nosaltres
+  meta_title: Nosaltres — Requena Office ®
 blocks:
   - image: ../../assets/pages/about/office-7708.jpg
     es:

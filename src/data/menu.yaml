@@ -1,21 +1,21 @@
 items:
   - es:
-      label: "Proyectos"
+      label: "Proyecto"
       url: "work.html"
     ca:
-      label: "Projectes"
+      label: "Projecte"
       url: "work-cat.html"
   - es:
-      label: "Office"
+      label: "Nosotros"
       url: "about.html"
     ca:
-      label: "Office"
+      label: "Nosaltres"
       url: "about-cat.html"
   - es:
-      label: "¿Dígame?"
+      label: "Office"
       url: "digame.html"
     ca:
-      label: "Digui?"
+      label: "Office"
       url: "digame-cat.html"
 media:
   - es:

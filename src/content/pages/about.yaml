@@ -1,4 +1,5 @@
 title: Nosotros
+template: libre
 background: "#f33b1c"
 es:
   menu_title: Nosotros
@@ -270,7 +271,7 @@ blocks:
             - speaker: AR
               text: >-
                 Principalment en identitat visual i, més concretament, en
-                branding. Tot i que, en realitat, qualsevol projecte és un
+                branding. Tot i que en realitat, qualsevol projecte és un
                 exercici d’identitat, des d’una petita peça gràfica fins a una
                 campanya integral. Canvien els formats i les neces‌sitats, però
                 no la manera d’abordar-los. (Intenta resumir. No ho

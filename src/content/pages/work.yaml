@@ -6,14 +6,14 @@ es:
   meta_title: Proyecto — Requena Office ®
   all_label: Todos
 ca:
-  menu_title: Projecte
+  menu_title: Projectes
   meta_title: Projecte — Requena Office ®
   all_label: Tots
 colors:
   chip_border: "#000000"
   chip_text: "#000000"
   chip_hover_bg: "#e8e2d9"
-  chip_selected_bg: "#dd4d36"
+  chip_selected_bg: "#e8e2d9"
   chip_selected_text: "#000000"
 categories:
   - key: identidad
@@ -31,4 +31,3 @@ categories:
   - key: editorial
     es: Editorial
     ca: Editorial
-blocks: []

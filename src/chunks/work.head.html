@@ -153,6 +153,12 @@
         .mark-burger span {
           @apply block h-[0.15625rem] w-full bg-current;
         }
+        /* Bigger touch target: the three bars are small, so a finger around them also counts */
+        .mark-burger::before {
+          content: '';
+          position: absolute;
+          inset: -1rem -1.25rem;
+        }
         /* Mobile menu: full screen in the current background color, links stacked */
         .mobile-menu {
           @apply fixed inset-0 z-30 flex flex-col items-center px-[1.875rem] pt-[1.3875rem] lg:hidden; /* links centered at the top, the first one where the project title sits */

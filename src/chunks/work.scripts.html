@@ -108,6 +108,8 @@
           document.documentElement.style.overflow = open ? 'hidden' : '';
         }
         burger.addEventListener('click', function () { setMenu(true); });
+        // the copy of the bar shown over the photos has its own burger: it opens the menu too (otherwise a tap on a photo area does nothing)
+        marksOnImage.querySelector('.mark-burger').addEventListener('click', function () { setMenu(true); });
         menu.querySelector('.mobile-menu-close').addEventListener('click', function () { setMenu(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 

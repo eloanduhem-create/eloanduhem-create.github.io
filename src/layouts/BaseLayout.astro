@@ -14,9 +14,10 @@ interface Props {
   ogAlt?: string;
   homePage?: boolean;
   headExtra?: Record<string, string>;
+  headCss?: string; // extra CSS for this page (colors set in the CMS)
   scriptsExtra?: Record<string, string>;
 }
-const { lang, kind, title, description, file, switchHref, colors, ogAlt, homePage = false, scriptsExtra = {} } = Astro.props;
+const { lang, kind, title, description, file, switchHref, colors, ogAlt, homePage = false, scriptsExtra = {}, headCss = '' } = Astro.props;
 const desc = description ?? site[lang].description;
 const suffix = lang === 'ca' ? '-cat' : '';
 const url = (l: string) => `${site.url}/${file}${l}.html`;
@@ -53,6 +54,7 @@ const caFile = `${file}-cat.html`;
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'ca_ES'} />
     <meta name="twitter:card" content="summary_large_image" />
     <Fragment set:html={headHtml} />
+    {headCss && <style set:html={headCss} />}
     <link rel="alternate" hreflang="es" href={esFile} /><link rel="alternate" hreflang="ca" href={caFile} />
   </head>
   <body class={bodyClass}>

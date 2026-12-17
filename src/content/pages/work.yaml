@@ -1,0 +1,34 @@
+title: Proyectos
+template: work
+background: "#e8e2d9"
+es:
+  menu_title: Proyecto
+  meta_title: Proyecto — Requena Office ®
+  all_label: Todos
+ca:
+  menu_title: Projecte
+  meta_title: Projecte — Requena Office ®
+  all_label: Tots
+colors:
+  chip_border: "#000000"
+  chip_text: "#000000"
+  chip_hover_bg: "#e8e2d9"
+  chip_selected_bg: "#dd4d36"
+  chip_selected_text: "#000000"
+categories:
+  - key: identidad
+    es: Identidad
+    ca: Identitat
+  - key: ilustracion
+    es: Ilustración
+    ca: Il·lustració
+  - key: campana
+    es: Campaña
+    ca: Campanya
+  - key: packaging
+    es: Packaging
+    ca: Packaging
+  - key: editorial
+    es: Editorial
+    ca: Editorial
+blocks: []

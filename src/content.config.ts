@@ -57,11 +57,14 @@ const pages = defineCollection({
   schema: z.preprocess(dropEmpty, z.object({
     title: z.string(),
     background: z.string().default('#f33b1c'),
-    template: z.enum(['libre', 'digame']).default('libre'),
-    es: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional() }),
-    ca: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional() }),
+    template: z.enum(['libre', 'digame', 'work']).default('libre'),
+    es: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional(), all_label: z.string().optional() }),
+    ca: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional(), all_label: z.string().optional() }),
     chips: z.array(z.object({ es: z.object({ label: z.string(), url: z.string() }), ca: z.object({ label: z.string(), url: z.string() }), external: z.boolean().default(false) })).default([]),
     blocks: z.array(z.any()).default([]),
+    // Projects page only (template: work)
+    colors: z.object({ chip_border: z.string().optional(), chip_text: z.string().optional(), chip_hover_bg: z.string().optional(), chip_selected_bg: z.string().optional(), chip_selected_text: z.string().optional() }).default({}),
+    categories: z.array(z.object({ key: z.string(), es: z.string(), ca: z.string().optional() })).default([]),
   })),
 });
 

@@ -141,8 +141,8 @@ content:
       primary: title
     fields:
       - { name: title, label: "Nombre de la página (en una página nueva: una sola palabra, minúsculas, sin espacios ni acentos; será su dirección web)", type: string, required: true }
-      - { name: template, label: Tipo de página, type: select, default: libre, options: { values: [{ value: libre, label: Página libre (bloques) }, { value: digame, label: Página Office (estantes y reloj) }] } }
-      - { name: background, label: Color de fondo, type: string }
+      - { name: template, label: Tipo de página, type: select, default: libre, options: { values: [{ value: libre, label: Página libre (bloques) }, { value: digame, label: Página Office (estantes y reloj) }, { value: work, label: Página Proyectos (no cambiar) }] } }
+      - { name: background, label: "Color de fondo (código, ej. #e8e2d9)", type: string }
       - name: es
         label: Español
         type: object
@@ -151,6 +151,7 @@ content:
           - { name: meta_title, label: Título de pestaña, type: string }
           - { name: meta_description, label: Descripción para Google, type: text }
           - { name: clock_label, label: Texto accesible del reloj (solo página Office), type: string }
+          - { name: all_label, label: Texto del botón «todos» (solo página Proyectos), type: string }
       - name: ca
         label: Català
         type: object
@@ -159,6 +160,24 @@ content:
           - { name: meta_title, label: Títol de pestanya, type: string }
           - { name: meta_description, label: Descripció per a Google, type: text }
           - { name: clock_label, label: Text accessible del rellotge (només pàgina Office), type: string }
+          - { name: all_label, label: Text del botó «tots» (només pàgina Projectes), type: string }
+      - name: colors
+        label: Colores de los botones de categorías (solo página Proyectos)
+        type: object
+        fields:
+          - { name: chip_border, label: "Color del borde de los botones (código, ej. #000000)", type: string }
+          - { name: chip_text, label: Color del texto de los botones, type: string }
+          - { name: chip_hover_bg, label: Color del botón al pasar el ratón, type: string }
+          - { name: chip_selected_bg, label: Color del botón seleccionado (fondo), type: string }
+          - { name: chip_selected_text, label: Color del texto del botón seleccionado, type: string }
+      - name: categories
+        label: Categorías / filtros (solo página Proyectos; el orden de la lista es el de los botones)
+        type: object
+        list: true
+        fields:
+          - { name: key, label: Código interno (no cambiar), type: string }
+          - { name: es, label: Nombre en español, type: string }
+          - { name: ca, label: Nom en català, type: string }
       - name: chips
         label: Botones bajo el título (solo página Office)
         type: object

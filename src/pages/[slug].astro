@@ -7,7 +7,7 @@ export async function getStaticPaths() {
   const pages = await getCollection('pages');
   return [
     ...projects.map((p) => ({ params: { slug: p.id }, props: { kind: 'project', data: p.data } })),
-    ...pages.map((p) => ({ params: { slug: p.id }, props: { kind: 'page', data: p.data } })),
+    ...pages.filter((p) => p.data.template !== 'work').map((p) => ({ params: { slug: p.id }, props: { kind: 'page', data: p.data } })),
   ];
 }
 const { slug } = Astro.params;

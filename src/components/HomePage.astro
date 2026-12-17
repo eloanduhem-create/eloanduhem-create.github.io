@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { soft } from '../lib/hyphen';
-import { catLabel, home, site, type Lang } from '../lib/data';
+import { catLabel, home, site, workPage, type Lang } from '../lib/data';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const sfx = lang === 'ca' ? '-cat' : '';
@@ -18,7 +18,7 @@ const slides = await Promise.all(
   }),
 );
 const cats = Object.fromEntries(projects.map((p) => [p.id, p.data.categories]));
-const catNames = Object.fromEntries(site.categories.map((c: any) => [c.key, c[lang]]));
+const catNames = Object.fromEntries(workPage.categories.map((c: any) => [c.key, c[lang]]));
 const catsJs = `var CATS = ${JSON.stringify(cats)}, CAT_NAMES = ${JSON.stringify(catNames)}`;
 const first = slides[0];
 const st = home[lang];

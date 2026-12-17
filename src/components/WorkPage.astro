@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, type Lang } from '../lib/data';
+import { workPage, type Lang } from '../lib/data';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const sfx = lang === 'ca' ? '-cat' : '';
@@ -13,16 +13,26 @@ const cards = await Promise.all(projects.map(async (p) => {
   const mob = d.card.mobile ? await getImage({ src: d.card.mobile, width: 1400, format: 'webp', quality: 82 }) : undefined;
   return { slug: p.id, d, main, mob };
 }));
-const title = lang === 'es' ? 'Proyecto' : 'Projecte';
+const L = workPage[lang] ?? workPage.es;
+const title = L.menu_title ?? (lang === 'es' ? 'Proyecto' : 'Projecte');
+const metaTitle = L.meta_title ?? `${title} — Requena Office ®`;
+// Colors chosen in the CMS (page "Proyectos")
+const c = workPage.colors ?? {};
+const css = [
+  workPage.background && `body { background-color: ${workPage.background} !important; }`,
+  (c.chip_border || c.chip_text) && `#filters .chip { ${c.chip_border ? `border-color: ${c.chip_border};` : ''} ${c.chip_text ? `color: ${c.chip_text};` : ''} }`,
+  c.chip_hover_bg && `#filters button.chip-box:hover { background-color: ${c.chip_hover_bg}; }`,
+  (c.chip_selected_bg || c.chip_selected_text) && `#filters .chip-hot, #filters button.chip-hot:hover { ${c.chip_selected_bg ? `background-color: ${c.chip_selected_bg};` : ''} ${c.chip_selected_text ? `color: ${c.chip_selected_text};` : ''} }`,
+].filter(Boolean).join('\n');
 const home = lang === 'ca' ? 'index-cat.html' : 'index.html';
-const todos = lang === 'es' ? 'Todos' : 'Tots';
+const todos = L.all_label ?? (lang === 'es' ? 'Todos' : 'Tots');
 ---
-<BaseLayout lang={lang} kind="work" title={`${title} — Requena Office ®`} file="work" switchHref={`work${lang === 'ca' ? '' : '-cat'}.html`}
+<BaseLayout lang={lang} kind="work" title={metaTitle} headCss={css} file="work" switchHref={`work${lang === 'ca' ? '' : '-cat'}.html`}
   ogAlt={`Requena Office — ${title}`}>
   <header slot="header" class="relative h-[10.75rem] lg:h-[10.94rem]">
     <h1 class="absolute left-1/2 top-[1.3875rem] -translate-x-1/2 whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem] lg:top-[0.81563rem]"><a href={home}>{title}</a></h1>
     <div id="filters" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filtrar projectes'} class="absolute left-1/2 top-[5.58rem] flex w-max max-w-full -translate-x-1/2 flex-wrap justify-center gap-x-[0.375rem] gap-y-[0.375rem] max-lg:px-[1.875rem] lg:top-[6.4375rem]">
-      {site.categories.map((c: any) => <button type="button" data-filter={c.key} aria-pressed="false" class="chip label uppercase chip-box">{c[lang]}</button>)}
+      {workPage.categories.map((cat: any) => <button type="button" data-filter={cat.key} aria-pressed="false" class="chip label uppercase chip-box">{cat[lang] ?? cat.es}</button>)}
       <button type="button" data-filter="todos" aria-pressed="true" class="chip label uppercase chip-hot">{todos}</button>
     </div>
   </header>

@@ -13,7 +13,7 @@ Proyecto Astro. El diseño es idéntico al sitio HTML anterior; el contenido se 
 - **Páginas libres**: Office se edita por bloques.
 
 ## Todavía sin migrar
-Dígame, Redonda, Privacidad y 9 proyectos (Mag & Sans, Sandro Desii, Misqi, Fundación Arquia, Sip, Panettoni, Fonda Europa, Garden Pizza, Knahia) siguen como HTML estático en `public/`. Funcionan por su dirección, pero no salen aún en la home ni en Proyectos.
+Dígame, Redonda y Privacidad siguen como HTML estático en `public/`. Funcionan por su dirección, pero no se editan aún desde el CMS.
 
 ## En local
 `npm install` y `npm run dev`.

@@ -96,11 +96,15 @@ content:
           - name: two
             label: Dos fotos
             fields:
-              - { name: images, label: Fotos, type: image, list: { min: 2, max: 2 }, options: { media: photos } }
+              - { name: images, label: Fotos, type: image, list: { max: 2 }, options: { media: photos } }
+              - { name: files, label: Vídeos (alternativa a las fotos), type: image, list: { max: 2 }, options: { media: media, extensions: [mp4, gif] } }
+              - { name: aspect, label: Proporción de los vídeos (ej. 3/2), type: string }
           - name: three
             label: Tres fotos
             fields:
-              - { name: images, label: Fotos, type: image, list: { min: 3, max: 3 }, options: { media: photos } }
+              - { name: images, label: Fotos, type: image, list: { max: 3 }, options: { media: photos } }
+              - { name: files, label: Vídeos (alternativa a las fotos), type: image, list: { max: 3 }, options: { media: media, extensions: [mp4, gif] } }
+              - { name: aspect, label: Proporción de los vídeos (ej. 3/2), type: string }
           - name: text_photo
             label: Texto + foto
             fields:

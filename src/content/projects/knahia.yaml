@@ -1,0 +1,107 @@
+title: "Knahia"
+order: 11
+main_category: "identidad"
+categories:
+  - "identidad"
+colors:
+  background: "#dc2311"
+  text: "#000000"
+  hover: "#e8e2d9"
+slide:
+  desktop: "../../assets/projects/knahia/cover.jpg"
+  mobile: "../../assets/projects/knahia/slide-mobile.jpg"
+  focus_x: 0.5
+  focus_y: 0.5
+cover:
+  desktop: "../../assets/projects/knahia/cover.jpg"
+  mobile: "../../assets/projects/knahia/slide-mobile.jpg"
+card:
+  desktop: "../../assets/projects/knahia/cover.jpg"
+es:
+  summary: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
+  caption: "Knahia"
+  intro_title: "Knahia"
+  intro_text: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
+ca:
+  summary: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
+  caption: "Knahia"
+  intro_title: "Knahia"
+  intro_text: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
+gallery:
+  - type: "full"
+    image: "../../assets/projects/knahia/knahia-001.webp"
+  - type: "three"
+    images:
+      - "../../assets/projects/knahia/knahia-002.webp"
+      - "../../assets/projects/knahia/knahia-003.webp"
+      - "../../assets/projects/knahia/knahia-004.webp"
+  - type: "two"
+    images:
+      - "../../assets/projects/knahia/knahia-005.webp"
+      - "../../assets/projects/knahia/knahia-006.webp"
+  - type: "full"
+    file: "/media/videos/knahia-1.mp4"
+    aspect: "3/2"
+  - type: "text_photo"
+    photo_side: "left"
+    es:
+      label: "CONCEPTO"
+      text: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
+    ca:
+      label: "CONCEPTE"
+      text: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
+    file: "/media/videos/knahia-2.mp4"
+    aspect: "3/2"
+  - type: "three"
+    images:
+      - "../../assets/projects/knahia/knahia-010.webp"
+      - "../../assets/projects/knahia/knahia-011.webp"
+      - "../../assets/projects/knahia/knahia-012.webp"
+  - type: "full"
+    image: "../../assets/projects/knahia/knahia-007.webp"
+  - type: "two"
+    images:
+      - "../../assets/projects/knahia/knahia-013.webp"
+      - "../../assets/projects/knahia/knahia-014.webp"
+  - type: "three"
+    images:
+      - "../../assets/projects/knahia/knahia-015.webp"
+      - "../../assets/projects/knahia/knahia-016.webp"
+      - "../../assets/projects/knahia/knahia-017.webp"
+  - type: "full"
+    image: "../../assets/projects/knahia/knahia-008.webp"
+  - type: "text_photo"
+    photo_side: "right"
+    es:
+      label: "RESULTADO"
+      text: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
+    ca:
+      label: "RESULTAT"
+      text: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
+    file: "/media/videos/knahia-3.mp4"
+    aspect: "3/2"
+  - type: "three"
+    images:
+      - "../../assets/projects/knahia/knahia-018.webp"
+      - "../../assets/projects/knahia/knahia-019.webp"
+      - "../../assets/projects/knahia/knahia-020.webp"
+  - type: "full"
+    image: "../../assets/projects/knahia/knahia-009.webp"
+  - type: "two"
+    files:
+      - "/media/videos/knahia-4.mp4"
+      - "/media/videos/knahia-5.mp4"
+    aspect: "3/2"
+  - type: "text_photo"
+    photo_side: "left"
+    es:
+      label: "CONCEPTO"
+      text: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
+    ca:
+      label: "CONCEPTE"
+      text: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
+    file: "/media/videos/knahia-6.mp4"
+    aspect: "16/9"
+  - type: "full"
+    file: "/media/videos/knahia-7.mp4"
+    aspect: "3/2"

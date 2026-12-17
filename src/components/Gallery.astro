@@ -11,12 +11,14 @@ const W = { full: '(min-width: 1024px) calc(100vw - 60px), 100vw', two: '(min-wi
     if (row.type === 'full') return <Photo image={row.image} file={row.file} aspect={row.aspect} alt={alt} sizes={W.full} />;
     if (row.type === 'two') return (
       <div class="grid grid-cols-1 gap-[1.875rem] lg:grid-cols-2">
-        {row.images.map((i: string) => <Photo image={i} alt={alt} sizes={W.two} />)}
+        {(row.images ?? []).map((i: string) => <Photo image={i} alt={alt} sizes={W.two} />)}
+        {(row.files ?? []).map((f: string) => <Photo file={f} aspect={row.aspect} alt={alt} sizes={W.two} />)}
       </div>
     );
     if (row.type === 'three') return (
       <div class="grid grid-cols-1 gap-[1.875rem] lg:grid-cols-3">
-        {row.images.map((i: string) => <Photo image={i} alt={alt} sizes={W.three} />)}
+        {(row.images ?? []).map((i: string) => <Photo image={i} alt={alt} sizes={W.three} />)}
+        {(row.files ?? []).map((f: string) => <Photo file={f} aspect={row.aspect} alt={alt} sizes={W.three} />)}
       </div>
     );
     if (row.type === 'text_photo') {

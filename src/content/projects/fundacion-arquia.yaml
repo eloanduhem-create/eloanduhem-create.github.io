@@ -1,0 +1,65 @@
+title: "Fundación Arquia"
+order: 6
+main_category: "identidad"
+categories:
+  - "identidad"
+colors:
+  background: "#000000"
+  text: "#898787"
+  hover: "#f33b1c"
+  over: "#898787"
+dot_blend: true
+slide:
+  desktop: "../../assets/projects/fundacion-arquia/cover.jpg"
+  mobile: "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+  focus_x: 0.5
+  focus_y: 0.5
+cover:
+  desktop: "../../assets/projects/fundacion-arquia/cover.jpg"
+  mobile: "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+card:
+  desktop: "../../assets/projects/fundacion-arquia/cover.jpg"
+es:
+  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+  caption: "Las buenas noticias"
+  intro_title: "Las buenas noticias"
+  intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+ca:
+  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+  caption: "Les bones notícies"
+  intro_title: "Les bones notícies"
+  intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+gallery:
+  - type: "two"
+    images:
+      - "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+      - "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+  - type: "full"
+    image: "../../assets/projects/fundacion-arquia/cover.jpg"
+  - type: "text_photo"
+    photo_side: "left"
+    es:
+      label: "CONCEPTO"
+      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+    ca:
+      label: "CONCEPTE"
+      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+    image: "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+  - type: "full"
+    image: "../../assets/projects/fundacion-arquia/cover.jpg"
+  - type: "three"
+    images:
+      - "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+      - "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+      - "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
+  - type: "text_photo"
+    photo_side: "right"
+    es:
+      label: "RESULTADO"
+      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+    ca:
+      label: "RESULTAT"
+      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+    image: "../../assets/projects/fundacion-arquia/cover.jpg"
+  - type: "full"
+    image: "../../assets/projects/fundacion-arquia/cover.jpg"

@@ -1,0 +1,114 @@
+title: "Garden Pizza"
+order: 10
+main_category: "packaging"
+categories:
+  - "packaging"
+colors:
+  background: "#682f35"
+  text: "#e8e2d9"
+  hover: "#ffffff"
+slide:
+  desktop: "../../assets/projects/garden-pizza/cover.jpg"
+  focus_x: 0.5
+  focus_y: 0.5
+cover:
+  desktop: "../../assets/projects/garden-pizza/cover.jpg"
+card:
+  desktop: "../../assets/projects/garden-pizza/cover.jpg"
+es:
+  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+  caption: "Las buenas noticias"
+  intro_title: "Las buenas noticias"
+  intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+ca:
+  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+  caption: "Les bones notícies"
+  intro_title: "Les bones notícies"
+  intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+gallery:
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-001.webp"
+  - type: "full"
+    file: "/media/videos/garden-pizza-1.mp4"
+    aspect: "3/2"
+  - type: "two"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-002.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-003.webp"
+  - type: "full"
+    file: "/media/videos/garden-pizza-2.mp4"
+    aspect: "3/2"
+  - type: "three"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-004.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-005.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-006.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-007.webp"
+  - type: "text_photo"
+    photo_side: "left"
+    es:
+      label: "CONCEPTO"
+      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+    ca:
+      label: "CONCEPTE"
+      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+    image: "../../assets/projects/garden-pizza/garden-pizza-008.webp"
+  - type: "full"
+    file: "/media/videos/garden-pizza-3.mp4"
+    aspect: "3/2"
+  - type: "two"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-009.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-010.webp"
+  - type: "full"
+    file: "/media/videos/garden-pizza-4.mp4"
+    aspect: "3/2"
+  - type: "three"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-011.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-012.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-013.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-014.webp"
+  - type: "text_photo"
+    photo_side: "right"
+    es:
+      label: "RESULTADO"
+      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+    ca:
+      label: "RESULTAT"
+      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+    image: "../../assets/projects/garden-pizza/garden-pizza-015.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-016.webp"
+  - type: "two"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-017.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-018.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-019.webp"
+  - type: "three"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-020.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-021.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-022.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-023.webp"
+  - type: "two"
+    images:
+      - "../../assets/projects/garden-pizza/garden-pizza-024.webp"
+      - "../../assets/projects/garden-pizza/garden-pizza-025.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-026.webp"
+  - type: "text_photo"
+    photo_side: "left"
+    es:
+      label: "CONCEPTO"
+      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+    ca:
+      label: "CONCEPTE"
+      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+    image: "../../assets/projects/garden-pizza/garden-pizza-027.webp"
+  - type: "full"
+    image: "../../assets/projects/garden-pizza/garden-pizza-028.webp"

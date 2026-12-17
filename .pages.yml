@@ -1,0 +1,220 @@
+# Pages CMS configuration — https://pagescms.org
+media:
+  - name: photos
+    label: Fotos
+    input: src/assets
+    output: ../../assets
+    extensions: [jpg, jpeg, png, webp]
+  - name: media
+    label: Vídeos y GIF
+    input: public/media
+    output: /media
+
+content:
+  - name: projects
+    label: Proyectos / Projectes
+    type: collection
+    path: src/content/projects
+    format: yaml
+    filename: "{primary}.yaml"
+    view:
+      fields: [title, order, main_category]
+      primary: title
+      sort: [order]
+    fields:
+      - { name: title, label: Nombre del proyecto, type: string, required: true }
+      - { name: order, label: Orden (1 = primero), type: number, required: true }
+      - name: main_category
+        label: Categoría principal
+        type: select
+        options:
+          values: [identidad, ilustracion, campana, packaging, editorial]
+      - name: categories
+        label: Categorías (filtros de Proyectos)
+        type: select
+        list: true
+        options:
+          multiple: true
+          values: [identidad, ilustracion, campana, packaging, editorial]
+      - name: colors
+        label: Colores
+        type: object
+        fields:
+          - { name: background, label: Color de fondo, type: string }
+          - { name: text, label: Color del texto, type: string }
+          - { name: hover, label: Color al pasar el ratón, type: string }
+          - { name: over, label: Color sobre la foto (opcional), type: string }
+      - { name: dot_blend, label: Punto del cursor en modo mezcla, type: boolean }
+      - name: slide
+        label: Foto de la home
+        type: object
+        fields:
+          - { name: desktop, label: Foto horizontal (ordenador), type: image, options: { media: photos } }
+          - { name: mobile, label: Foto vertical (móvil), type: image, options: { media: photos } }
+          - { name: focus_x, label: Encuadre horizontal (0 a 1), type: number }
+          - { name: focus_y, label: Encuadre vertical (0 a 1), type: number }
+      - name: cover
+        label: Foto de portada (bajo el título)
+        type: object
+        fields:
+          - { name: desktop, label: Foto, type: image, options: { media: photos } }
+          - { name: mobile, label: Foto móvil (opcional), type: image, options: { media: photos } }
+      - name: card
+        label: Foto de la vignette en Proyectos
+        type: object
+        fields:
+          - { name: desktop, label: Foto, type: image, options: { media: photos } }
+          - { name: mobile, label: Foto horizontal para ordenador (opcional), type: image, options: { media: photos } }
+      - name: es
+        label: Texto en español
+        type: object
+        fields:
+          - { name: summary, label: Resumen (home), type: text }
+          - { name: caption, label: Frase bajo la foto (Proyectos), type: string }
+          - { name: intro_title, label: Título de la intro, type: string }
+          - { name: intro_text, label: Texto de la intro, type: text }
+      - name: ca
+        label: Texte en català
+        type: object
+        fields:
+          - { name: summary, label: Resum (home), type: text }
+          - { name: caption, label: Frase sota la foto (Projectes), type: string }
+          - { name: intro_title, label: Títol de la intro, type: string }
+          - { name: intro_text, label: Text de la intro, type: text }
+      - name: gallery
+        label: Galería
+        type: block
+        list: true
+        blocks:
+          - name: full
+            label: Una foto o vídeo grande
+            fields:
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - { name: file, label: Vídeo (alternativa a la foto), type: image, options: { media: media, extensions: [mp4, gif] } }
+              - { name: aspect, label: Proporción del vídeo (ej. 16/9), type: string }
+          - name: two
+            label: Dos fotos
+            fields:
+              - { name: images, label: Fotos, type: image, list: { min: 2, max: 2 }, options: { media: photos } }
+          - name: three
+            label: Tres fotos
+            fields:
+              - { name: images, label: Fotos, type: image, list: { min: 3, max: 3 }, options: { media: photos } }
+          - name: text_photo
+            label: Texto + foto
+            fields:
+              - { name: photo_side, label: Foto a la, type: select, options: { values: [left, right] } }
+              - { name: image, label: Foto, type: image, options: { media: photos } }
+              - { name: file, label: Vídeo/GIF (alternativa), type: image, options: { media: media, extensions: [mp4, gif] } }
+              - { name: aspect, label: Proporción del vídeo (ej. 4/5), type: string }
+              - name: es
+                label: Español
+                type: object
+                fields:
+                  - { name: label, label: Etiqueta (CONCEPTO…), type: string }
+                  - { name: text, label: Texto, type: text }
+              - name: ca
+                label: Català
+                type: object
+                fields:
+                  - { name: label, label: Etiqueta, type: string }
+                  - { name: text, label: Text, type: text }
+
+  - name: pages
+    label: Páginas libres / Pàgines
+    type: collection
+    path: src/content/pages
+    format: yaml
+    filename: "{primary}.yaml"
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - { name: title, label: Nombre interno, type: string, required: true }
+      - { name: background, label: Color de fondo, type: string }
+      - name: es
+        label: Español
+        type: object
+        fields:
+          - { name: menu_title, label: Título de la página, type: string }
+          - { name: meta_title, label: Título de pestaña, type: string }
+      - name: ca
+        label: Català
+        type: object
+        fields:
+          - { name: menu_title, label: Títol de la pàgina, type: string }
+          - { name: meta_title, label: Títol de pestanya, type: string }
+      - name: blocks
+        label: Bloques de la página
+        type: object
+        list: true
+        fields:
+          - { name: type, label: Tipo de bloque, type: select, options: { values: [hero_photo, intro, people, wide_photo, manifesto, small_photo, faq, awards] } }
+          - { name: image, label: Foto, type: image, options: { media: photos } }
+          - { name: es, label: Español (campos según bloque), type: object }
+          - { name: ca, label: Català (campos según bloque), type: object }
+
+  - name: menu
+    label: Menú
+    type: file
+    path: src/data/menu.yaml
+    format: yaml
+    fields:
+      - name: items
+        label: Menú principal
+        type: object
+        list: true
+        fields:
+          - name: es
+            label: Español
+            type: object
+            fields: [{ name: label, label: Texto, type: string }, { name: url, label: Enlace, type: string }]
+          - name: ca
+            label: Català
+            type: object
+            fields: [{ name: label, label: Text, type: string }, { name: url, label: Enllaç, type: string }]
+      - name: media
+        label: Media (pie de página y menú móvil)
+        type: object
+        list: true
+        fields:
+          - name: es
+            label: Español
+            type: object
+            fields: [{ name: label, label: Texto, type: string }, { name: url, label: Enlace, type: string }]
+          - name: ca
+            label: Català
+            type: object
+            fields: [{ name: label, label: Text, type: string }, { name: url, label: Enllaç, type: string }]
+          - { name: external, label: Se abre en otra pestaña, type: boolean }
+
+  - name: site
+    label: Datos del sitio
+    type: file
+    path: src/data/site.yaml
+    format: yaml
+    fields:
+      - { name: site_name, label: Nombre del sitio, type: string }
+      - { name: url, label: Dirección web, type: string }
+      - name: contact
+        label: Contacto
+        type: object
+        fields:
+          - { name: email, label: Email, type: string }
+          - { name: address_line_1, label: Dirección línea 1, type: string }
+          - { name: address_line_2, label: Dirección línea 2, type: string }
+
+  - name: home
+    label: Frase de la home
+    type: file
+    path: src/data/home.yaml
+    format: yaml
+    fields:
+      - name: es
+        label: Español (| = salto de línea solo en móvil)
+        type: object
+        fields: [{ name: line_1, label: Línea 1, type: string }, { name: line_2, label: Línea 2, type: string }, { name: chip_label, label: Botón, type: string }]
+      - name: ca
+        label: Català
+        type: object
+        fields: [{ name: line_1, label: Línia 1, type: string }, { name: line_2, label: Línia 2, type: string }, { name: chip_label, label: Botó, type: string }]

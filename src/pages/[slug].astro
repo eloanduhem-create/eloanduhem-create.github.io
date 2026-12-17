@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../components/ProjectPage.astro';
+import FreePage from '../components/FreePage.astro';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const pages = await getCollection('pages');
+  return [
+    ...projects.map((p) => ({ params: { slug: p.id }, props: { kind: 'project', data: p.data } })),
+    ...pages.map((p) => ({ params: { slug: p.id }, props: { kind: 'page', data: p.data } })),
+  ];
+}
+const { slug } = Astro.params;
+const { kind, data } = Astro.props;
+---
+{kind === 'project' ? <ProjectPage slug={slug!} lang="es" data={data} /> : <FreePage slug={slug!} lang="es" data={data} />}

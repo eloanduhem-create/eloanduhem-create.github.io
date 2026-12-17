@@ -1,0 +1,145 @@
+
+
+    <script>
+      (function () {
+        var marks = document.getElementById('marks');
+
+        // Copy of the R + nav shown (white) only where it overlaps the black video rectangle
+        var marksOnImage = marks.cloneNode(true);
+        marksOnImage.removeAttribute('id');
+        marksOnImage.classList.add('marks-on-image');
+        marksOnImage.setAttribute('aria-hidden', 'true');
+        marksOnImage.querySelector('a').setAttribute('tabindex', '-1');
+        marksOnImage.querySelector('.mark-burger').setAttribute('tabindex', '-1');
+        marks.after(marksOnImage);
+        var realLinks = marks.querySelectorAll('.link'), copyLinks = marksOnImage.querySelectorAll('.link');
+        realLinks.forEach(function (a, i) {
+          copyLinks[i].setAttribute('tabindex', '-1');
+          a.addEventListener('mouseenter', function () { copyLinks[i].classList.add('is-hover'); });
+          a.addEventListener('mouseleave', function () { copyLinks[i].classList.remove('is-hover'); });
+        });
+        // Every image (cover + all photos, GIF and video): where the bar overlaps one, the colored copy of the bar shows instead
+        var images = [document.getElementById('hero-video')].concat(Array.prototype.slice.call(document.querySelectorAll('.photo')));
+        // The R + nav stay pinned at the top, but never enter the footer: they stop just above it and leave with the page
+        var pageHeader = document.querySelector('header'), pageFooter = document.querySelector('footer');
+        function pinMarks() {
+          var shift = Math.min(0, pageFooter.getBoundingClientRect().top - pageHeader.offsetHeight);
+          var t = shift ? 'translateY(' + shift + 'px)' : '';
+          marks.style.transform = t;
+          marksOnImage.style.transform = t;
+        }
+        function clipMarks() {
+          pinMarks();
+          var bar = marks.getBoundingClientRect(), shapes = '';
+          images.forEach(function (el) {
+            var img = el.getBoundingClientRect();
+            if (img.bottom <= bar.top || img.top >= bar.bottom) return;
+            var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+            var l = img.left, t = img.top - bar.top, rt = img.right, b = img.bottom - bar.top;
+            shapes += 'M' + (l + r) + ',' + t + ' H' + (rt - r) + ' A' + r + ',' + r + ' 0 0 1 ' + rt + ',' + (t + r) +
+                      ' V' + (b - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (rt - r) + ',' + b +
+                      ' H' + (l + r) + ' A' + r + ',' + r + ' 0 0 1 ' + l + ',' + (b - r) +
+                      ' V' + (t + r) + ' A' + r + ',' + r + ' 0 0 1 ' + (l + r) + ',' + t + ' Z ';
+          });
+          if (!shapes) { marks.style.clipPath = 'none'; marksOnImage.style.clipPath = 'inset(100%)'; return; }
+          var screen = 'M0,0 H' + bar.width + ' V' + bar.height + ' H0 Z';
+          marksOnImage.style.clipPath = 'path("' + shapes + '")';
+          marks.style.clipPath = 'path(evenodd, "' + screen + ' ' + shapes + '")';
+        }
+        window.addEventListener('scroll', clipMarks, { passive: true });
+        window.addEventListener('resize', clipMarks);
+        window.addEventListener('load', clipMarks);
+        clipMarks();
+
+        // Mobile burger menu
+        var menu = document.getElementById('mobile-menu'), burger = marks.querySelector('.mark-burger');
+        function setMenu(open) {
+          menu.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.documentElement.style.overflow = open ? 'hidden' : '';
+        }
+        burger.addEventListener('click', function () { setMenu(true); });
+        menu.querySelector('.mobile-menu-close').addEventListener('click', function () { setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+        // Running "R" (frames in Animation/r-run-frames.png), driven by the page scroll: 1 pose every 24px, forward or backward.
+        // Start: the back leg swings up into the running pose. Stop: it finishes its stride, then swings down into the normal R.
+        var runners = document.querySelectorAll('.r-run');
+        var logos = document.querySelectorAll('.r-logo');
+        var POSES = 11, MORPH = [11, 12], STILL_R = 13, FRAMES = 14, STEP_MS = 33, SCROLL_STEP = 24;
+        var state = 'rest', phase = 0, dir = 1, morphAt = 0, lastStep = 0, still = 0, looping = false;
+        function distance() { return window.scrollY / SCROLL_STEP; }
+        var lastD = distance();
+        function pose(p) { return ((Math.round(p) % POSES) + POSES) % POSES; }
+        function show(frame) {
+          var x = (frame * 100 / (FRAMES - 1)) + '%';
+          runners.forEach(function (r) { r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; });
+        }
+        function setRunning(on) { logos.forEach(function (l) { l.classList.toggle('is-running', on); }); }
+        function tick(now) {
+          var d = distance(), delta = d - lastD, moved = Math.abs(delta) > 0.001;
+          lastD = d;
+          if (moved) { dir = delta > 0 ? 1 : -1; still = 0; } else still++;
+          var stepDue = now - lastStep >= STEP_MS;
+          if (state === 'rest') {
+            if (moved) { state = 'intro'; morphAt = MORPH.length; lastStep = now; show(STILL_R); setRunning(true); }
+          } else if (state === 'intro') {
+            if (stepDue) {
+              lastStep = now; morphAt--;
+              if (morphAt < 0) { state = 'run'; phase = 0; show(0); } else show(MORPH[morphAt]);
+            }
+          } else if (state === 'run') {
+            phase += delta; show(pose(phase));
+            if (still >= 4) { state = 'finish'; phase = Math.round(phase); lastStep = now; }
+          } else if (state === 'finish') {
+            if (moved) { state = 'run'; phase += delta; show(pose(phase)); }
+            else if (stepDue) {
+              lastStep = now;
+              if (pose(phase) === 0) { state = 'outro'; morphAt = 0; show(MORPH[0]); }
+              else { phase += dir; show(pose(phase)); }
+            }
+          } else if (state === 'outro') {
+            if (moved) { state = 'intro'; lastStep = now; }
+            else if (stepDue) {
+              lastStep = now; morphAt++;
+              if (morphAt >= MORPH.length) { state = 'rest'; show(STILL_R); setRunning(false); } else show(MORPH[morphAt]);
+            }
+          }
+          if (state !== 'rest' || still < 30) requestAnimationFrame(tick); else looping = false;
+        }
+        window.addEventListener('scroll', function () { still = 0; if (!looping) { looping = true; requestAnimationFrame(tick); } }, { passive: true });
+      })();
+    </script>
+
+    <!-- Footer R: the first R of "Requena" is the running R (drawn with Requena Regular, like the text); it runs only while the mouse is over the logo -->
+    <script>
+      (function () {
+        var r = document.getElementById('footer-r'), logo = r.parentElement, footer = document.querySelector('footer');
+        var POSES = 11, FRAMES = 14, STEP_MS = 33, pose = 0, last = 0, running = false;
+        function show(frame) { var x = (frame * 100 / (FRAMES - 1)) + '%'; r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; }
+        function tick(now) {
+          if (!running) return;
+          if (now - last >= STEP_MS) { last = now; pose = (pose + 1) % POSES; show(pose); }
+          requestAnimationFrame(tick);
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stays as the still letter
+        // The R stays still. While the mouse is over the logo it runs; when the mouse leaves, it stops and the still R comes back
+        function start() { if (running) return; running = true; pose = 0; show(0); logo.classList.add('r-foot-on'); requestAnimationFrame(tick); }
+        function stop() { running = false; logo.classList.remove('r-foot-on'); }
+        logo.addEventListener('pointerenter', start);
+        logo.addEventListener('pointerleave', stop);
+      })();
+    </script>
+
+  
+  <script>
+    /* Footer logo: a click (or Enter / Space) takes the page back to the top */
+    (function () {
+      var logo = document.getElementById('footer-name');
+      if (!logo) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function up() { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
+      logo.addEventListener('click', up);
+      logo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } });
+    })();
+  </script>

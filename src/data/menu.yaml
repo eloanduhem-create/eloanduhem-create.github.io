@@ -1,0 +1,40 @@
+items:
+  - es:
+      label: "Proyectos"
+      url: "work.html"
+    ca:
+      label: "Projectes"
+      url: "work-cat.html"
+  - es:
+      label: "Office"
+      url: "about.html"
+    ca:
+      label: "Office"
+      url: "about-cat.html"
+  - es:
+      label: "¿Dígame?"
+      url: "digame.html"
+    ca:
+      label: "Digui?"
+      url: "digame-cat.html"
+media:
+  - es:
+      label: "Instagram"
+      url: "https://www.instagram.com/requena.office/"
+    ca:
+      label: "Instagram"
+      url: "https://www.instagram.com/requena.office/"
+    external: true
+  - es:
+      label: "Redonda"
+      url: "redonda.html"
+    ca:
+      label: "Redonda"
+      url: "redonda-cat.html"
+  - es:
+      label: "LinkedIn"
+      url: "#"
+    ca:
+      label: "LinkedIn"
+      url: "#"
+

@@ -1,0 +1,31 @@
+site_name: "Requena Office ®"
+url: "https://requenaoffice.com"
+contact:
+  email: "digame@requenaoffice.com"
+  address_line_1: "Provença 281, 3º 2ª"
+  address_line_2: "08037 Barcelona"
+es:
+  description: "Diseño para todos los tiempos — Nos interesan las ideas que, una vez encontradas, parecen haber estado siempre ahí. Llegar a ellas suele llevar tiempo. Entenderlas, no. Requena Office lo formamos Andrés Requena y Júlia Boixadós. Trabajamos para clientes de distinta naturaleza y escala desde un formato compacto que nos permite seguir cerca de cada proyecto y de las decisiones que lo construyen."
+  all_label: "Todos"
+  projects_title: "Proyectos"
+ca:
+  description: "Disseny per a tots els temps — Ens interessen les idees que, un cop trobades, semblen haver estat sempre aquí. Arribar-hi sol portar temps. Entendre-les, no. Requena Office el formem Andrés Requena i Júlia Boixadós. Treballem per a clients de naturalesa i escala diferents des d’un format compacte que ens permet seguir a prop de cada projecte i de les decisions que el construeixen."
+  all_label: "Tots"
+  projects_title: "Projectes"
+categories:
+  - key: "identidad"
+    es: "Identidad"
+    ca: "Identitat"
+  - key: "ilustracion"
+    es: "Ilustración"
+    ca: "Il·lustració"
+  - key: "campana"
+    es: "Campaña"
+    ca: "Campanya"
+  - key: "packaging"
+    es: "Packaging"
+    ca: "Packaging"
+  - key: "editorial"
+    es: "Editorial"
+    ca: "Editorial"
+

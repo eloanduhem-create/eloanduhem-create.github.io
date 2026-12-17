@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import { soft } from '../lib/hyphen';
+import type { Lang } from '../lib/data';
+interface Props { rows: any[]; lang: Lang; alt: string; }
+const { rows, lang, alt } = Astro.props;
+const W = { full: '(min-width: 1024px) calc(100vw - 60px), 100vw', two: '(min-width: 1024px) 50vw, 100vw', three: '(min-width: 1024px) 34vw, 100vw', half: '(min-width: 1024px) 50vw, 100vw' };
+---
+<section class="gal flex flex-col gap-[1.875rem] px-[1.875rem] mt-[3.19rem] lg:mt-[5.75rem]">
+  {rows.map((row) => {
+    if (row.type === 'full') return <Photo image={row.image} file={row.file} aspect={row.aspect} alt={alt} sizes={W.full} />;
+    if (row.type === 'two') return (
+      <div class="grid grid-cols-1 gap-[1.875rem] lg:grid-cols-2">
+        {row.images.map((i: string) => <Photo image={i} alt={alt} sizes={W.two} />)}
+      </div>
+    );
+    if (row.type === 'three') return (
+      <div class="grid grid-cols-1 gap-[1.875rem] lg:grid-cols-3">
+        {row.images.map((i: string) => <Photo image={i} alt={alt} sizes={W.three} />)}
+      </div>
+    );
+    if (row.type === 'text_photo') {
+      const t = row[lang];
+      const left = row.photo_side === 'left';
+      const text = (
+        <div class={`flex flex-col justify-center ${left ? 'lg:pl-[0.75rem]' : 'lg:pr-[0.75rem]'}`}>
+          <p class="label mb-[0.625rem] text-center uppercase">{t.label}</p>
+          <p class="intro-text" set:html={soft(t.text, lang)} />
+        </div>
+      );
+      return (
+        <div class="grid grid-cols-1 gap-[1.875rem] lg:grid-cols-2">
+          {left && <Photo image={row.image} file={row.file} aspect={row.aspect} alt={alt} sizes={W.half} />}
+          {text}
+          {!left && <Photo image={row.image} file={row.file} aspect={row.aspect} alt={alt} sizes={W.half} />}
+        </div>
+      );
+    }
+  })}
+</section>

@@ -1,0 +1,361 @@
+title: "Office"
+background: "#f33b1c"
+es:
+  menu_title: "Office"
+  meta_title: "Office — Requena Office ®"
+ca:
+  menu_title: "Office"
+  meta_title: "Office — Requena Office ®"
+blocks:
+  - type: "hero_photo"
+    image: "../../assets/pages/about/office-7708.jpg"
+    es:
+      alt: "El estudio de Requena Office"
+    ca:
+      alt: "L'estudi de Requena Office"
+  - type: "intro"
+    es:
+      title: "Diseño para todos los tiempos"
+      text: "Nos interesan las ideas que, una vez encontradas, parecen haber estado siempre ahí. Llegar a ellas suele llevar tiempo. Entenderlas no debería. Requena Office lo formamos Andrés Requena y Júlia Boixadós. Trabajamos en proyectos de distinta naturaleza y escala desde un formato compacto en su estructura aunque amplio en su alcance, que favorece la complicidad con el cliente y convierte el resultado final en algo personal."
+      chip_label: "Contacto"
+    ca:
+      title: "Dis‌seny per a tots els temps"
+      text: "Ens interessen les idees que, un cop trobades, semblen haver estat sempre allà. Arribar-hi sol portar temps. Entendre-les no hauria de fer-ho. Requena Office el formem Andrés Requena i Júlia Boixadós. Treballem en projectes de naturalesa i escala diferents des d'un format compacte en la seva estructura però ampli en el seu abast, que afavoreix la complicitat amb el client i converteix el resultat final en alguna cosa personal."
+      chip_label: "Contacte"
+    chip_link: "mailto:digame@requenaoffice.com"
+  - type: "people"
+    people:
+      - image: "../../assets/pages/about/estudio-8404.jpg"
+        name: "Andrés Requena"
+        es:
+          alt: "Andrés Requena — Requena Office"
+          bio: "Barcelona, 1981 — Diseñador gráfico. Fundador de Requena Office. Ha participado como ponente y jurado en festivales como Blanc, OFFF y Certamen de Tipos, ha impartido masterclasses en Idep, Seeway y Elisava y ejerce como docente de Concepto en el Posgrado de Ilustración Digital de BAU."
+        ca:
+          alt: "Andrés Requena — Requena Office"
+          bio: "Barcelona, 1981 — Dis‌senyador gràfic. Fundador de Requena Office. Ha participat com a ponent i jurat en festivals com Blanc, OFFF i Certamen de Tipos, ha impartit màsterclas‌ses a Idep, Seeway i Elisava i exerceix com a docent de Concepte al Postgrau d’Il·lustració Digital de BAU."
+      - image: "../../assets/pages/about/estudio-7722.jpg"
+        name: "Júlia Boixadós"
+        es:
+          alt: "Júlia Boixadós — Requena Office"
+          bio: "Terrassa, 2001 — Ilustradora y diseñadora gráfica. Graduada en Artes y Diseño por la Escola Massana. Realizó las ilustraciones del Libro ADG Laus, ha desarrollado proyectos de autoedición como Quatre gotes ocells estranys y ha participado como ponente en el festival Latent."
+        ca:
+          alt: "Júlia Boixadós — Requena Office"
+          bio: "Terras‌sa, 2001 — Il·lustradora i dis‌senyadora gràfica. Graduada en Arts i Dis‌seny per l’Escola Mas‌sana. Va realitzar les i‌l·lustracions del Llibre ADG Laus, ha desenvolupat projectes d’autoedició com Quatre gotes ocells estranys i ha participat com a ponent al festival Latent."
+  - type: "wide_photo"
+    image: "../../assets/pages/about/office-grande.jpg"
+    mobile_focus: "37% 50%"
+    es:
+      alt: "Andrés Requena y Júlia Boixadós en el estudio — Requena Office"
+    ca:
+      alt: "Andrés Requena y Júlia Boixadós en el estudio — Requena Office"
+  - type: "manifesto"
+    image: "../../assets/pages/about/personal-8373.jpg"
+    es:
+      title: "El diseño como algo personal"
+      text: "La amalgama de conceptos, voluntades, perspectivas y hechos particulares aquí listado en forma extraña de manifiesto es personal e intransferible. Es personal porque va en serio. Porque no es una broma. Son creencias arraigadas en lo más profundo de una identidad. Convicciones y decisiones que, a lo largo de los años han dado forma a un imaginario propio que, como los recuerdos y las experiencias vitales, conforman Requena. Es personal porque está personalizado. No hay nada ni nadie que pueda hacer el mismo listado. Y si lo hubiera, es una mera copia. (Este texto es tan personal que lo ha escrito nuestro amigo y vecino Pol Alert)."
+      label: "Es personal"
+      alt: "Cafetera, batidor de matcha y jarra sobre una mesa — Requena Office"
+      lines:
+        - "Pasear en maps por tu casa de la infancia"
+        - "Un tatuaje, ahí"
+        - "Dormir siempre del lado izquierdo"
+        - "Repetir diálogos sin parar; corred insensatos"
+        - "Volver a Forks de vez en cuando"
+        - "Heredar un San Pancracio"
+        - "Un gabinete de curiosidades en casa"
+        - "Oler un recuerdo durante 10 segundos"
+        - "Tender al área máxima con perímetro mínimo: ●"
+        - "Ser culé"
+        - "En el futbito siempre medias bajas"
+        - "Café de Etiopía"
+        - "Santificar a la Sage Bambino"
+        - "42 y medio en Nike, 43 y un tercio en Adidas"
+        - "La contraseña de Netflix: Simona"
+        - "Odiar a Clint Eastwood como director"
+        - "Fumar a lo Clint Eastwood como actor"
+        - "Ser zurdos, los dos"
+    ca:
+      title: "El disseny com a cosa personal"
+      text: "L'amalgama de conceptes, voluntats, perspectives i fets particulars aquí llistats en forma estranya de manifest és personal i intransferible. És personal perquè va de debò. Perquè no és una broma. Són creences arrelades en el més profund d'una identitat. Conviccions i decisions que, al llarg dels anys, han donat forma a un imaginari propi que, com els records i les experiències vitals, conformen Requena. És personal perquè està personalitzat. No hi ha res ni ningú que pugui fer el mateix llistat. I si n'hi hagués, és una mera còpia. (Aquest text és tan personal que l'ha escrit el nostre amic i veí Pol Alert)."
+      label: "És personal"
+      alt: "Cafetera, batedor de matcha i gerra sobre una taula — Requena Office"
+      lines:
+        - "Passejar amb maps per casa de la teva infància"
+        - "Un tatuatge, allà"
+        - "Dormir sempre del costat esquerre"
+        - "Repetir diàlegs sense parar; corred insensatos"
+        - "Tornar a Forks de tant en tant"
+        - "Heretar un Sant Pancraç"
+        - "Un gabinet de curiositats a casa"
+        - "Olorar un record durant 10 segons"
+        - "Tendir a l'àrea màxima amb perímetre mínim: ●"
+        - "Ser culer"
+        - "Al futbito sempre mitjons baixos"
+        - "Cafè d'Etiòpia"
+        - "Santificar la Sage Bambino"
+        - "Un 42 i mig a Nike, un 43 i un terç a Adidas"
+        - "La contrasenya de Netflix: Simona"
+        - "Odiar Clint Eastwood com a director"
+        - "Fumar a lo Clint Eastwood com a actor"
+        - "Ser esquerrans, tots dos"
+  - type: "small_photo"
+    image: "../../assets/pages/about/personal-8230.jpg"
+    es:
+      alt: "Jarrón azul y libros sobre un aparador — Requena Office"
+    ca:
+      alt: "Gerro blau i llibres sobre un aparador — Requena Office"
+  - type: "faq"
+    es:
+      title: "Preguntas & Respuestas"
+    ca:
+      title: "Preguntes & Respostes"
+    items:
+      - es:
+          question: "¿En qué os parecéis y en qué sois diferentes?"
+          answer:
+            - speaker: "Júlia Boixadós"
+              text: "Compartimos una manera de entender la profesión, pero llegamos a ella desde lugares distintos. Yo tiendo hacia una expresión más libre, con una mirada narrativa vinculada a la ilustración."
+            - speaker: "Andrés Requena"
+              text: "Y yo hacia la síntesis y la contención geométrica. (Pone cara de satisfacción sintética)"
+            - speaker: "JB"
+              text: "A veces uno lleva las ideas hacia donde el otro no habría llegado."
+            - speaker: "AR"
+              text: "Ahí es precisamente donde suelen aparecer las cosas más interesantes. (Asienten. Guiño, guiño)"
+        ca:
+          question: "En què us as‌sembleu i en què sou diferents?"
+          answer:
+            - speaker: "Júlia Boixadós"
+              text: "Compartim una manera d’entendre la profes‌sió, però hi arribem des de llocs diferents. Jo tendeixo cap a una expres‌sió més lliure, amb una mirada narrativa vinculada a la i‌l·lustració."
+            - speaker: "Andrés Requena"
+              text: "I jo cap a la síntesi i la contenció geomètrica. (Posa cara de satisfacció sintètica)"
+            - speaker: "JB"
+              text: "De vegades un porta les idees cap on l’altre no hauria arribat."
+            - speaker: "AR"
+              text: "Aquí és precisament on solen aparèixer les coses més interes‌sants. (As‌senteixen. Picada d’ullet, picada d’ullet)"
+      - es:
+          question: "¿No queréis crecer?"
+          answer:
+            - speaker: "AR"
+              text: "Nunca hemos querido convertirnos en gestores. (Silencio administrativo)"
+            - speaker: "JB"
+              text: "Tampoco creemos que el tamaño de un estudio determine el alcance de sus proyectos."
+            - speaker: "AR"
+              text: "Seguir diseñando siempre nos ha parecido una buena decisión."
+        ca:
+          question: "No voleu créixer?"
+          answer:
+            - speaker: "AR"
+              text: "Mai hem volgut convertir-nos en gestors. (Silenci administratiu)"
+            - speaker: "JB"
+              text: "Tampoc creiem que la mida d’un estudi determini l’abast dels seus projectes."
+            - speaker: "AR"
+              text: "Seguir dis‌senyant sempre ens ha semblat una bona decisió."
+      - es:
+          question: "Pero no siempre sois solo dos"
+          answer:
+            - speaker: "JB"
+              text: "Contamos con una red flexible de profesionales (y amigos) especializados en distintas disciplinas que se incorporan según las necesidades de cada proyecto."
+            - speaker: "AR"
+              text: "Trabajar con gente que admiramos enriquece el resultado y nos permite asumir retos muy diferentes."
+        ca:
+          question: "Però no sempre sou només dos"
+          answer:
+            - speaker: "JB"
+              text: "Comptem amb una xarxa flexible de profes‌sionals (i amics) especialitzats en diverses disciplines que s’hi incorporen segons les neces‌sitats de cada projecte."
+            - speaker: "AR"
+              text: "Treballar amb gent que admirem enriqueix el resultat i ens permet as‌sumir reptes molt diferents."
+      - es:
+          question: "¿En qué tipo de proyectos os movéis?"
+          answer:
+            - speaker: "AR"
+              text: "Principalmente en identidad visual y, más concretamente, en branding. Aunque, en realidad, cualquier proyecto es un ejercicio de identidad, desde una pequeña pieza gráfica hasta una campaña integral. Cambian los formatos y las necesidades, pero no la manera de abordarlos. (Intenta resumir. No lo consigue.)"
+            - speaker: "JB"
+              text: "Tenemos la suerte de que la mayoría de nuestros proyectos acaban tomando forma física. (Toca madera.) Por eso nos interesa tanto encontrar su lenguaje gráfico como llegar a tenerlos entre las manos."
+        ca:
+          question: "En quin tipus de projectes us moveu?"
+          answer:
+            - speaker: "AR"
+              text: "Principalment en identitat visual i, més concretament, en branding. Tot i que, en realitat, qualsevol projecte és un exercici d’identitat, des d’una petita peça gràfica fins a una campanya integral. Canvien els formats i les neces‌sitats, però no la manera d’abordar-los. (Intenta resumir. No ho aconsegueix.)"
+            - speaker: "JB"
+              text: "Tenim la sort que la majoria dels nostres projectes acaben prenent forma física. (Toca fusta.) Per això ens interes‌sa tant trobar-ne el llenguatge gràfic com arribar a tenir-los a les mans."
+      - es:
+          question: "Por lo que contáis, la confianza parece importante."
+          answer:
+            - speaker: "JB"
+              text: "Es fundamental, y empieza desde la primera conversación. Necesitamos establecer una relación en la que podamos hablar con franqueza, hacer preguntas y cuestionar lo que sea necesario."
+            - speaker: "AR"
+              text: "(Toma la palabra, con decisión) Diseñar es decidir. Cuando asumes esa responsabilidad, acabas implicándote mucho en cada proyecto. Aunque trabajemos para otros, hay algo muy personal en lo que hacemos."
+        ca:
+          question: "Pel que expliqueu, la confiança sembla important."
+          answer:
+            - speaker: "JB"
+              text: "És fonamental, i comença des de la primera conversa. Neces‌sitem establir una relació en què puguem parlar amb franquesa, fer preguntes i qüestionar el que calgui."
+            - speaker: "AR"
+              text: "(Pren la paraula, amb decisió) Dis‌senyar és decidir. Quan as‌sumeixes aquesta responsabilitat, acabes implicant-te molt en cada projecte. Tot i que treballem per a altres, hi ha alguna cosa molt personal en el que fem."
+  - type: "awards"
+    es:
+      title: "Premios"
+    ca:
+      title: "Premis"
+    items:
+      - year: "2025"
+        es:
+          level: "Laus Plata"
+          name: "Tipografía corporativa"
+        ca:
+          level: "Laus Plata"
+          name: "Tipografia corporativa"
+        image: "../../assets/pages/about/awards/sip-coffee-roasters.jpg"
+      - year: "2024"
+        es:
+          level: "Laus Plata"
+          name: "Línea de pack"
+        ca:
+          level: "Laus Plata"
+          name: "Línia de pack"
+        image: "../../assets/pages/about/awards/mag-and-sans.jpg"
+      - year: "2024"
+        es:
+          level: "Laus Plata"
+          name: "Rediseño de identidad"
+        ca:
+          level: "Laus Plata"
+          name: "Redis‌seny d’identitat"
+        image: "../../assets/pages/about/awards/panettoni-pavolucci.jpg"
+      - year: "2024"
+        es:
+          level: "Laus Bronce"
+          name: "Naming"
+        ca:
+          level: "Laus Bronze"
+          name: "Naming"
+        image: "../../assets/pages/about/awards/sandro-desii.jpg"
+      - year: "2023"
+        es:
+          level: "Laus Bronce"
+          name: "Tipografía experimental"
+        ca:
+          level: "Laus Bronze"
+          name: "Tipografia experimental"
+        image: "../../assets/pages/about/awards/panettoni-pavolucci.jpg"
+      - year: "2023"
+        es:
+          level: "Laus Bronce"
+          name: "Unidad de pack"
+        ca:
+          level: "Laus Bronze"
+          name: "Unitat de pack"
+        image: "../../assets/pages/about/awards/mag-and-sans.jpg"
+      - year: "2022"
+        es:
+          level: "Laus Oro"
+          name: "Unidad de pack"
+        ca:
+          level: "Laus Or"
+          name: "Unitat de pack"
+        image: "../../assets/pages/about/awards/equipo.jpg"
+      - year: "2022"
+        es:
+          level: "Laus Plata"
+          name: "Elemento de promoción"
+        ca:
+          level: "Laus Plata"
+          name: "Element de promoció"
+        image: "../../assets/pages/about/awards/hofmann.jpg"
+      - year: "2021"
+        es:
+          level: "Laus Plata"
+          name: "Línea de pack"
+        ca:
+          level: "Laus Plata"
+          name: "Línia de pack"
+        image: "../../assets/pages/about/awards/sip-coffee-roasters.jpg"
+      - year: "2021"
+        es:
+          level: "Laus Plata"
+          name: "Autopromoción"
+        ca:
+          level: "Laus Plata"
+          name: "Autopromoció"
+        image: "../../assets/pages/about/awards/goodnews.jpg"
+      - year: "2021"
+        es:
+          level: "Laus Bronce"
+          name: "Identidad corporativa"
+        ca:
+          level: "Laus Bronze"
+          name: "Identitat corporativa"
+        image: "../../assets/pages/about/awards/equipo-3.jpg"
+      - year: "2020"
+        es:
+          level: "Laus Bronce"
+          name: "Unidad de pack"
+        ca:
+          level: "Laus Bronze"
+          name: "Unitat de pack"
+        image: "../../assets/pages/about/awards/sandro-desii.jpg"
+      - year: "2020"
+        es:
+          level: "Laus Bronce"
+          name: "Elemento de promoción"
+        ca:
+          level: "Laus Bronze"
+          name: "Element de promoció"
+        image: "../../assets/pages/about/awards/fonda-europa.jpg"
+      - year: "2019"
+        es:
+          level: "Laus Bronce"
+          name: "Publicidad exterior"
+        ca:
+          level: "Laus Bronze"
+          name: "Publicitat exterior"
+        image: "../../assets/pages/about/awards/fundacio-arquia.jpg"
+      - year: "2019"
+        es:
+          level: "Laus Bronce"
+          name: "Packaging"
+        ca:
+          level: "Laus Bronze"
+          name: "Packaging"
+        image: "../../assets/pages/about/awards/fonda-europa.jpg"
+      - year: "2018"
+        es:
+          level: "Laus Plata"
+          name: "Autopromoción"
+        ca:
+          level: "Laus Plata"
+          name: "Autopromoció"
+        image: "../../assets/pages/about/awards/misqi.jpg"
+      - year: "2018"
+        es:
+          level: "Laus Plata"
+          name: "Publicidad exterior"
+        ca:
+          level: "Laus Plata"
+          name: "Publicitat exterior"
+        image: "../../assets/pages/about/awards/misqi.jpg"
+      - year: "2017"
+        es:
+          level: "Laus Plata"
+          name: "Audiovisuales"
+        ca:
+          level: "Laus Plata"
+          name: "Audiovisuals"
+        image: "../../assets/pages/about/awards/el-magnifico.jpg"
+      - year: "2017"
+        es:
+          level: "Laus Bronce"
+          name: "Elemento de promoción"
+        ca:
+          level: "Laus Bronze"
+          name: "Element de promoció"
+        image: "../../assets/pages/about/awards/goodnews.jpg"
+      - year: "2016"
+        es:
+          level: "Laus Plata"
+          name: "Editorial"
+        ca:
+          level: "Laus Plata"
+          name: "Editorial"
+        image: "../../assets/pages/about/awards/garden-pizza.jpg"
+

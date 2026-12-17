@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { soft } from '../lib/hyphen';
+import { catLabel, home, site, type Lang } from '../lib/data';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const sfx = lang === 'ca' ? '-cat' : '';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const slides = await Promise.all(
+  projects.map(async (p) => {
+    const d = p.data;
+    const desktop = await getImage({ src: d.slide.desktop, width: 2400, format: 'webp', quality: 82 });
+    const mobile = await getImage({ src: d.slide.mobile ?? d.slide.desktop, width: 1100, format: 'webp', quality: 82 });
+    return { slug: p.id, d, desktop, mobile };
+  }),
+);
+const cats = Object.fromEntries(projects.map((p) => [p.id, p.data.categories]));
+const catNames = Object.fromEntries(site.categories.map((c: any) => [c.key, c[lang]]));
+const catsJs = `var CATS = ${JSON.stringify(cats)}, CAT_NAMES = ${JSON.stringify(catNames)}`;
+const first = slides[0];
+const st = home[lang];
+const line = (s: string) => s.split('|').join('<br class="lg:hidden">');
+const statement = `${line(st.line_1)}<br>${line(st.line_2)} <a href="about${sfx}.html" class="chip chip-box label uppercase align-[0.25em]">${st.chip_label}</a>`;
+---
+<BaseLayout lang={lang} kind="home" title={site.site_name} file="index" switchHref={`index${lang === 'ca' ? '' : '-cat'}.html`} homePage={true}
+  ogAlt={`${site.site_name} — ${lang === 'es' ? 'proyecto' : 'projecte'} ${first.d.title}`}
+  scriptsExtra={{ CATS: catsJs, WORK_HREF: `work${sfx}.html` }}>
+  <header slot="header" class="relative h-[6.5rem] lg:h-[6.95312rem]">
+    <div class="absolute left-1/2 top-[1.3875rem] -translate-x-1/2 lg:top-[0.81563rem]">
+      <p id="slider-title" aria-live="polite" class="whitespace-nowrap text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem]">{first.d.title}</p>
+      <ul id="slider-cats" class="absolute left-1/2 top-full mt-[0.5rem] flex -translate-x-1/2 gap-[0.375rem] lg:left-full lg:top-[0.8094rem] lg:ml-[0.9375rem] lg:mt-0 lg:translate-x-0 lg:translate-y-0"></ul>
+    </div>
+  </header>
+
+  <section class="page-x">
+    <div id="slider" data-photo-cursor tabindex="0" aria-roledescription="carrusel" aria-label={lang === 'es' ? 'Proyectos' : 'Projectes'}
+         class="relative -mx-[0.3125rem] h-[calc(100svh-7.28125rem)] w-[calc(100%+0.625rem)] lg:h-auto lg:aspect-[1452/708] touch-pan-y select-none overflow-hidden rounded-[0.625rem] bg-placeholder outline-none lg:rounded-[0.5965rem] lg:max-h-[calc(100svh-8.82812rem)]">
+      <div id="slider-track" class="flex size-full transition-transform duration-[700ms] ease-[cubic-bezier(0.65,0,0.35,1)]">
+        {slides.map(({ slug, d, desktop, mobile }) => (
+          <picture class="slide" data-href={`${slug}${sfx}.html`} data-title={d.title} data-text={soft(d[lang].summary, lang)} data-bg={d.colors.background}
+            data-ink={d.colors.text !== '#000000' ? d.colors.text : undefined}
+            data-hover={d.colors.hover && d.colors.hover !== '#f33b1c' ? d.colors.hover : undefined}
+            data-over={d.colors.over}
+            data-dot={d.dot_blend ? 'blend' : undefined}>
+            <source media="(max-width: 1023px)" srcset={mobile.src} />
+            <img src={desktop.src} data-focus-x={d.slide.focus_x} alt={`${d.title} — Requena Office`} data-focus={d.slide.focus_y} draggable="false" />
+          </picture>
+        ))}
+      </div>
+      <div id="info-panel" class="info-panel" aria-hidden="true">
+        <p class="-ml-[0.044em] text-justify text-[1rem] leading-[1.25rem] lg:text-[length:var(--t-md)] lg:leading-[var(--l-md)] hyphens-auto">
+          <span id="slider-number" class="label inline-block w-[4rem] lg:w-[14.25rem]">1.</span><span id="slider-text">{first.d[lang].summary}</span>
+        </p>
+      </div>
+      <button type="button" id="info-btn" class="info-btn" aria-expanded="false" aria-controls="info-panel" aria-label={lang === 'es' ? 'Más información' : 'Més informació'}><span aria-hidden="true">Info</span></button>
+    </div>
+  </section>
+
+  <section id="statement" class="page-x flex min-h-svh items-center justify-center text-center">
+    <p class="text-balance text-[1.625rem] leading-[2.03125rem] lg:text-[length:var(--t-lg)] lg:leading-[var(--l-lg)] py-[0.078125rem] lg:py-[0.1875rem]" set:html={statement} />
+  </section>
+</BaseLayout>

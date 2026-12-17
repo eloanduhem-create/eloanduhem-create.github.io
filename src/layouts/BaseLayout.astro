@@ -1,0 +1,65 @@
+---
+import { chunk, fill } from '../lib/chunks';
+import { marksHtml, footerHtml } from '../lib/frame';
+import { site, type Lang } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  kind: 'project' | 'home' | 'work' | 'about';
+  title: string;
+  description?: string;
+  file: string; // e.g. "hofmann" (no suffix, no .html)
+  switchHref: string; // link to the other language
+  colors?: { background: string; text: string; hover?: string };
+  ogAlt?: string;
+  homePage?: boolean;
+  headExtra?: Record<string, string>;
+  scriptsExtra?: Record<string, string>;
+}
+const { lang, kind, title, description, file, switchHref, colors, ogAlt, homePage = false, scriptsExtra = {} } = Astro.props;
+const desc = description ?? site[lang].description;
+const suffix = lang === 'ca' ? '-cat' : '';
+const url = (l: string) => `${site.url}/${file}${l}.html`;
+const base = "overscroll-none font-sans font-medium text-ink antialiased [font-feature-settings:'liga'_1]";
+const bodyClass = `${{ project: 'bg-project-bg', home: 'bg-brand', work: 'bg-beige', about: 'bg-requena-red' }[kind]} ${base}`;
+const headHtml = fill(chunk(`${kind}.head`), {
+  BG: colors?.background ?? '#ffffff',
+  INK: colors?.text ?? '#000000',
+  HOVER: colors?.hover ?? '#f33b1c',
+});
+const scriptsHtml = fill(chunk(`${kind}.scripts`), scriptsExtra);
+// The gap above the footer is bigger on project pages than on the other pages
+const footer = kind === 'project' ? footerHtml(lang, switchHref)
+  : footerHtml(lang, switchHref).replace('mt-[5.625rem] lg:mt-[10rem]', 'mt-[3.75rem] lg:mt-[5.625rem]');
+const esFile = `${file}.html`;
+const caFile = `${file}-cat.html`;
+---
+<!doctype html>
+<html lang={lang} class="overscroll-none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.site_name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={url(suffix)} />
+    <meta property="og:image" content={`${site.url}/Images/web/partage.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt ?? `${site.site_name}`} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'ca_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Fragment set:html={headHtml} />
+    <link rel="alternate" hreflang="es" href={esFile} /><link rel="alternate" hreflang="ca" href={caFile} />
+  </head>
+  <body class={bodyClass}>
+    <slot name="header" />
+    <Fragment set:html={marksHtml(lang, switchHref, homePage)} />
+    <slot />
+    <Fragment set:html={footer} />
+    <Fragment set:html={scriptsHtml} />
+  </body>
+</html>

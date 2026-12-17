@@ -1,0 +1,581 @@
+
+
+    <!-- Footer carousels (page + menu copy): 3 photos in an endless loop (always slides in the clicked direction, never rewinds) -->
+    <script>
+      document.querySelectorAll('[data-carousel]').forEach(function (box) {
+        var strip = box.firstElementChild;
+        var photos = Array.prototype.slice.call(strip.children), count = photos.length, at = 0;
+        // copy of the last photo before the first, copy of the first after the last
+        strip.insertBefore(photos[count - 1].cloneNode(true), photos[0]);
+        strip.appendChild(photos[0].cloneNode(true));
+        strip.firstElementChild.setAttribute('aria-hidden', 'true');
+        strip.lastElementChild.setAttribute('aria-hidden', 'true');
+        function place(animate) {
+          if (!animate) strip.style.transition = 'none';
+          strip.style.transform = 'translateX(' + (-100 * (at + 1)) + '%)';
+          if (!animate) { strip.getBoundingClientRect(); strip.style.transition = ''; }
+        }
+        // after sliding onto a copy, jump silently to the real photo
+        function settle() {
+          if (at < 0 || at >= count) { at = (at + count) % count; place(false); }
+        }
+        strip.addEventListener('transitionend', settle);
+        place(false);
+        box.querySelectorAll('[data-dir]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            settle();
+            at += Number(btn.dataset.dir);
+            place(true);
+          });
+        });
+      });
+    </script>
+
+    <!-- Footer R: the first R of "Requena" is the running R (drawn with Requena Regular, like the text); it runs only while the mouse is over the logo -->
+    <script>
+      (function () {
+        var r = document.getElementById('footer-r'), logo = r.parentElement, footer = document.querySelector('footer');
+        var POSES = 11, FRAMES = 14, STEP_MS = 33, pose = 0, last = 0, running = false;
+        function show(frame) { var x = (frame * 100 / (FRAMES - 1)) + '%'; r.style.webkitMaskPosition = x + ' 0'; r.style.maskPosition = x + ' 0'; }
+        function tick(now) {
+          if (!running) return;
+          if (now - last >= STEP_MS) { last = now; pose = (pose + 1) % POSES; show(pose); }
+          requestAnimationFrame(tick);
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stays as the still letter
+        // The R stays still. While the mouse is over the logo it runs; when the mouse leaves, it stops and the still R comes back
+        function start() { if (running) return; running = true; pose = 0; show(0); logo.classList.add('r-foot-on'); requestAnimationFrame(tick); }
+        function stop() { running = false; logo.classList.remove('r-foot-on'); }
+        logo.addEventListener('pointerenter', start);
+        logo.addEventListener('pointerleave', stop);
+      })();
+    </script>
+
+    <!-- Hero slider (endless loop): drag or click to move between images; background, cursor dot and header title follow -->
+    <script>
+      (function () {
+        var slider = document.getElementById('slider');
+        var track = document.getElementById('slider-track');
+        var title = document.getElementById('slider-title');
+        var number = document.getElementById('slider-number');
+        var text = document.getElementById('slider-text');
+        var slides = Array.prototype.slice.call(track.children);
+        var count = slides.length;
+        var index = 0; // can briefly be -1 or count while sliding onto a copy at either end
+
+        // Endless loop: a copy of the last image sits before the first, and a copy of the first after the last.
+        // Sliding onto a copy, then silently jumping to the real image, makes the loop seamless.
+        track.insertBefore(slides[count - 1].cloneNode(true), slides[0]);
+        track.appendChild(slides[0].cloneNode(true));
+        track.firstElementChild.setAttribute('aria-hidden', 'true');
+        track.lastElementChild.setAttribute('aria-hidden', 'true');
+        // Category next to the title: the main one of the project on screen
+        %%CATS%%, catsList = document.getElementById('slider-cats');
+        function showCats(href) {
+          var key = String(href).replace(/\.html$/, '').replace(/-cat$/, '');
+          catsList.innerHTML = '';
+          (CATS[key] || []).slice(0, 1).forEach(function (k) {   // only the main category
+            var li = document.createElement('li'), a = document.createElement('a');
+            a.href = '%%WORK_HREF%%#' + k; a.className = 'chip chip-box label uppercase'; a.textContent = CAT_NAMES[k];
+            li.appendChild(a); catsList.appendChild(li);
+          });
+        }
+        showCats(slides[0].dataset.href);
+        function real(i) { return ((i % count) + count) % count; }
+        function place(i, offset) {
+          track.style.transform = 'translateX(calc(' + (-100 * (i + 1)) + '% + ' + (offset || 0) + 'px))';
+        }
+        // If we're sitting on a copy, jump to the real image without animation
+        function settle() {
+          if (index >= 0 && index < count) return;
+          index = real(index);
+          track.style.transition = 'none';
+          place(index);
+          track.getBoundingClientRect(); // apply the jump before turning the animation back on
+          track.style.transition = '';
+          resyncRunner(); // the silent jump is not a real movement: the R shouldn't run
+        }
+        track.addEventListener('transitionend', settle);
+
+        // Keep each product centered in the frame, whatever the screen size crops away:
+        // data-focus = height of the product in the desktop photo, data-focus-x = its horizontal position in the phone photo
+        // (0 = top/left, 1 = bottom/right). Only the side that is actually cropped is used.
+        function centerProducts() {
+          var fw = slider.offsetWidth, fh = slider.offsetHeight;
+          function pos(frame, size, focus) {
+            return size > frame ? Math.max(0, Math.min(1, (frame / 2 - focus * size) / (frame - size))) : 0.5;
+          }
+          track.querySelectorAll('img').forEach(function (img) {
+            if (!img.naturalWidth) return;
+            var scale = Math.max(fw / img.naturalWidth, fh / img.naturalHeight);
+            var x = pos(fw, img.naturalWidth * scale, parseFloat(img.dataset.focusX || 0.5));
+            var y = pos(fh, img.naturalHeight * scale, parseFloat(img.dataset.focus || 0.5));
+            img.style.objectPosition = (x * 100) + '% ' + (y * 100) + '%';
+          });
+        }
+        track.querySelectorAll('img').forEach(function (img) { img.addEventListener('load', centerProducts); });
+        window.addEventListener('resize', centerProducts);
+        centerProducts();
+        track.style.transition = 'none';
+        place(0);
+        track.getBoundingClientRect();
+        track.style.transition = '';
+        var startX = null, dx = 0, startTime = 0, pressed = false, anim = null;
+
+        // Project colors as 9 numbers: background (data-bg) + text color (data-ink, black if not set)
+        // + color of the R and nav over the photo (data-over, background color if not set)
+        // e.g. "var(--color-goodnews)" -> [0, 121, 92, 0, 0, 0, 0, 121, 92]
+        // (the browser converts any color notation — #fff, #ffffff, rgb()… — to "rgb(r, g, b)", which is then read as numbers)
+        var probe = document.createElement('span');
+        document.body.appendChild(probe);
+        function rgb(css) {
+          probe.style.color = css;
+          return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number);
+        }
+        var colors = Array.prototype.map.call(slides, function (slide) {
+          return rgb(slide.dataset.bg).concat(rgb(slide.dataset.ink || '#000000'), rgb(slide.dataset.over || slide.dataset.bg));
+        });
+        probe.remove();
+        var current = colors[0].slice();
+
+        function mix(a, b, p) { return a.map(function (v, i) { return v + (b[i] - v) * p; }); }
+
+        // Dot cursor in the given color: 20px, or 12px while pressing
+        function dot(color, small) {
+          var r = small ? 6 : 10;
+          var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + 2 * r + "' height='" + 2 * r + "'>" +
+                    "<circle cx='" + r + "' cy='" + r + "' r='" + r + "' fill='" + color + "'/></svg>";
+          return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + r + ' ' + r + ', pointer';
+        }
+
+        // Apply the colors: background, texts + page cursor dot, R / nav / cursor dot over the photo
+        function paint(c) {
+          var color = 'rgb(' + c.slice(0, 3).map(Math.round).join(',') + ')';
+          var ink = 'rgb(' + c.slice(3, 6).map(Math.round).join(',') + ')';
+          var over = 'rgb(' + c.slice(6, 9).map(Math.round).join(',') + ')';
+          var root = document.documentElement.style;
+          document.body.style.backgroundColor = color;
+          root.setProperty('--mark-color', color);
+          root.setProperty('--over-color', over);
+          root.setProperty('--color-ink', ink);
+          root.setProperty('--dot', dot(ink, false));
+          root.setProperty('--dot-small', dot(ink, true));
+        }
+
+        // Smooth 700ms color change, same timing as the image slide
+        function fadeTo(target) {
+          cancelAnimationFrame(anim);
+          var from = current.slice(), t0 = performance.now();
+          (function step(now) {
+            var t = Math.min((now - t0) / 700, 1);
+            var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            current = mix(from, target, ease);
+            paint(current);
+            if (t < 1) anim = requestAnimationFrame(step);
+          })(t0);
+        }
+
+        function go(i) {
+          index = i;
+          place(index);
+          title.textContent = slides[real(index)].dataset.title;
+          showCats(slides[real(index)].dataset.href);
+          number.textContent = (real(index) + 1) + '.';
+          // Project description under the photo; then re-measure the page, since the text length changes
+          text.textContent = slides[real(index)].dataset.text;
+          window.dispatchEvent(new Event('resize'));
+          fadeTo(colors[real(index)]);
+          // Hover color of the buttons: darker beige on the yellow background, beige otherwise
+          document.documentElement.style.setProperty('--hover-color', slides[real(index)].dataset.hover || 'var(--color-beige)');
+          // Blended dot cursor over the photos only for projects with data-dot="blend"
+          document.documentElement.classList.toggle('dot-blend', slides[real(index)].dataset.dot === 'blend');
+          document.dispatchEvent(new Event('dotchange'));
+        }
+
+
+        // Clicking the R (see below) brings the slider back to the first project, Hofmann
+        document.addEventListener('gohome', function () {
+          settle();
+          if (real(index) !== 0) go(0);
+        });
+
+        // While dragging: the image follows the cursor and the colors blend toward the next project
+        function follow() {
+          var next = index + (dx < 0 ? 1 : -1);
+          place(index, dx);
+          cancelAnimationFrame(anim);
+          current = mix(colors[real(index)], colors[real(next)], Math.min(Math.abs(dx) / slider.offsetWidth, 1));
+          paint(current);
+        }
+
+        slider.addEventListener('pointerdown', function (e) {
+          settle();
+          startX = e.clientX; dx = 0; startTime = Date.now();
+          pressed = true; paint(current);
+          track.style.transition = 'none';
+          try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        slider.addEventListener('pointermove', function (e) {
+          if (startX === null) return;
+          dx = e.clientX - startX;
+          follow();
+        });
+
+        function release(e) {
+          if (startX === null) return;
+          startX = null;
+          pressed = false;
+          // A simple click (no real drag): right half = next image, left half = previous
+          if (Math.abs(dx) < 5 && e.type === 'pointerup') {
+            var rect = slider.getBoundingClientRect();
+            // With a mouse, the middle third of the photo is the "open the project" zone: no sliding, and if the project has a page it opens
+            if (e.pointerType === 'mouse' && Math.abs((e.clientX - rect.left) / rect.width - 0.5) < 1 / 6) {
+              track.style.transition = '';
+              go(index);
+              var page = slides[real(index)].dataset.href;
+              if (page) window.location.href = page;
+              return;
+            }
+            dx = e.clientX - rect.left > rect.width / 2 ? -Infinity : Infinity;
+          }
+          track.style.transition = '';
+          var fastFlick = Math.abs(dx) > 30 && Date.now() - startTime < 250;
+          if (Math.abs(dx) > slider.offsetWidth * 0.2 || fastFlick) go(index + (dx < 0 ? 1 : -1));
+          else go(index);
+        }
+        slider.addEventListener('pointerup', release);
+        slider.addEventListener('pointercancel', release);
+
+        slider.addEventListener('keydown', function (e) {
+          settle();
+          if (e.key === 'ArrowRight') go(index + 1);
+          if (e.key === 'ArrowLeft') go(index - 1);
+        });
+
+        paint(current);
+
+        // Idle hint: after 6 s without any mouse, touch, scroll or key, the images nudge left and bounce back (repeats while idle);
+        // a flat band of the next project's color comes in with them, its edge on the seam between the two photos
+        var idleTimer = null;
+        var band = document.createElement('div');
+        band.className = 'nudge-band';
+        band.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(band);
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function nudge() {
+          var r = slider.getBoundingClientRect();
+          // only while the photo is really on screen (at least 40% of it): on the other sections the hint never comes in
+          var visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) > r.height * 0.4;
+          if (startX === null && visible && !document.hidden && !calm.matches) {
+            band.style.setProperty('--seam', r.right + 'px');
+            band.style.backgroundColor = 'rgb(' + colors[real(index + 1)].slice(0, 3).join(',') + ')';
+            track.classList.add('is-nudging');
+            band.classList.add('is-nudging');
+          } else wakeUp();
+        }
+        function stopNudge() {
+          track.classList.remove('is-nudging');
+          band.classList.remove('is-nudging');
+        }
+        track.addEventListener('animationend', function () { stopNudge(); wakeUp(); });
+        function wakeUp() {
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(nudge, 6000);
+        }
+        ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart'].forEach(function (type) {
+          window.addEventListener(type, function () {
+            stopNudge(); // any movement stops the hint right away
+            wakeUp();
+          }, { passive: true });
+        });
+        wakeUp();
+        // INFO text open: the hint stops at once and stays quiet; when the text is closed it starts counting again (6 s)
+        window.addEventListener('info-toggle', function (e) {
+          stopNudge();
+          if (e.detail.open) clearTimeout(idleTimer); else wakeUp();
+        });
+
+        // Running "R": its pose follows how far the images have moved.
+        // Forward = runs forward, backward = runs backward. One slide = 2 full strides (22 poses), so it always lands on the standing pose.
+        // Pinned R + "NUEVA WEB": black over the page background, white "difference" copy over the photo
+        var marks = document.getElementById('marks');
+        var marksOnImage = marks.cloneNode(true);
+        marksOnImage.removeAttribute('id');
+        marksOnImage.classList.add('marks-on-image');
+        marksOnImage.setAttribute('aria-hidden', 'true');
+        marksOnImage.querySelector('a').setAttribute('tabindex', '-1');
+        marksOnImage.querySelector('.mark-burger').setAttribute('tabindex', '-1');
+        marks.after(marksOnImage);
+        // The copy can't be hovered itself, so mirror the hover fade of each real nav link onto its copy
+        var realLinks = marks.querySelectorAll('.link'), copyLinks = marksOnImage.querySelectorAll('.link');
+        realLinks.forEach(function (a, i) {
+          copyLinks[i].setAttribute('tabindex', '-1');
+          a.addEventListener('mouseenter', function () { copyLinks[i].classList.add('is-hover'); });
+          a.addEventListener('mouseleave', function () { copyLinks[i].classList.remove('is-hover'); });
+        });
+        // Split follows the photo's exact shape, rounded corners included (no colored specks at the corners)
+        var footer = document.querySelector('footer');
+        function measureStop() {}
+        function pinMarks() {
+          // the R + nav stay pinned at the top, but never enter the footer: they stop just above it and leave with the page
+          var shift = Math.min(0, footer.getBoundingClientRect().top - document.querySelector('header').offsetHeight);
+          var t = shift ? 'translateY(' + shift + 'px)' : '';
+          marks.style.transform = t;
+          marksOnImage.style.transform = t;
+        }
+
+        function clipMarks() {
+          pinMarks();
+          var bar = marks.getBoundingClientRect(), photos = '';
+          // the hero photo and the reel: where the bar overlaps one of them, the colored copy of the bar shows instead
+          [slider].forEach(function (el) {
+            if (!el) return;
+            var img = el.getBoundingClientRect();
+            if (img.bottom <= bar.top || img.top >= bar.bottom) return;
+            var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+            var l = img.left, t = img.top - bar.top, rt = img.right, b = img.bottom - bar.top; // in the bar's own coordinates
+            photos += 'M' + (l + r) + ',' + t + ' H' + (rt - r) + ' A' + r + ',' + r + ' 0 0 1 ' + rt + ',' + (t + r) +
+                      ' V' + (b - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (rt - r) + ',' + b +
+                      ' H' + (l + r) + ' A' + r + ',' + r + ' 0 0 1 ' + l + ',' + (b - r) +
+                      ' V' + (t + r) + ' A' + r + ',' + r + ' 0 0 1 ' + (l + r) + ',' + t + ' Z ';
+          });
+          if (!photos) { marks.style.clipPath = 'none'; marksOnImage.style.clipPath = 'inset(100%)'; return; }
+          var screen = 'M0,0 H' + bar.width + ' V' + bar.height + ' H0 Z';
+          marksOnImage.style.clipPath = 'path("' + photos + '")';
+          marks.style.clipPath = 'path(evenodd, "' + screen + ' ' + photos + '")';
+        }
+        window.addEventListener('scroll', clipMarks, { passive: true });
+        window.addEventListener('resize', function () { measureStop(); clipMarks(); });
+        document.fonts.ready.then(function () { measureStop(); clipMarks(); });
+        window.addEventListener('load', function () { measureStop(); clipMarks(); });
+        measureStop();
+        clipMarks();
+
+        // Mobile burger menu
+        var menu = document.getElementById('mobile-menu'), burger = marks.querySelector('.mark-burger');
+        function setMenu(open) {
+          menu.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.documentElement.style.overflow = open ? 'hidden' : '';
+        }
+        burger.addEventListener('click', function () { setMenu(true); });
+        menu.querySelector('.mobile-menu-close').addEventListener('click', function () { setMenu(false); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+        // The R logo (page and menu): back to the top of the page, on the first project (Hofmann)
+        document.querySelectorAll('.mark-r').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            setMenu(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.dispatchEvent(new Event('gohome'));
+          });
+        });
+
+        var runners = document.querySelectorAll('.r-run');
+        var logos = document.querySelectorAll('.r-logo');
+
+        // Running "R" — frames in Animation/r-run-frames.png:
+        //   0–10 running poses (0 = the pose closest to the normal R), 11–12 in-between drawings where the back leg
+        //   swings down from the knee (pose 0 -> R), 13 = still R.
+        // Its stride follows the slider (1 image = 2 strides) and the page scroll (1 pose every 24px), forward or backward.
+        // Start: the back leg swings up into the running pose (in-between drawings backwards).
+        // Stop: it finishes its stride to pose 0, then the back leg swings down into the normal R (in-between drawings forwards).
+        var POSES = 11, MORPH = [11, 12], STILL_R = 13, FRAMES = 14, STEP_MS = 33, SCROLL_STEP = 24;
+        var state = 'rest', phase = 0, dir = 1, morphAt = 0, lastStep = 0, still = 0, looping = false;
+        var lastD = distance();
+
+        function distance() {
+          var x = new DOMMatrix(getComputedStyle(track).transform).m41;
+          return -x / (slider.offsetWidth / (2 * POSES)) + window.scrollY / SCROLL_STEP;
+        }
+        function resyncRunner() { lastD = distance(); }
+        function pose(p) { return ((Math.round(p) % POSES) + POSES) % POSES; }
+        function show(frame) {
+          var x = (frame * 100 / (FRAMES - 1)) + '%';
+          runners.forEach(function (r) {
+            r.style.webkitMaskPosition = x + ' 0'; // the drawings are a mask: move it to the current frame
+            r.style.maskPosition = x + ' 0';
+          });
+        }
+        function setRunning(on) {
+          logos.forEach(function (l) { l.classList.toggle('is-running', on); });
+        }
+
+        function tick(now) {
+          var d = distance(), delta = d - lastD, moved = Math.abs(delta) > 0.001;
+          lastD = d;
+          if (moved) { dir = delta > 0 ? 1 : -1; still = 0; } else still++;
+          var holding = startX !== null && dx !== 0;
+          var stepDue = now - lastStep >= STEP_MS;
+
+          if (state === 'rest') {
+            if (moved) { state = 'intro'; morphAt = MORPH.length; lastStep = now; show(STILL_R); setRunning(true); }
+          } else if (state === 'intro') {
+            if (stepDue) {
+              lastStep = now; morphAt--;
+              if (morphAt < 0) { state = 'run'; phase = 0; show(0); } else show(MORPH[morphAt]);
+            }
+          } else if (state === 'run') {
+            phase += delta; show(pose(phase));
+            if (still >= 4 && !holding) { state = 'finish'; phase = Math.round(phase); lastStep = now; }
+          } else if (state === 'finish') {
+            if (moved) { state = 'run'; phase += delta; show(pose(phase)); }
+            else if (stepDue) {
+              lastStep = now;
+              if (pose(phase) === 0) { state = 'outro'; morphAt = 0; show(MORPH[0]); }
+              else { phase += dir; show(pose(phase)); }
+            }
+          } else if (state === 'outro') {
+            if (moved) { state = 'intro'; lastStep = now; }
+            else if (stepDue) {
+              lastStep = now; morphAt++;
+              if (morphAt >= MORPH.length) { state = 'rest'; show(STILL_R); setRunning(false); } else show(MORPH[morphAt]);
+            }
+          }
+
+          if (state !== 'rest' || still < 30) requestAnimationFrame(tick); else looping = false;
+        }
+        function startRunning() { still = 0; if (!looping) { looping = true; requestAnimationFrame(tick); } }
+        slider.addEventListener('pointerdown', startRunning);
+        window.addEventListener('scroll', startRunning, { passive: true });
+        slider.addEventListener('pointerup', startRunning);
+        slider.addEventListener('keydown', startRunning);
+      })();
+    </script>
+
+    <!-- Arrow cursor over the photos (slider + footer carousel): the font's arrow, pointing to the side that will be shown on click -->
+    <script>
+      (function () {
+        var arrows = ['photo-cursor photo-cursor-light', 'photo-cursor photo-cursor-tint'].map(function (cls) {
+          var a = document.createElement('div');
+          a.className = cls;
+          a.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(a);
+          return a;
+        });
+        var over = false, small = false;
+        function update() {
+          arrows.forEach(function (a) { a.classList.toggle('is-on', over); a.classList.toggle('is-small', small); });
+        }
+        function move(e) {
+          if (e.pointerType !== 'mouse') return;
+          var r = e.currentTarget.getBoundingClientRect();
+          var isSlider = e.currentTarget.id === 'slider';
+          // over the "+" or the open text: the normal pointer, no dot
+          var panelOpen = !!document.querySelector('.info-panel.is-open');
+          if (isSlider && (panelOpen || (e.target.closest && e.target.closest('.info-btn')))) {
+            over = false; update(); e.currentTarget.classList.remove('is-edge');
+            return;
+          }
+          over = true;
+          // Always a dot; on the sides of the hero photo (outside the middle third, where a click slides) it grows and the photo zooms a little
+          var edge = isSlider && Math.abs((e.clientX - r.left) / r.width - 0.5) >= 1 / 6;
+          if (isSlider) e.currentTarget.classList.toggle('is-edge', edge);
+          arrows.forEach(function (a) {
+            a.classList.add('is-dot');
+            a.classList.toggle('is-big', edge);
+            a.style.left = e.clientX + 'px';
+            a.style.top = e.clientY + 'px';
+          });
+          update();
+        }
+        document.querySelectorAll('[data-photo-cursor]').forEach(function (el) {
+          el.addEventListener('pointerover', move);
+          el.addEventListener('pointermove', move);
+          el.addEventListener('pointerleave', function () { over = false; update(); el.classList.remove('is-edge'); });
+          el.addEventListener('pointerdown', function () { small = true; update(); });
+        });
+        // back to full size when releasing, like the normal dot
+        ['pointerup', 'pointercancel'].forEach(function (type) {
+          window.addEventListener(type, function () { small = false; update(); });
+        });
+      })();
+    </script>
+
+  
+  <script>
+    /* Footer logo: a click (or Enter / Space) takes the page back to the top */
+    (function () {
+      var logo = document.getElementById('footer-name');
+      if (!logo) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function up() { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
+      logo.addEventListener('click', up);
+      logo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } });
+    })();
+  </script>
+  <!-- Project description: "+" opens it over the photo, any click closes it -->
+  <script>
+    (function () {
+      var btn = document.getElementById('info-btn'), panel = document.getElementById('info-panel');
+      if (!btn || !panel) return;
+      var open = false, closedAt = 0;
+      function set(v) {
+        open = v;
+        panel.classList.toggle('is-open', v);
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', v ? 'false' : 'true');
+        window.dispatchEvent(new CustomEvent('info-toggle', { detail: { open: v } }));   // the slider's idle hint pauses while the text is open
+      }
+      // the "+" must not slide the photo
+      ['pointerdown', 'pointerup'].forEach(function (t) { btn.addEventListener(t, function (e) { e.stopPropagation(); }); });
+      btn.addEventListener('click', function () { if (Date.now() - closedAt > 400) set(true); });
+      // while the text is open, the next click anywhere only closes it (the photo does not slide or open a project)
+      document.addEventListener('pointerdown', function (e) { if (!open) return; set(false); closedAt = Date.now(); e.stopPropagation(); }, true);
+      document.addEventListener('keydown', function () { if (open) { set(false); closedAt = Date.now(); } });
+    })();
+  </script>
+  <script id="home-sections">
+    /* Home: three full-screen sections (the photo, the sentence, the footer). On a computer, one push of the wheel / trackpad (or one arrow / page key) goes
+       to the next section, or back to the previous one, with one smooth glide. The tail of a trackpad push is ignored until the push is over, so one push is
+       always one section. Phones and tablets (touch): normal scrolling. */
+    (function () {
+      var statement = document.getElementById('statement');
+      if (!statement) return;
+      var wide = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var busy = false, quietTimer = 0, lastWheel = 0, acc = 0, done = false;
+      function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+      function stops() { return [0, Math.min(maxY(), Math.round(statement.getBoundingClientRect().top + window.scrollY)), Math.round(maxY())]; }
+      function go(dir) {
+        var y = window.scrollY, p = stops(), target = null, i;
+        if (dir > 0) { for (i = 0; i < p.length; i++) if (p[i] > y + 4) { target = p[i]; break; } }
+        else { for (i = p.length - 1; i >= 0; i--) if (p[i] < y - 4) { target = p[i]; break; } }
+        if (target === null) return;
+        busy = true;
+        window.scrollTo({ top: target, behavior: calm.matches ? 'auto' : 'smooth' });
+        // free again when the page has arrived (or after 1.5 s at the latest)
+        var t0 = performance.now(), still = 0, prev = -1;
+        (function watch(now) {
+          var cur = window.scrollY;
+          still = cur === prev ? still + 1 : 0; prev = cur;
+          if ((Math.abs(cur - target) < 2 && still > 2) || now - t0 > 1500) { busy = false; return; }
+          requestAnimationFrame(watch);
+        })(t0);
+      }
+      var prevAbs = 0, doneAt = 0;
+      window.addEventListener('wheel', function (e) {
+        if (!wide.matches || e.ctrlKey) return;
+        e.preventDefault();                                   // always ours, from the very first event: a trackpad push that starts natively can no longer be stopped
+        var dy = e.deltaY, now = performance.now(), abs = Math.abs(dy);
+        if (e.deltaMode === 1) dy *= 16;
+        if (abs <= Math.abs(e.deltaX)) { prevAbs = abs; return; }
+        if (now - lastWheel > 110) { acc = 0; done = false; }                         // a new push starts after a short silence
+        else if (done && !busy && now - doneAt > 350 && abs > 8 && abs > prevAbs * 1.6) { acc = 0; done = false; }   // or when a push starts on top of the fading tail of the previous one
+        lastWheel = now; prevAbs = abs;
+        if (busy || done) return;
+        acc += dy;
+        if (Math.abs(acc) < 10) return;                       // ignore tiny accidental movements
+        done = true; doneAt = now; go(acc > 0 ? 1 : -1); acc = 0;
+      }, { passive: false });
+      window.addEventListener('keydown', function (e) {
+        if (!wide.matches || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey && e.key !== ' ') return;
+        var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+        var dir = (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault(); if (!busy) go(dir);
+      });
+    })();
+  </script>

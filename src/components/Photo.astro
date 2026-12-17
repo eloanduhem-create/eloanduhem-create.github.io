@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage, frameClass, aspectClass } from '../lib/images';
+interface Props { image?: string; file?: string; aspect?: string; alt: string; sizes: string; frame?: string; }
+const { image, file, aspect, alt, sizes, frame } = Astro.props;
+const img = resolveImage(image);
+const cls = frame ?? (img ? frameClass(img) : aspectClass(aspect));
+const isGif = file?.toLowerCase().endsWith('.gif');
+---
+<div class={`photo ${cls}`}>
+  {img && <Image src={img} alt={alt} sizes={sizes} widths={[480, 800, 1200, 1800, 2400]} format="webp" quality={82} loading="lazy" draggable="false" class="size-full object-cover" />}
+  {file && !isGif && <video src={file} autoplay muted loop playsinline class="size-full object-cover"></video>}
+  {file && isGif && <img src={file} alt={alt} loading="lazy" draggable="false" class="size-full object-cover" />}
+</div>

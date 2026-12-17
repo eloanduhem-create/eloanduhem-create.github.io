@@ -61,6 +61,16 @@
         burger.addEventListener('click', function () { setMenu(true); });
         // the copy of the bar shown over the photos has its own burger: it opens the menu too (otherwise a tap on a photo area does nothing)
         marksOnImage.querySelector('.mark-burger').addEventListener('click', function () { setMenu(true); });
+        // Safety net for fingers: a tap anywhere on the burger area opens the menu, whatever is under it (photo, video, the cut-out of the bar)
+        var burgerDown = null;
+        document.addEventListener('pointerdown', function (e) { burgerDown = { x: e.clientX, y: e.clientY }; }, true);
+        document.addEventListener('pointerup', function (e) {
+          var d = burgerDown; burgerDown = null;
+          if (!d || menu.classList.contains('is-open') || Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10) return;
+          var b = burger.getBoundingClientRect();
+          if (!b.width || b.bottom <= 0) return; // hidden on computers, or pushed out of the screen by the footer
+          if (e.clientX >= b.left - 22 && e.clientX <= b.right + 22 && e.clientY >= b.top - 18 && e.clientY <= b.bottom + 18) setMenu(true);
+        }, true);
         menu.querySelector('.mobile-menu-close').addEventListener('click', function () { setMenu(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 

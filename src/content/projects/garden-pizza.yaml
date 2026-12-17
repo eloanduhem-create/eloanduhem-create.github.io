@@ -3,6 +3,7 @@ order: 10
 main_category: "packaging"
 categories:
   - "packaging"
+  - "ilustracion"
 colors:
   background: "#682f35"
   text: "#e8e2d9"
@@ -10,19 +11,19 @@ colors:
 slide:
   desktop: "../../assets/projects/garden-pizza/cover.jpg"
   focus_x: 0.5
-  focus_y: 0.5
+  focus_y: 0.38
 cover:
   desktop: "../../assets/projects/garden-pizza/cover.jpg"
 card:
-  desktop: "../../assets/projects/garden-pizza/cover.jpg"
+  desktop: "../../assets/projects/garden-pizza/card-desktop.jpg"
 es:
-  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
-  caption: "Las buenas noticias"
+  summary: "Meterse en un jardín de pizzas — Ocho porciones, ocho pétalos. Esa coincidencia da forma a una identidad que transforma una tipografía geométrica y racional en otra expresiva, alegre y llena de vida. Letras que florecen, frases que germinan. Un lenguaje gráfico que conecta el crecimiento de las plantas con la fermentación natural de la masa."
+  caption: "Meterse en un jardín de pizzas"
   intro_title: "Las buenas noticias"
   intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
 ca:
-  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-  caption: "Les bones notícies"
+  summary: "Ficar-se en un jardí de pizzes — Vuit porcions, vuit pètals. Aquesta coincidència dona forma a una identitat que transforma una tipografia geomètrica i racional en una altra d’expres‌siva, alegre i plena de vida. Lletres que floreixen, frases que germinen. Un llenguatge gràfic que connecta el creixement de les plantes amb la fermentació natural de la mas‌sa."
+  caption: "Ficar-se en un jardí de pizzes"
   intro_title: "Les bones notícies"
   intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
 gallery:

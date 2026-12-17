@@ -3,6 +3,7 @@ order: 11
 main_category: "identidad"
 categories:
   - "identidad"
+  - "editorial"
 colors:
   background: "#dc2311"
   text: "#000000"
@@ -16,15 +17,15 @@ cover:
   desktop: "../../assets/projects/knahia/cover.jpg"
   mobile: "../../assets/projects/knahia/slide-mobile.jpg"
 card:
-  desktop: "../../assets/projects/knahia/cover.jpg"
+  desktop: "../../assets/projects/knahia/card-desktop.jpg"
 es:
   summary: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
-  caption: "Knahia"
+  caption: "Texto provisional"
   intro_title: "Knahia"
   intro_text: "Texto provisional — Descripción del proyecto Knahia, pendiente de redactar."
 ca:
   summary: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
-  caption: "Knahia"
+  caption: "Text provisional"
   intro_title: "Knahia"
   intro_text: "Text provisional — Descripció del projecte Knahia, pendent de redactar."
 gallery:

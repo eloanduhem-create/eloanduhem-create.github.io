@@ -3,6 +3,7 @@ order: 7
 main_category: "packaging"
 categories:
   - "packaging"
+  - "identidad"
 colors:
   background: "#a3a3a3"
   text: "#000000"
@@ -10,21 +11,21 @@ colors:
 slide:
   desktop: "../../assets/projects/sip-coffee-roasters/cover.jpg"
   mobile: "../../assets/projects/sip-coffee-roasters/slide-mobile.jpg"
-  focus_x: 0.5
-  focus_y: 0.5
+  focus_x: 0.46
+  focus_y: 0.585
 cover:
   desktop: "../../assets/projects/sip-coffee-roasters/cover.jpg"
   mobile: "../../assets/projects/sip-coffee-roasters/slide-mobile.jpg"
 card:
-  desktop: "../../assets/projects/sip-coffee-roasters/cover.jpg"
+  desktop: "../../assets/projects/sip-coffee-roasters/card-desktop.jpg"
 es:
-  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
-  caption: "Las buenas noticias"
+  summary: "Detrás de un sorbo — Tres letras, tres socios fundadores y una expresión inesperada. Al separarlas aparece una cara de perfil dando un sorbo. Como un buen café, la identidad propone distintas capas de lectura: un primer impacto directo y una segunda mirada que descubre nuevos matices."
+  caption: "Detrás de un sorbo"
   intro_title: "Las buenas noticias"
   intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
 ca:
-  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-  caption: "Les bones notícies"
+  summary: "Darrere d’un glop — Tres lletres, tres socis fundadors i una expres‌sió inesperada. En separar-les apareix una cara de perfil prenent un glop. Com un bon cafè, la identitat proposa diferents capes de lectura: un primer impacte directe i una segona mirada que descobreix nous matisos."
+  caption: "Darrere d’un glop"
   intro_title: "Les bones notícies"
   intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
 gallery:

@@ -3,6 +3,7 @@ order: 8
 main_category: "packaging"
 categories:
   - "packaging"
+  - "campana"
 colors:
   background: "#a56e4f"
   text: "#000000"
@@ -11,20 +12,21 @@ slide:
   desktop: "../../assets/projects/panettoni-pavolucci/cover.jpg"
   mobile: "../../assets/projects/panettoni-pavolucci/slide-mobile.jpg"
   focus_x: 0.5
-  focus_y: 0.5
+  focus_y: 0.52
 cover:
   desktop: "../../assets/projects/panettoni-pavolucci/cover.jpg"
   mobile: "../../assets/projects/panettoni-pavolucci/slide-mobile.jpg"
 card:
-  desktop: "../../assets/projects/panettoni-pavolucci/cover.jpg"
+  desktop: "../../assets/projects/panettoni-pavolucci/card-desktop.jpg"
+  mobile: "../../assets/projects/panettoni-pavolucci/card-mobile.jpg"
 es:
-  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
-  caption: "Las buenas noticias"
+  summary: "Hecho por gemelas — Las hermanas Pavolucci son el origen de una identidad que encuentra en la marca una coincidencia singular: letras gemelas. Un juego de simetrías y formas que convierte la dualidad de sus fundadoras en el rasgo más reconocible de la marca."
+  caption: "Hecho por gemelas"
   intro_title: "Las buenas noticias"
   intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
 ca:
-  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-  caption: "Les bones notícies"
+  summary: "Fet per bes‌sones — Les germanes Pavolucci són l’origen d’una identitat que troba en la marca una coincidència singular: lletres bes‌sones. Un joc de simetries i formes que converteix la dualitat de les seves fundadores en el tret més reconeixible de la marca."
+  caption: "Fet per bes‌sones"
   intro_title: "Les bones notícies"
   intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
 gallery:

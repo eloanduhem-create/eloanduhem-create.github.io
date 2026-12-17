@@ -3,6 +3,7 @@ order: 9
 main_category: "identidad"
 categories:
   - "identidad"
+  - "editorial"
 colors:
   background: "#ffcb00"
   text: "#000000"
@@ -16,15 +17,15 @@ cover:
   desktop: "../../assets/projects/fonda-europa/cover.jpg"
   mobile: "../../assets/projects/fonda-europa/slide-mobile.jpg"
 card:
-  desktop: "../../assets/projects/fonda-europa/cover.jpg"
+  desktop: "../../assets/projects/fonda-europa/card-desktop.jpg"
 es:
-  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
-  caption: "Las buenas noticias"
+  summary: "El futuro estaba escrito en la fachada — La Fonda Europa de Granollers forma parte de la memoria gastronómica catalana. Su nueva identidad recupera las letras de su propia fachada y las reinterpreta en una tipografía inspirada en el modernismo y el art déco, combinando el carácter de sus orígenes con una expresión contemporánea."
+  caption: "El futuro estaba escrito en la fachada"
   intro_title: "Las buenas noticias"
   intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
 ca:
-  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-  caption: "Les bones notícies"
+  summary: "El futur estava escrit a la façana — La Fonda Europa de Granollers forma part de la memòria gastronòmica catalana. La seva nova identitat recupera les lletres de la seva pròpia façana i les reinterpreta en una tipografia inspirada en el modernisme i l’art déco, combinant el caràcter dels seus orígens amb una expres‌sió contemporània."
+  caption: "El futur estava escrit a la façana"
   intro_title: "Les bones notícies"
   intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
 gallery:

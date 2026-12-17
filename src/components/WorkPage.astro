@@ -9,8 +9,8 @@ const sfx = lang === 'ca' ? '-cat' : '';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const cards = await Promise.all(projects.map(async (p) => {
   const d = p.data;
-  const main = await getImage({ src: d.card.desktop, width: 1000, format: 'webp', quality: 82 });
-  const mob = d.card.mobile ? await getImage({ src: d.card.mobile, width: 1000, format: 'webp', quality: 82 }) : undefined;
+  const main = await getImage({ src: d.card.desktop, width: 1400, format: 'webp', quality: 82 });
+  const mob = d.card.mobile ? await getImage({ src: d.card.mobile, width: 1400, format: 'webp', quality: 82 }) : undefined;
   return { slug: p.id, d, main, mob };
 }));
 const title = lang === 'es' ? 'Proyectos' : 'Projectes';

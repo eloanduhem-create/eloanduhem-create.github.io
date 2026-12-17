@@ -3,6 +3,7 @@ order: 6
 main_category: "identidad"
 categories:
   - "identidad"
+  - "campana"
 colors:
   background: "#000000"
   text: "#898787"
@@ -18,15 +19,15 @@ cover:
   desktop: "../../assets/projects/fundacion-arquia/cover.jpg"
   mobile: "../../assets/projects/fundacion-arquia/slide-mobile.jpg"
 card:
-  desktop: "../../assets/projects/fundacion-arquia/cover.jpg"
+  desktop: "../../assets/projects/fundacion-arquia/card-desktop.jpg"
 es:
-  summary: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
-  caption: "Las buenas noticias"
+  summary: "¿Dónde empieza y acaba el territorio? — La décima edición de Arquia/Próxima explora los límites entre lo físico y lo virtual. Experimentando con papeles superpuestos y rasgados aparece inesperadamente una X, el número romano de esta edición. Un hallazgo que da forma a una campaña gráfica donde los territorios se encuentran, se fragmentan y se transforman."
+  caption: "¿Dónde empieza y acaba el territorio?"
   intro_title: "Las buenas noticias"
   intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
 ca:
-  summary: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-  caption: "Les bones notícies"
+  summary: "On comença i acaba el territori? — La desena edició d’Arquia/Pròxima explora els límits entre el físic i el virtual. Experimentant amb papers superposats i estripats apareix inesperadament una X, el número romà d’aquesta edició. Una troballa que dona forma a una campanya gràfica on els territoris es troben, es fragmenten i es transformen."
+  caption: "On comença i acaba el territori?"
   intro_title: "Les bones notícies"
   intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
 gallery:

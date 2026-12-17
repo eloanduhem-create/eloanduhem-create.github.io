@@ -12,8 +12,8 @@ ca:
 colors:
   chip_border: "#000000"
   chip_text: "#000000"
-  chip_hover_bg: "#e8e2d9"
-  chip_selected_bg: "#e8e2d9"
+  chip_hover_bg: "#f33b1c"
+  chip_selected_bg: "#f33b1c"
   chip_selected_text: "#000000"
 categories:
   - key: identidad

@@ -1,6 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// The CMS writes an empty field as "" or null: for the site that simply means "not filled in".
+const dropEmpty = (v: any): any => {
+  if (Array.isArray(v)) return v.map(dropEmpty);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([, x]) => x !== '' && x !== null).map(([k, x]) => [k, dropEmpty(x)]));
+  return v;
+};
+
 const lang = z.object({
   summary: z.string(),
   caption: z.string(),
@@ -28,11 +35,11 @@ const gallery = z.array(
 const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
   schema: ({ image }) =>
-    z.object({
+    z.preprocess(dropEmpty, z.object({
       title: z.string(),
       order: z.number(),
       main_category: z.string(),
-      categories: z.array(z.string()),
+      categories: z.preprocess((v) => (Array.isArray(v) ? v.flat() : v), z.array(z.string())),
       colors: z.object({ background: z.string(), text: z.string(), hover: z.string().optional(), over: z.string().optional() }),
       dot_blend: z.boolean().optional(),
       slide: z.object({ desktop: image(), mobile: image().optional(), focus_x: z.number().default(0.5), focus_y: z.number().default(0.5) }),
@@ -41,12 +48,12 @@ const projects = defineCollection({
       es: lang,
       ca: lang,
       gallery: z.array(z.any()),
-    }),
+    })),
 });
 
 const pages = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/pages' }),
-  schema: z.object({
+  schema: z.preprocess(dropEmpty, z.object({
     title: z.string(),
     background: z.string().default('#f33b1c'),
     template: z.enum(['libre', 'digame']).default('libre'),
@@ -54,7 +61,7 @@ const pages = defineCollection({
     ca: z.object({ menu_title: z.string(), meta_title: z.string(), meta_description: z.string().optional(), clock_label: z.string().optional() }),
     chips: z.array(z.object({ es: z.object({ label: z.string(), url: z.string() }), ca: z.object({ label: z.string(), url: z.string() }), external: z.boolean().default(false) })).default([]),
     blocks: z.array(z.any()).default([]),
-  }),
+  })),
 });
 
 export const collections = { projects, pages };

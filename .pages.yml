@@ -33,7 +33,6 @@ content:
       - name: categories
         label: Categorías (filtros de Proyectos)
         type: select
-        list: true
         options:
           multiple: true
           values: [identidad, ilustracion, campana, packaging, editorial]

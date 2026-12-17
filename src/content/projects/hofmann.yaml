@@ -2,8 +2,8 @@ title: Hofmann
 order: 1
 main_category: identidad
 categories:
-  - - identidad
-  - - packaging
+  - identidad
+  - packaging
 colors:
   background: "#0043ff"
   text: "#000000"

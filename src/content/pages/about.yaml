@@ -317,7 +317,7 @@ blocks:
       title: Premis
     items:
       - year: "2025"
-        image: ../../assets/pages/about/awards/sip-coffee-roasters.jpg
+        image: ../../assets/pages/about/awards/2025_TIPO.jpg
         es:
           level: Laus Plata
           name: Tipografía corporativa
@@ -325,23 +325,23 @@ blocks:
           level: Laus Plata
           name: Tipografia corporativa
       - year: "2024"
-        image: ../../assets/pages/about/awards/mag-and-sans.jpg
+        image: ../../assets/pages/about/awards/2024_LINEA_PACK.jpg
         es:
           level: Laus Plata
-          name: Línea de pack
+          name: Línea de packaging
         ca:
           level: Laus Plata
-          name: Línia de pack
+          name: Línia de packaging
       - year: "2024"
-        image: ../../assets/pages/about/awards/panettoni-pavolucci.jpg
+        image: ../../assets/pages/about/awards/2024_REDISEÑO_IDENTIDAD.jpg
         es:
           level: Laus Plata
-          name: Rediseño de identidad
+          name: Rediseño de identidad corporativa
         ca:
           level: Laus Plata
-          name: Redis‌seny d’identitat
+          name: Redis‌seny d’identitat corporativa
       - year: "2024"
-        image: ../../assets/pages/about/awards/sandro-desii.jpg
+        image: ../../assets/pages/about/awards/2024_NAMING.jpg
         es:
           level: Laus Bronce
           name: Naming
@@ -349,31 +349,31 @@ blocks:
           level: Laus Bronze
           name: Naming
       - year: "2023"
-        image: ../../assets/pages/about/awards/panettoni-pavolucci.jpg
+        image: ../../assets/pages/about/awards/2023_LETTERING.jpg
         es:
           level: Laus Bronce
-          name: Tipografía experimental
+          name: Lettering / Tipografía experimental
         ca:
           level: Laus Bronze
-          name: Tipografia experimental
+          name: Lettering / Tipografia experimental
       - year: "2023"
-        image: ../../assets/pages/about/awards/mag-and-sans.jpg
+        image: ../../assets/pages/about/awards/2023_UNIDAD .jpg
         es:
           level: Laus Bronce
-          name: Unidad de pack
+          name: Unidad de packaging
         ca:
           level: Laus Bronze
-          name: Unitat de pack
+          name: Unitat de packaging
       - year: "2022"
-        image: ../../assets/pages/about/awards/equipo.jpg
+        image: ../../assets/pages/about/awards/2022_UNIDAD.jpg
         es:
           level: Laus Oro
-          name: Unidad de pack
+          name: Unidad de packaging
         ca:
           level: Laus Or
-          name: Unitat de pack
+          name: Unitat de packaging
       - year: "2022"
-        image: ../../assets/pages/about/awards/hofmann.jpg
+        image: ../../assets/pages/about/awards/2022_ELEMENTO_PROMO.jpg
         es:
           level: Laus Plata
           name: Elemento de promoción
@@ -381,15 +381,15 @@ blocks:
           level: Laus Plata
           name: Element de promoció
       - year: "2021"
-        image: ../../assets/pages/about/awards/sip-coffee-roasters.jpg
+        image: ../../assets/pages/about/awards/2021_LINEA_PACK.jpg
         es:
           level: Laus Plata
-          name: Línea de pack
+          name: Línea de packaging
         ca:
           level: Laus Plata
-          name: Línia de pack
+          name: Línia de packaging
       - year: "2021"
-        image: ../../assets/pages/about/awards/goodnews.jpg
+        image: ../../assets/pages/about/awards/2021_AUTOPROMO.jpg
         es:
           level: Laus Plata
           name: Autopromoción
@@ -397,7 +397,7 @@ blocks:
           level: Laus Plata
           name: Autopromoció
       - year: "2021"
-        image: ../../assets/pages/about/awards/equipo-3.jpg
+        image: ../../assets/pages/about/awards/2021_IDENTIDAD.jpg
         es:
           level: Laus Bronce
           name: Identidad corporativa
@@ -405,15 +405,15 @@ blocks:
           level: Laus Bronze
           name: Identitat corporativa
       - year: "2020"
-        image: ../../assets/pages/about/awards/sandro-desii.jpg
+        image: ../../assets/pages/about/awards/2020_UNIDAD.jpg
         es:
           level: Laus Bronce
-          name: Unidad de pack
+          name: Unidad de packaging
         ca:
           level: Laus Bronze
-          name: Unitat de pack
+          name: Unitat de packaging
       - year: "2020"
-        image: ../../assets/pages/about/awards/fonda-europa.jpg
+        image: ../../assets/pages/about/awards/2020_ELEMENTO_PROMOCION.jpg
         es:
           level: Laus Bronce
           name: Elemento de promoción
@@ -421,7 +421,7 @@ blocks:
           level: Laus Bronze
           name: Element de promoció
       - year: "2019"
-        image: ../../assets/pages/about/awards/fundacio-arquia.jpg
+        image: ../../assets/pages/about/awards/2019_PUBLI_EXTERIOR.jpg
         es:
           level: Laus Bronce
           name: Publicidad exterior
@@ -429,7 +429,7 @@ blocks:
           level: Laus Bronze
           name: Publicitat exterior
       - year: "2019"
-        image: ../../assets/pages/about/awards/fonda-europa.jpg
+        image: ../../assets/pages/about/awards/2019_PACK.jpg
         es:
           level: Laus Bronce
           name: Packaging
@@ -437,7 +437,7 @@ blocks:
           level: Laus Bronze
           name: Packaging
       - year: "2018"
-        image: ../../assets/pages/about/awards/misqi.jpg
+        image: ../../assets/pages/about/awards/2018_AUTOPROMO.jpg
         es:
           level: Laus Plata
           name: Autopromoción
@@ -445,7 +445,7 @@ blocks:
           level: Laus Plata
           name: Autopromoció
       - year: "2018"
-        image: ../../assets/pages/about/awards/misqi.jpg
+        image: ../../assets/pages/about/awards/2018_PUBLI_EXTERIOR.jpg
         es:
           level: Laus Plata
           name: Publicidad exterior
@@ -453,7 +453,7 @@ blocks:
           level: Laus Plata
           name: Publicitat exterior
       - year: "2017"
-        image: ../../assets/pages/about/awards/el-magnifico.jpg
+        image: ../../assets/pages/about/awards/2017_AUDIOVISAULES.jpg
         es:
           level: Laus Plata
           name: Audiovisuales
@@ -461,7 +461,7 @@ blocks:
           level: Laus Plata
           name: Audiovisuals
       - year: "2017"
-        image: ../../assets/pages/about/awards/goodnews.jpg
+        image: ../../assets/pages/about/awards/2017_ELEMENTO.jpg
         es:
           level: Laus Bronce
           name: Elemento de promoción
@@ -469,7 +469,7 @@ blocks:
           level: Laus Bronze
           name: Element de promoció
       - year: "2016"
-        image: ../../assets/pages/about/awards/garden-pizza.jpg
+        image: ../../assets/pages/about/awards/2016_AUTOPROMO.jpg
         es:
           level: Laus Plata
           name: Editorial

@@ -1,108 +1,159 @@
-title: "Fonda Europa"
+title: Fonda Europa
 order: 9
 main_categories:
-  - "identidad"
+  - identidad
 categories:
-  - "identidad"
-  - "editorial"
+  - identidad
+  - editorial
 colors:
   background: "#ffcb00"
   text: "#000000"
   hover: "#a89c88"
+dot_blend: false
+show_on_home: true
 slide:
-  desktop: "../../assets/projects/fonda-europa/cover.jpg"
-  mobile: "../../assets/projects/fonda-europa/slide-mobile.jpg"
+  desktop: ../../assets/projects/fonda-europa/cover.jpg
+  mobile: ../../assets/projects/fonda-europa/slide-mobile.jpg
   focus_x: 0.5
   focus_y: 0.5
 cover:
-  desktop: "../../assets/projects/fonda-europa/cover.jpg"
-  mobile: "../../assets/projects/fonda-europa/slide-mobile.jpg"
+  desktop: ../../assets/projects/fonda-europa/cover.jpg
+  mobile: ../../assets/projects/fonda-europa/slide-mobile.jpg
 card:
-  desktop: "../../assets/projects/fonda-europa/card-desktop.jpg"
+  desktop: ../../assets/projects/fonda-europa/card-desktop.jpg
 es:
-  summary: "El futuro estaba escrito en la fachada — La Fonda Europa de Granollers forma parte de la memoria gastronómica catalana. Su nueva identidad recupera las letras de su propia fachada y las reinterpreta en una tipografía inspirada en el modernismo y el art déco, combinando el carácter de sus orígenes con una expresión contemporánea."
-  caption: "El futuro estaba escrito en la fachada"
-  intro_title: "Las buenas noticias"
-  intro_text: "Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+  summary: >-
+    El futuro estaba escrito en la fachada — La Fonda Europa de Granollers forma
+    parte de la memoria gastronómica catalana. Su nueva identidad recupera las
+    letras de su propia fachada y las reinterpreta en una tipografía inspirada
+    en el modernismo y el art déco, combinando el carácter de sus orígenes con
+    una expresión contemporánea.
+  caption: El futuro estaba escrito en la fachada
+  intro_title: El futuro estaba escrito en la fachada
+  intro_text: >-
+    La Fonda Europa de Granollers forma parte de la memoria gastronómica
+    catalana. Su nueva identidad recupera las letras de su propia fachada y las
+    reinterpreta en una tipografía inspirada en el modernismo y el art déco,
+    combinando el carácter de sus orígenes con una expresión contemporánea.
 ca:
-  summary: "El futur estava escrit a la façana — La Fonda Europa de Granollers forma part de la memòria gastronòmica catalana. La seva nova identitat recupera les lletres de la seva pròpia façana i les reinterpreta en una tipografia inspirada en el modernisme i l’art déco, combinant el caràcter dels seus orígens amb una expres‌sió contemporània."
-  caption: "El futur estava escrit a la façana"
-  intro_title: "Les bones notícies"
-  intro_text: "Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
+  summary: >-
+    El futur estava escrit a la façana — La Fonda Europa de Granollers forma
+    part de la memòria gastronòmica catalana. La seva nova identitat recupera
+    les lletres de la seva pròpia façana i les reinterpreta en una tipografia
+    inspirada en el modernisme i l’art déco, combinant el caràcter dels seus
+    orígens amb una expres‌sió contemporània.
+  caption: El futur estava escrit a la façana
+  intro_title: El futur estava escrit a la façana
+  intro_text: >-
+    La Fonda Europa de Granollers forma part de la memòria gastronòmica
+    catalana. La seva nova identitat recupera les lletres de la seva pròpia
+    façana i les reinterpreta en una tipografia inspirada en el modernisme i
+    l’art déco, combinant el caràcter dels seus orígens amb una expres‌sió
+    contemporània.
 gallery:
-  - type: "two"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-001.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-002.webp"
-  - type: "full"
-    file: "/media/videos/fonda-europa-1.mp4"
-    aspect: "3/2"
-  - type: "two"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-004.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-005.webp"
-  - type: "full"
-    image: "../../assets/projects/fonda-europa/fonda-europa-006.webp"
-  - type: "text_photo"
-    photo_side: "left"
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-001.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-002.webp
+    type: two
+  - file: /media/videos/fonda-europa-1.mp4
+    aspect: 3/2
+    type: full
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-004.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-005.webp
+    type: two
+  - image: ../../assets/projects/fonda-europa/fonda-europa-006.webp
+    type: full
+  - photo_side: left
+    image: ../../assets/projects/fonda-europa/fonda-europa-007.webp
     es:
-      label: "CONCEPTO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: CONCEPTO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "CONCEPTE"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/fonda-europa/fonda-europa-007.webp"
-  - type: "full"
-    file: "/media/videos/fonda-europa-2.mp4"
-    aspect: "3/2"
-  - type: "three"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-008.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-009.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-010.webp"
-  - type: "full"
-    image: "../../assets/projects/fonda-europa/fonda-europa-011.webp"
-  - type: "two"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-012.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-013.webp"
-  - type: "full"
-    image: "../../assets/projects/fonda-europa/fonda-europa-014.webp"
-  - type: "three"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-015.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-016.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-017.webp"
-  - type: "full"
-    file: "/media/videos/fonda-europa-3.mp4"
-    aspect: "3/2"
-  - type: "text_photo"
-    photo_side: "right"
+      label: CONCEPTE
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - file: /media/videos/fonda-europa-2.mp4
+    aspect: 3/2
+    type: full
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-008.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-009.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-010.webp
+    type: three
+  - image: ../../assets/projects/fonda-europa/fonda-europa-011.webp
+    type: full
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-012.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-013.webp
+    type: two
+  - image: ../../assets/projects/fonda-europa/fonda-europa-014.webp
+    type: full
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-015.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-016.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-017.webp
+    type: three
+  - file: /media/videos/fonda-europa-3.mp4
+    aspect: 3/2
+    type: full
+  - photo_side: right
+    image: ../../assets/projects/fonda-europa/fonda-europa-003.webp
     es:
-      label: "RESULTADO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: RESULTADO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "RESULTAT"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/fonda-europa/fonda-europa-003.webp"
-  - type: "full"
-    image: "../../assets/projects/fonda-europa/fonda-europa-019.webp"
-  - type: "two"
-    images:
-      - "../../assets/projects/fonda-europa/fonda-europa-020.webp"
-      - "../../assets/projects/fonda-europa/fonda-europa-021.webp"
-  - type: "full"
-    file: "/media/videos/fonda-europa-4.mp4"
-    aspect: "3/2"
-  - type: "text_photo"
-    photo_side: "left"
+      label: RESULTAT
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - image: ../../assets/projects/fonda-europa/fonda-europa-019.webp
+    type: full
+  - images:
+      - ../../assets/projects/fonda-europa/fonda-europa-020.webp
+      - ../../assets/projects/fonda-europa/fonda-europa-021.webp
+    type: two
+  - file: /media/videos/fonda-europa-4.mp4
+    aspect: 3/2
+    type: full
+  - photo_side: left
+    image: ../../assets/projects/fonda-europa/fonda-europa-022.webp
     es:
-      label: "CONCEPTO"
-      text: "Las buenas noticias primero — Inspirada en las cabeceras de los periódicos impresos, GoodNews convierte su propia marca en el primer titular. Una tipografía protagonista, su icónico smiley renovado sin perder reconocimiento y un lenguaje editorial que lleva las buenas noticias a cada café."
+      label: CONCEPTO
+      text: >-
+        Las buenas noticias primero — Inspirada en las cabeceras de los
+        periódicos impresos, GoodNews convierte su propia marca en el primer
+        titular. Una tipografía protagonista, su icónico smiley renovado sin
+        perder reconocimiento y un lenguaje editorial que lleva las buenas
+        noticias a cada café.
     ca:
-      label: "CONCEPTE"
-      text: "Les bones notícies primer — Inspirada en les capçaleres dels diaris impresos, GoodNews converteix la seva pròpia marca en el primer titular. Una tipografia protagonista, el seu icònic smiley renovat sense perdre reconeixement i un llenguatge editorial que porta les bones notícies a cada cafè."
-    image: "../../assets/projects/fonda-europa/fonda-europa-022.webp"
-  - type: "full"
-    file: "/media/videos/fonda-europa-5.mp4"
-    aspect: "3/2"
+      label: CONCEPTE
+      text: >-
+        Les bones notícies primer — Inspirada en les capçaleres dels diaris
+        impresos, GoodNews converteix la seva pròpia marca en el primer titular.
+        Una tipografia protagonista, el seu icònic smiley renovat sense perdre
+        reconeixement i un llenguatge editorial que porta les bones notícies a
+        cada cafè.
+    type: text_photo
+  - file: /media/videos/fonda-europa-5.mp4
+    aspect: 3/2
+    type: full
